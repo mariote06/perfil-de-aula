@@ -324,7 +324,10 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .est-nav{display:flex;align-items:center;gap:12px;margin:6px 14px 0;color:#8a93a3;font-size:11.5px}.est-nav span{flex:1}.est-nav .est-lins{flex:none;display:flex;gap:8px;align-items:center;font-weight:700}.est-nav .est-lins label{font-weight:700}.est-nav label{display:flex;align-items:center;gap:4px;white-space:nowrap}#estPan{width:240px}
 #estCv{display:block;cursor:pointer}.est-av{display:flex;flex-direction:column;gap:3px;padding:6px 14px 10px;color:#ffb37a;font-size:12px}
 
-.bm{display:flex;justify-content:center;width:100%}.bm-on,.bm-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.bm{display:flex;justify-content:center;width:100%}
+/* 🎵 música do bloco: primeira coluna (à esquerda) da linha do bloco — título em cima, botões por baixo */
+.ed-info .bm-row{max-width:360px}.ed-info .bm-row .bm-off{flex-direction:column;align-items:stretch;gap:4px}.ed-info .bm-row .bm-b{white-space:nowrap;padding:4px 10px;font-size:12px}   /* um botão por cima do outro */.ed-info .bm-row .bm-on{max-width:360px}
+@media (min-width:901px) and (max-width:1500px){ .ed-info{gap:10px 16px} }.bm-on,.bm-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
 .bm-b,.bm-ini button{background:var(--surface-2,#1b2230);border:1px solid var(--border,#2a3240);color:var(--text,#E8ECF2);border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .bm-b:hover{border-color:#E8722C}.bm-x{padding:6px 8px}.bm-n{font:700 13px Inter,sans-serif;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bm-n small{color:var(--muted,#8A93A3);font-weight:600}
 .bm-ini{display:flex;align-items:center;gap:4px;font:600 12px Inter,sans-serif;color:var(--muted,#8A93A3)}.bm-ini input{width:52px;text-align:center;background:var(--surface,#12161D);border:1px solid var(--border,#2a3240);color:var(--text,#fff);border-radius:6px;padding:5px;font:700 13px Inter,sans-serif}.bm-ini button{padding:4px 9px}
@@ -1426,7 +1429,7 @@ body[data-view="lib"] .saved-list, body[data-view="hist"] .saved-list{max-height
   .zb .zl{font-size:10.5px;max-width:64px;line-height:1.15;}
   /* campos do intervalo em grelha compacta */
   .ed-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;margin-bottom:6px;}
-  .ed-info .inf.wide{grid-column:1 / -1;}
+  .ed-info .inf.wide,.ed-info .bm-row{grid-column:1 / -1;max-width:none}
   .ed-info .inf{min-width:0;}
   .ed-info .inf label{font-size:10.5px;}
   .ed-info .dur input{width:34px;font-size:17px;}
@@ -2351,6 +2354,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     </div>
 
     <div class="ed-info" id="edInfo">
+      <div class="inf bm-row"><label>🎵 música do bloco</label><div class="bm" id="fMus"></div></div>
       <div class="inf wide"><label>intervalo</label><input type="text" id="fNome" maxlength="40" placeholder="opcional (ex: Aquecimento)"></div>
       <div class="inf"><label>duração do intervalo</label><div class="dur"><input type="number" id="fMin" min="0">:<input type="number" id="fSec" min="0" max="59"></div></div>
       <div class="inf ro"><label>início</label><div class="val" id="fStart">0:00</div></div>
@@ -2359,7 +2363,6 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       <div class="inf"><label>intensidade</label><div class="val rng" id="fRange">—</div><div class="dur exact" id="fIntWrap"><span class="ex-l">alvo</span><input type="number" id="fFtp" min="0" max="250"><span id="fUnit">% FTP</span></div><select id="fZsel" class="zsel" style="display:none"></select><div class="ztag" id="fZone">—</div></div>
       <div class="inf wide"><label>técnica</label><select id="fTecSel" class="zsel tec-sel"></select><input type="text" id="fTec" maxlength="80" placeholder="escreve a técnica" style="display:none"></div>
       <div class="inf wide"><label title="Quanto tempo cada música toca neste bloco quando o 🎛️ Estúdio enche a aula (ex.: bloco de 6 min com músicas de 2 a 3 min → 2 ou 3 músicas). Vazio = o valor geral do Estúdio.">⏱ cada música toca</label><div class="dur"><span class="ex-l">de</span><input type="number" id="fMdA" min="0.5" max="60" step="0.5" placeholder="—" title="mínimo (min)"><span class="dash">a</span><input type="number" id="fMdB" min="0.5" max="60" step="0.5" placeholder="—" title="máximo (min)"><span class="ex-l">min</span></div></div>
-      <div class="inf wide bm-row"><label>🎵 música do bloco</label><div class="bm" id="fMus"></div></div>
     </div>
 
     <div class="zfeel" id="fFeel"></div>
@@ -14996,8 +14999,7 @@ const SR3 = (()=>{
       ? '<div class="bm-on"><span class="bm-n" title="' + escapeHtml(m.nome || '') + '">' + ico + ' ' + escapeHtml(m.nome || 'Música') + (m.dur ? ' <small>' + bmFmt(m.dur) + '</small>' : '') + '</span>' +
         '<label class="bm-ini" title="Em que segundo da música começa (ex.: no refrão)">começa aos <button type="button" data-bm="-">−</button><input type="text" id="fMusIni" value="' + bmFmt(m.ini) + '" inputmode="numeric"><button type="button" data-bm="+">+</button></label>' +
         '<button type="button" class="bm-b" data-bm="ouve">' + (BM.ouve ? '⏹ parar' : '▶ ouvir') + '</button><button type="button" class="bm-b" data-bm="troca">🔁 trocar</button><button type="button" class="bm-b bm-x" data-bm="tira" title="Tirar a música deste bloco">🗑</button></div>'
-      : '<div class="bm-off"><button type="button" class="bm-b" data-bm="fich">💾 ficheiro do PC</button><button type="button" class="bm-b" data-bm="link">🟢 Spotify / 🔗 link</button>' +
-        '<span class="bm-dica">A música começa com o bloco e continua até outro bloco ter música.</span></div>';
+      : '<div class="bm-off" title="A música começa com o bloco e continua até outro bloco ter música."><button type="button" class="bm-b" data-bm="fich">💾 ficheiro do PC</button><button type="button" class="bm-b" data-bm="link">🟢 Spotify / 🔗 link</button></div>';
   }
   async function bmPoeFicheiro(b, file, h){
     if(!b || !file) return; toast('A preparar a música…');
