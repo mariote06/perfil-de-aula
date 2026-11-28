@@ -327,6 +327,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .bm{display:flex;justify-content:center;width:100%}
 /* 🎵 música do bloco: primeira coluna (à esquerda) da linha do bloco — título em cima, botões por baixo */
 .ed-info .bm-row{max-width:360px}.ed-info .bm-row .bm-off{flex-direction:column;align-items:stretch;gap:4px}.ed-info .bm-row .bm-b{white-space:nowrap;padding:4px 10px;font-size:12px}   /* um botão por cima do outro */.ed-info .bm-row .bm-on{max-width:360px}
+.bm-b.bm-sp{border-color:#1DB954;color:#1ED760}.bm-b.bm-sp:hover{background:rgba(29,185,84,.12);border-color:#1ED760}
 @media (min-width:901px) and (max-width:1500px){ .ed-info{gap:10px 16px} }.bm-on,.bm-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
 .bm-b,.bm-ini button{background:var(--surface-2,#1b2230);border:1px solid var(--border,#2a3240);color:var(--text,#E8ECF2);border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
 .bm-b:hover{border-color:#E8722C}.bm-x{padding:6px 8px}.bm-n{font:700 13px Inter,sans-serif;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bm-n small{color:var(--muted,#8A93A3);font-weight:600}
@@ -2385,7 +2386,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         <button class="tool ic" id="undoBtn" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
         <button class="tool ic" id="redoBtn" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
         <span class="ed-zoom"><button class="tool" id="zoomOutBtn" title="Afastar" aria-label="Afastar">−</button><span>Zoom</span><button class="tool" id="zoomInBtn" title="Aproximar" aria-label="Aproximar">+</button></span>
-        <button class="tool pill" id="previewBtn" title="Ensaiar a aula na projeção">▶ Ensaiar</button>
+        <button class="tool pill" id="previewBtn" title="Pré-visualizar a aula na projeção">▶ PRÉ-VISUALIZAR</button>
       </div>
       <div class="ed-links right">
         <button class="tool pri" id="cmdSaveBtn" title="Guardar a aula">Guardar</button>
@@ -2745,7 +2746,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     {name:'Z7 Explosão',    max:9999,css:'--z6', feel:F[6]},
   ];
   // blocos especiais: separador de segmento (lilás) e retorno à calma (sempre o último)
-  const SEG_Z  = {name:'Segmento · Z1', css:'--seg', feel:'Transição em Z1: pedala leve e prepara-te para o próximo segmento.'};
+  const SEG_Z  = {name:'Segmento · Z1 Recuperação ativa', css:'--seg', feel:'Recuperação ativa em Z1: pedala leve, solta as pernas e prepara-te para o próximo segmento.'};   // a divisão do bloco é sempre Z1 e pode ter música
   const COOL_Z = {name:'Retorno à calma', css:'--cool', feel:'Baixa a intensidade aos poucos, respira fundo e deixa o coração descer.'};
   // Z1 no início da aula (antes do primeiro bloco acima de Z1) é Aquecimento; a meio e no fim é Recuperação
   function zNome(zone, L, i){
@@ -3787,7 +3788,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     // cada ferramenta tem a sua cor, diferente das zonas e dos degraus de baixo
     const TC = ['#7B7BFF', '#F2B33D', '#9BD94A', '#FF7A66'];   // Modelos índigo, Aula rápida âmbar, Regras lima, Importar coral
     h += '<div class="zs-grp"><div class="zs-col"><div class="zs-tools">' + T.map((t, i)=> '<button class="zt zt-c" id="' + t[0] + '" title="' + t[3] + '" style="--c:' + TC[i] + '"><span class="zs-luz" aria-hidden="true"></span>' + ICO[t[1]] + '<span>' + t[2] + '</span></button>').join('') + '</div><div class="zs-xrow">'
-      + X('zbSplit', 'split', 'Dividir bloco', 'Separador de segmento: na projeção mostra o segmento seguinte', zoneColor('--seg') || '#A35CFF')
+      + X('zbSplit', 'split', 'Dividir bloco', 'Divisão do bloco: recuperação ativa em Z1 (pode levar música do bloco); na projeção mostra o segmento seguinte', zoneColor('--seg') || '#A35CFF')
       + X('zbCool', 'cool', 'Arrefecimento', 'Arrefecimento: acrescenta o retorno à calma (fica sempre no fim da aula)', zoneColor('--cool') || '#1FC8B0')
       + X('zbFtpTest', 'xadrez', 'Teste FTP', 'Teste FTP de 20 minutos (Allen-Coggan): acrescenta o bloco de teste à aula (ou monta a aula inteira de teste). No fim a app calcula o FTP de cada aluno', '#D9DCE1')
       + X('zbJogos', 'rota', 'Jogos e percursos', 'Jogos e percursos virtuais: escolhe um jogo para cada bloco da aula', '#FF4FA3')
@@ -12808,15 +12809,15 @@ const SR3 = (()=>{
   // nota de energia 1–10 (ou a que escreveste à mão)
   function estEnergia(t){ const v = estEnergiaV(t); return v == null ? null : Math.max(1, Math.min(10, Math.round(v))); }
   // zona do bloco para a música: Z1, Z2, Z3 e "forte" (Z4–Z7 contam como uma só, 4); 0 = segmento ou sem intensidade
-  function estZonaMus(b){ if(!b || b.tipo === 'seg') return 0; const f = +b.ftp || 0; if(!f) return 0; return Math.min(4, (modoAtual() === 'fc' ? zoneIdx(f, 'fc') : zoneIdx(f, 'ftp')) + 1); }   // por FC: Z4 e Z5 contam como fortes
+  function estZonaMus(b){ if(!b) return 0; const f = +b.ftp || 0; if(!f) return 0; return Math.min(4, (modoAtual() === 'fc' ? zoneIdx(f, 'fc') : zoneIdx(f, 'ftp')) + 1); }   // por FC: Z4 e Z5 contam como fortes
   // 😓 fadiga acumulada no instante T (0 = início, 1 = fim): carga dos blocos já feitos (duração × intensidade²) a dividir pela carga da aula toda
   function estFadiga(T){ const BL = current.blocos || []; let s = 0, feito = 0, tot = 0;
-    for(const b of BL){ const d = blockDurationSec(b), f = b.tipo === 'seg' ? 0 : (+b.ftp || 0) / 100, c = d * f * f; tot += c;
+    for(const b of BL){ const d = blockDurationSec(b), f = (+b.ftp || 0) / 100, c = d * f * f; tot += c;
       if(T >= s + d) feito += c; else if(T > s) feito += c * (T - s) / d; s += d; }
     return tot > 0 ? Math.max(0, Math.min(1, feito / tot)) : 0; }
   // intensidade pedida pelo bloco (da % FTP): aquecimento ~2–3 · Z2 ~4 · limiar ~7 · VO2/sprint 9–10
   // ⚡ nos blocos duros (≥ 91% FTP) o alvo sobe com a fadiga: o mesmo Z4 pede ~6 no início e ~8 no fim (é a música que tem de "puxar")
-  function estAlvoEn(T){ let s = 0; for(const b of (current.blocos || [])){ const d = blockDurationSec(b); if(T < s + d){ if(b.tipo === 'seg') return null; const f = +b.ftp || 0; if(!f) return null;
+  function estAlvoEn(T){ let s = 0; for(const b of (current.blocos || [])){ const d = blockDurationSec(b); if(T < s + d){ const f = +b.ftp || 0; if(!f) return null;
       let a = estZonaMus(b) >= 4 ? 8 + 1.6 * estFadiga(s + d / 2) : (f - 30) / 9.5;   // 💪 Z4–Z7: sem distinção entre zonas, música forte (8 no início → 9,6 no fim da aula)
       return Math.max(1, Math.min(10, Math.round(a * 10) / 10)); } s += d; } return null; }
   const EST_ENC = ['', '#3b6fd9', '#3f8fe0', '#3fb4d9', '#3fd0a6', '#5fd068', '#a8d04a', '#e0c44a', '#f0954a', '#f0664a', '#e8384f'];
@@ -13108,7 +13109,7 @@ const SR3 = (()=>{
   function estKbps(t){ return t && t.tam && t.dur ? Math.round(t.tam * 8 / t.dur / 1000) : 0; }
   async function estCompleta(){ const L = estLib(); let mud = false; for(const t of L){ if((t.tam && t.fich) || t.dir || t.fh) continue; const r = await audGet('mlib:' + t.id); if(r && r.blob){ t.tam = r.blob.size; t.fich = t.fich || r.nome; mud = true; } } if(mud){ estGravaLib(L); estPinta(); } }
   function estCadDe(bpm){ return Math.round(bpm * estMu(bpm) * 10) / 10; }
-  function estCad(b){ if(!b || b.tipo === 'seg') return -1; return Math.round(((b.rpm || 0) + (b.rpm2 || b.rpm || 0)) / 2); }
+  function estCad(b){ if(!b) return -1; return Math.round(((b.rpm || 0) + (b.rpm2 || b.rpm || 0)) / 2); }
   function estAssin(){ return (current.blocos || []).map(b=> blockDurationSec(b) + ':' + estCad(b)).join(','); }
   // ===================== 🎯 ENCAIXE POR MOMENTO (fase 1) =====================
   // 1) a "forma" de cada música: intro, quebras, drops e final, tirada da curva de energia (ec, um valor a cada 2 s)
@@ -13147,8 +13148,8 @@ const SR3 = (()=>{
   const EST_MOM_N = { aq: 'aquecimento', plano: 'plano', subida: 'subida', rec: 'recuperação', sprint: 'sprint', forte: 'intervalo forte', calma: 'retorno à calma' };
   function estMomentos(){ const BL = current.blocos || [], R = []; let s = 0, trab = false;
     BL.forEach(b=>{ const d = blockDurationSec(b), nome = String(b.nome || ''), tec = String(b.tecnica || ''), f = +b.ftp || 0, seg = b.tipo === 'seg';
-      const en = seg || !f ? null : Math.max(1, Math.min(10, (f - 30) / 9.5)); let r = 'plano';
-      if(b.tipo === 'cool' || /retorno|calma|along/i.test(nome)) r = 'calma';
+      const en = !f ? null : Math.max(1, Math.min(10, (f - 30) / 9.5)); let r = 'plano';
+      if(seg || b.tipo === 'cool' || /retorno|calma|along/i.test(nome)) r = 'calma';   // divisão do bloco = recuperação ativa: música calma
       else if(/aquec/i.test(nome) || (!trab && f && f < 66)) r = 'aq';
       else if(estZonaMus(b) >= 4) r = 'forte';   // 💪 Z4, Z5, Z6 e Z7 são todos "forte" (sem distinção entre zonas)
       else if(/sprint/i.test(tec)) r = 'sprint';
@@ -14322,8 +14323,7 @@ const SR3 = (()=>{
   //      se nenhuma das melhores chega para o bloco todo, usa duas (ou mais); cada clique no mesmo bloco traz músicas novas ----
   function estBlocoEm(T){ let t = 0; const BL = current.blocos || []; for(let i = 0; i < BL.length; i++){ const d = blockDurationSec(BL[i]); if(T < t + d) return { i, b: BL[i], a: t, fim: t + d }; t += d; } return null; }
   function estSugereBloco(bi){
-    const BL = current.blocos || [], b = BL[bi]; if(!b) return; if(b.tipo === 'seg'){ toast('🎵 Este bloco é um segmento (pausa): não leva música.'); return; }
-    if(!estPool().length){ toast('🎵 Ainda não há músicas analisadas na biblioteca: liga a pasta 📁 primeiro.'); return; }
+    const BL = current.blocos || [], b = BL[bi]; if(!b) return;     if(!estPool().length){ toast('🎵 Ainda não há músicas analisadas na biblioteca: liga a pasta 📁 primeiro.'); return; }
     let a = 0; for(let i = 0; i < bi; i++) a += blockDurationSec(BL[i]); const fim = a + blockDurationSec(b), d = fim - a, cad = estCad(b);
     const M = current.mix = Object.assign({ trans: 'eq', vol: .85, pistas: 2 }, current.mix || {}); M.itens = M.itens || []; if(!EST_TRANS[M.trans]) M.trans = 'eq';
     // tira o que já estava neste bloco (começava dentro dele); o que vem de trás fica, e faz a transição para a nova
@@ -14959,7 +14959,7 @@ const SR3 = (()=>{
       if(!f) return { erro: 'A música "' + (m.nome || '') + '" não está neste PC: volta a escolher o ficheiro no bloco.' };
       const url = URL.createObjectURL(f); return { P: audElPlayer(url), url }; }
     if(src === 'url'){ const rec = await audGet('u:' + m.url); if(rec && rec.blob){ const url = URL.createObjectURL(rec.blob); return { P: audElPlayer(url), url }; } return { P: audElPlayer(m.url) }; }
-    if(src === 'sptrack'){ if(!spLigado()) return { erro: '🟢 Liga o Spotify (faixa de áudio da aula) para tocar as músicas do Spotify dos blocos.' }; return { P: bmSpPlayer(m) }; }
+    if(src === 'sptrack'){ if(!spLigado()) return { erro: '🟢 O Spotify não está ligado neste PC: carrega em "🟢 Ligar o Spotify" na música do bloco (conta Premium).' }; return { P: bmSpPlayer(m) }; }
     return { erro: 'Fonte de música desconhecida' };
   }
   async function bmEnsure(m){
@@ -14991,13 +14991,22 @@ const SR3 = (()=>{
   }
   // ---- no editor: escolher a música do bloco, o segundo onde começa, ouvir e tirar ----
   function bmFmt(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  // música do Spotify sem nome/duração (escolhida antes de ligar o Spotify): completa quando o Spotify já está ligado
+  const BM_INFO = {};
+  function bmSpCompleta(b, m){
+    if(!m || m.src !== 'sptrack' || !spLigado() || (m.dur && m.nome !== 'Spotify · música') || BM_INFO[m.uri]) return; BM_INFO[m.uri] = 1;
+    spWeb('/tracks/' + String(m.uri).split(':').pop()).then(j=>{ if(!j) return;
+      (current.blocos || []).forEach(x=>{ const q = bmMusDe(x); if(q && q.src === 'sptrack' && q.uri === m.uri){ q.nome = (j.name || 'Música') + (j.artists && j.artists[0] ? ' · ' + j.artists[0].name : ''); q.dur = Math.round((j.duration_ms || 0) / 100) / 10; } });
+      persist(); if(selected() === b) bmPinta(b); }).catch(()=>{ delete BM_INFO[m.uri]; });
+  }
   function bmPinta(b){
     const box = $('fMus'); if(!box) return;
-    if(!b || b.tipo === 'seg'){ box.innerHTML = '<span class="bm-dica">—</span>'; return; }
-    const m = bmMusDe(b), ico = m ? ({ file: '💾', url: '🔗', sptrack: '🟢' }[m.src || 'file'] || '🎵') : '';
+    if(!b){ box.innerHTML = '<span class="bm-dica">—</span>'; return; }   // a divisão do bloco (recuperação ativa) também leva música
+    const m = bmMusDe(b), ico = m ? ({ file: '💾', url: '🔗', sptrack: '🟢' }[m.src || 'file'] || '🎵') : ''; bmSpCompleta(b, m);
     box.innerHTML = m
       ? '<div class="bm-on"><span class="bm-n" title="' + escapeHtml(m.nome || '') + '">' + ico + ' ' + escapeHtml(m.nome || 'Música') + (m.dur ? ' <small>' + bmFmt(m.dur) + '</small>' : '') + '</span>' +
         '<label class="bm-ini" title="Em que segundo da música começa (ex.: no refrão)">começa aos <button type="button" data-bm="-">−</button><input type="text" id="fMusIni" value="' + bmFmt(m.ini) + '" inputmode="numeric"><button type="button" data-bm="+">+</button></label>' +
+        (m.src === 'sptrack' && !spLigado() ? '<button type="button" class="bm-b bm-sp" data-bm="splig" title="Liga a tua conta Spotify Premium neste PC para tocar as músicas do Spotify dos blocos (deixa a app do Spotify ou open.spotify.com aberta)">🟢 Ligar o Spotify</button>' : '') +
         '<button type="button" class="bm-b" data-bm="ouve">' + (BM.ouve ? '⏹ parar' : '▶ ouvir') + '</button><button type="button" class="bm-b" data-bm="troca">🔁 trocar</button><button type="button" class="bm-b bm-x" data-bm="tira" title="Tirar a música deste bloco">🗑</button></div>'
       : '<div class="bm-off" title="A música começa com o bloco e continua até outro bloco ter música."><button type="button" class="bm-b" data-bm="fich">💾 ficheiro do PC</button><button type="button" class="bm-b" data-bm="link">🟢 Spotify / 🔗 link</button></div>';
   }
@@ -15019,7 +15028,7 @@ const SR3 = (()=>{
       if(L.tipo !== 'track'){ toast('Para um bloco usa o link de UMA música (não de playlist ou álbum).'); return; }
       m = { src: 'sptrack', uri: L.uri, nome: 'Spotify · música', dur: 0, ini: 0 };
       if(spLigado()){ try{ const j = await spWeb('/tracks/' + L.uri.split(':').pop()); m.nome = (j.name || 'Música') + (j.artists && j.artists[0] ? ' · ' + j.artists[0].name : ''); m.dur = Math.round((j.duration_ms || 0) / 100) / 10; }catch(e){} }
-      else toast('🟢 Para tocar músicas do Spotify, liga o Spotify na faixa de áudio da aula (conta Premium).');
+      else toast('🟢 Para tocar esta música, carrega em "🟢 Ligar o Spotify" na música do bloco (conta Premium).');
     } else if(L.src === 'url'){ m = { src: 'url', url: L.url, nome: L.nome, dur: 0, ini: 0 };
       try{ m.dur = Math.round(await new Promise(res=>{ const el = new Audio(); el.preload = 'metadata'; el.onloadedmetadata = ()=> res(el.duration || 0); el.onerror = ()=> res(0); el.src = L.url; setTimeout(()=> res(0), 8000); }) * 10) / 10; }catch(e){} }
     else { toast('Para os blocos: ficheiro do PC, música do Spotify ou link direto de um ficheiro.'); return; }
@@ -15043,6 +15052,7 @@ const SR3 = (()=>{
       else if(k === 'troca'){ if(confirm('Trocar a música deste bloco?\n\nOK = ficheiro do PC · Cancelar = link do Spotify / ficheiro online')) esc(); else bmPoeLink(b); }
       else if(k === 'tira'){ pushUndo(); delete b.mus; renderEditor(); }
       else if(k === 'ouve') bmOuve(b);
+      else if(k === 'splig'){ toast('🟢 A abrir o Spotify para autorizar… depois voltas a esta aula.'); spLogin(); }
       else if(k === '-' || k === '+'){ const m = bmMusDe(b); if(!m) return; m.ini = Math.max(0, Math.min(m.dur ? m.dur - 5 : 3600, (m.ini || 0) + (k === '+' ? 5 : -5))); persist(); bmPinta(b); if(BM.ouve){ clearTimeout(BM.ouve); BM.ouve = null; bmOuve(b); } } });
     box.addEventListener('change', e=>{ if(e.target.id !== 'fMusIni') return; const b = selected(), m = bmMusDe(b); if(!m) return;
       const p = String(e.target.value).split(':').map(x=> parseInt(x, 10) || 0), s = p.length > 1 ? p[0] * 60 + p[1] : p[0];
