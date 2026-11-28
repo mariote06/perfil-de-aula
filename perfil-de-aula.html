@@ -14978,7 +14978,7 @@ const SR3 = (()=>{
     if(BM.key !== A.k){ if(BM.P){ try{ BM.P.pause(); }catch(e){} } bmEnsure(A.m).then(ok=>{ if(ok && playing) bmSync(typeof elapsedNow === 'function' && livePlaying ? elapsedNow() : T, playing, true); }); return true; }
     const P = BM.P; if(!P) return true;
     let vol = A.m.vol != null ? A.m.vol : (current.audio && current.audio.vol != null ? current.audio.vol : .8);
-    if(A.desde < 1.5) vol *= Math.max(.15, A.desde / 1.5);
+    if(A.desde < 1.5 && P.tipo !== 'spapi') vol *= Math.max(.15, A.desde / 1.5);   // no Spotify o volume só muda 1×/s: sem fade de entrada (começava quase sem som)
     if(A.fimEm < 1.2) vol *= Math.max(0, A.fimEm / 1.2);
     if(A.m.dur && A.m.dur - A.pos < 3) vol *= Math.max(0, (A.m.dur - A.pos) / 3);
     const tot = audTot(); if(tot - T < 6) vol *= Math.max(0, (tot - T) / 6);
@@ -15079,7 +15079,7 @@ const SR3 = (()=>{
       const T = audPrevT();
       if(T >= audTot()){ edPos = audTot(); audPrevStop(); return; }
       edPos = T;
-      if(audP && !edArrasto && performance.now() - ult > 900){ ult = performance.now(); audSync(T, true); }
+      if(!edArrasto && performance.now() - ult > 900){ ult = performance.now(); audSync(T, true); }   // também sem faixa da aula: música do bloco (volume, troca de bloco) e mistura do Estúdio
       edPhSync(true);
       audPrevRaf = requestAnimationFrame(loop);
     };
@@ -15089,12 +15089,12 @@ const SR3 = (()=>{
     const ativo = audPrevOn;
     if(ativo) edPos = Math.min(audPrevT(), audTot());
     audPrevOn = false; cancelAnimationFrame(audPrevRaf);
-    if(ativo && audP) try{ audP.pause(); }catch(e){}
+    if(ativo) try{ audSync(edPos, false); }catch(e){}   // pára tudo: faixa da aula, música do bloco e mistura
     if(ativo){ edPlayUi(); edPhSync(); }
   }
   function edIrPara(T){   // muda a posição (a arrastar, a clicar na régua ou com ⏮ ⏭)
     edPos = Math.max(0, Math.min(audTot(), T));
-    if(audPrevOn){ audPrevT0 = edPos; audPrevAt = performance.now(); if(audP && !edArrasto) audSync(edPos, true, true); }
+    if(audPrevOn){ audPrevT0 = edPos; audPrevAt = performance.now(); if(!edArrasto) audSync(edPos, true, true); }
     edPhSync();
   }
   function edPlayUi(){
