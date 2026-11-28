@@ -1087,6 +1087,14 @@ html.fs-on .live-head .fs-btn{display:none;}
   .qr-ts{grid-column:1/-1;font-size:12.5px;color:#cfd6e4}.qr-tf{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;color:#9aa6bf}.qr-tf i{font-style:normal;color:#ffc83d;letter-spacing:1px}.qr-tf em{font-style:normal;color:#4a5370}
   .qr-bt{display:flex;justify-content:flex-end;gap:10px}.qr-bt button{background:#1f2638;border:1px solid #34405e;color:#e8ecf4;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}.qr-bt .qr-go{background:#2563eb;border-color:#2563eb}
 .rt-ov{z-index:9750}.rt-ov .qr-box{width:min(920px,100%)}
+  .ze{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ze-t{background:#141619;border:1px solid #2C3038;border-radius:12px;padding:10px 12px}.ze-t h4{margin:0 0 8px;font:700 13.5px Inter,sans-serif;color:#E6E7EA}
+  .ze-r{display:grid;grid-template-columns:4px 30px minmax(0,1fr) 56px 12px 64px 52px;align-items:center;gap:6px;padding:5px 0;border-top:1px solid #22262d;font-size:13px}
+  .ze-r:first-of-type{border-top:0}.ze-r i{height:22px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}.ze-r b{color:#fff}.ze-nm{color:#A3A8B1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ze-r em{color:#6b7280;font-style:normal;text-align:center}.ze-r u{text-decoration:none;color:#6b7280;font-size:11px}.ze-f{text-align:right;font-variant-numeric:tabular-nums;color:#C9CDD4}.ze-max{text-align:left;color:#fff;font-weight:700}
+  .ze-n{width:100%;box-sizing:border-box;background:#0f1114;border:1px solid #3a3f49;border-radius:8px;color:#fff;font:600 13px Inter,sans-serif;padding:5px 6px;text-align:right}.ze-n:focus{outline:none;border-color:var(--c)}.ze-n:disabled{opacity:.7;border-color:#22262d}
+  .ze-err{margin:10px 0 0;color:#FF8A80;font-size:13px}
+  @media (max-width:700px){ .ze{grid-template-columns:1fr} }
   .rt-tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid #2c3550;flex-wrap:wrap}.rt-tabs button{background:none;border:0;border-bottom:3px solid transparent;color:#9aa6bf;font:700 13.5px Inter,sans-serif;padding:8px 12px;cursor:pointer}.rt-tabs button.on{color:#fff;border-bottom-color:#FFD60A}.rt-tabs small{background:#2c3550;border-radius:9px;padding:1px 7px;margin-left:4px;font-size:11px}
   .rt-l{display:flex;flex-direction:column;gap:8px}.rt-i{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:8px 14px;background:#1a2032;border:1px solid #29324a;border-left:5px solid var(--c);border-radius:12px;padding:10px 12px}
   .rt-t b{color:var(--c);font-size:14px;display:block}.rt-t b small{color:#FFD60A;font-size:11px}.rt-t span{display:block;font-size:12px;color:#cfd6e4;margin:2px 0}.rt-t i{font-style:normal;font-size:11.5px;color:#7FB2FF;font-weight:600;line-height:1.4}
@@ -2109,7 +2117,16 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 .zs:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,#2C3038);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 32%,#17191D),#141619 72%)}
 .zs .zs-luz{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);box-shadow:0 0 18px 3px var(--c)}
 .zs b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;line-height:1}
-.zs-grp{flex:4 1 0;min-width:0;align-self:flex-end;height:128px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;margin-left:8px}   /* 128 px = altura da Z7 */
+.zs-grp{flex:4.9 1 0;min-width:0;align-self:flex-end;height:128px;display:flex;gap:10px;margin-left:8px}
+.zs-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+/* 🎛️ Estúdio de música: quadrado com a altura das 2 linhas ao lado; luz com as cores das zonas */
+.zs-est{flex:none;width:128px;height:128px;position:relative;overflow:hidden;border-radius:12px;border:1px solid #2C3038;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px 8px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,214,10,.16),transparent 60%),linear-gradient(180deg,#1d2026,#141619 80%);transition:transform .15s ease,border-color .15s ease}
+.zs-est:hover{transform:translateY(-3px);border-color:#4A4F59}
+.zs-est .zs-luz{position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--z0),var(--z1),var(--z2),var(--z3),var(--z4),var(--z5),var(--z6));box-shadow:0 0 18px 3px rgba(255,140,40,.55)}
+.zs-est svg{width:38px;height:38px;fill:none;stroke:#FFD60A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zs-est small{font:600 12px Inter,sans-serif;color:#E6E7EA;text-align:center;line-height:1.15}
+.zs-est i{font:800 11px Inter,sans-serif;font-style:normal;letter-spacing:.12em;color:#0b0d10;background:#FFD60A;border-radius:6px;padding:2px 7px}   /* 128 px = altura da Z7 */
 /* os 8 botões a seguir à Z7 têm todos o mesmo tamanho: 4 colunas iguais, 60 px de altura, ícone por cima do nome */
 .zs-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1 1 0}
 .zs-tools .zt{height:100%;min-height:0;padding:0 4px 9px;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;border-radius:12px;font-size:11px;font-weight:600;line-height:1.1;text-align:center}
@@ -2125,6 +2142,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 .zs-xrow .zs{flex:1 1 0;height:auto}
 .zs-xrow .zs svg{width:22px;height:22px}
 .zs-xrow .zs{padding-bottom:9px}
+@media (min-width:901px) and (max-width:1500px){ .zs-grp{flex:6.4 1 0} .zs-row{gap:8px} }
 @media (min-width:901px) and (max-width:1500px){ .zs-tools .zt svg,.zs-xrow .zs svg{width:18px;height:18px;margin-bottom:1px} .zs-tools .zt,.zs-xrow .zs{padding-bottom:7px} }
 /* 🏁 Teste FTP: xadrez em degradê (forte em cima, a desaparecer no escuro em baixo), faixa de xadrez no topo */
 #zbFtpTest{background:linear-gradient(180deg,rgba(20,22,25,.02) 0%,rgba(20,22,25,.55) 34%,rgba(20,22,25,.93) 58%,#141619 72%),repeating-conic-gradient(#D9DCE1 0 25%,#2A2D33 0 50%) 0 0/14px 14px}
@@ -2216,7 +2234,8 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   #editor .zbtns{padding:14px;gap:14px;margin:4px -4px 12px}
   .zs-row{height:auto;min-height:110px;gap:6px;flex-wrap:wrap}
   .zs-row>.zs{flex:1 1 0}
-  .zs-grp{flex:1 1 100%;margin:6px 0 0;height:auto}
+  .zs-grp{flex:1 1 100%;margin:6px 0 0;height:auto;flex-direction:column;gap:6px} .zs-col{gap:6px}
+  .zs-est{width:100%;height:56px;flex-direction:row;gap:10px;padding:6px 12px} .zs-est svg{width:24px;height:24px}
   .zs-xrow .zs{height:62px} .zs-tools{flex:none;gap:6px} .zs-tools .zt{height:62px}
   .zs-xrow{gap:6px}
   .zs b{font-size:20px} .zs small{font-size:9.5px}
@@ -2736,17 +2755,17 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   const rootStyle = getComputedStyle(document.documentElement);
   function zoneColor(cssVar){ return rootStyle.getPropertyValue(cssVar).trim(); }
   // zonas de frequência cardíaca (% da FC máxima)
-  const ZONES_FC = [   // % da FC máxima (2026-11-28): Z1 50–60 · Z2 60–70 · Z3 70–80 · Z4 80–90 · Z5 90–100 · Z6 N/A (não se usa) · Z7 MÁX (acima de 100%)
-    {name:'Z1 Muito leve', max:60,   css:'--z0', feel:'Muito leve: ideal para aquecimento e recuperação ativa.'},
-    {name:'Z2 Leve',       max:70,   css:'--z1', feel:'Leve: desenvolve a resistência aeróbia de base e usa mais gordura como energia.'},
-    {name:'Z3 Moderada',   max:80,   css:'--z2', feel:'Moderada: melhora a capacidade aeróbia e a resistência, com esforço mais marcado.'},
-    {name:'Z4 Intensa',    max:90,   css:'--z3', feel:'Intensa: trabalha perto do limiar anaeróbio e melhora a tolerância ao esforço.'},
-    {name:'Z5 Máxima',     max:100,  css:'--z4', feel:'Máxima: esforços curtos e muito intensos, focados em potência e VO₂máx.'},
-    {name:'Z6 N/A',        max:100,  css:'--z5', feel:'Não se usa no treino por FC.'},
-    {name:'Z7 MÁX',        max:9999, css:'--z6', feel:'MÁX: esforço máximo e muito curto, tudo o que tens.'},
+  const ZONES_FC = [   // % da FC máxima (2026-11-28, v2): Z1 50–65 · Z2 65–75 · Z3 75–80 · Z4 80–85 · Z5 85–90 · Z6 90–100 · Z7 MÁX (acima de 100%). Os limites podem ser mudados pelos gestores (Regras → Zonas de treino)
+    {name:'Z1 Muito leve',     max:65,   css:'--z0', feel:'Muito leve: ideal para aquecimento e recuperação ativa.'},
+    {name:'Z2 Leve',           max:75,   css:'--z1', feel:'Leve: desenvolve a resistência aeróbia de base e usa mais gordura como energia.'},
+    {name:'Z3 Moderada',       max:80,   css:'--z2', feel:'Moderada: melhora a capacidade aeróbia e a resistência, com esforço mais marcado.'},
+    {name:'Z4 Exigente',       max:85,   css:'--z3', feel:'Exigente: ritmo forte e controlado, a aproximar do limiar.'},
+    {name:'Z5 Intensa',        max:90,   css:'--z4', feel:'Intensa: trabalha perto do limiar anaeróbio e melhora a tolerância ao esforço.'},
+    {name:'Z6 Máxima',         max:100,  css:'--z5', feel:'Máxima: esforços curtos e muito intensos, focados em potência e VO₂máx.'},
+    {name:'Z7 MÁX',            max:9999, css:'--z6', feel:'MÁX: esforço máximo e muito curto, tudo o que tens.'},
   ];
-  // zona de FC equivalente a cada zona de potência (a Z6 de FC é N/A: a Z6 de potência fica na Z5 de FC) e índice "de potência" de cada zona de FC
-  const FC_DE_FTP = [0, 1, 2, 3, 4, 4, 6], FTP_DE_FC = [0, 1, 2, 3, 4, 5, 6];
+  // zona de FC equivalente a cada zona de potência e índice "de potência" de cada zona de FC (7 ↔ 7, uma a uma)
+  const FC_DE_FTP = [0, 1, 2, 3, 4, 5, 6], FTP_DE_FC = [0, 1, 2, 3, 4, 5, 6];
   function modoAtual(){ return (typeof current !== 'undefined' && current && current.modo) || 'ftp'; }
   function zonesOf(m){ return (m || modoAtual()) === 'fc' ? ZONES_FC : ZONES; }
   function modoUnit(m){ const k = m || modoAtual(); return k === 'fc' ? '%FCmáx' : k === 'zonas' ? 'zona' : '%FTP'; }
@@ -2754,7 +2773,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   const ZONE_MID = [45, 65, 83, 98, 113, 135, 170];
   function zoneIdx(v, m){ const Z = zonesOf(m); const z = getZone(v, m); return Z.indexOf(z); }
   function snapZona(v){ return ZONE_MID[zoneIdx(v, 'ftp')]; }
-  const ZONE_MID_FC = [55, 65, 75, 85, 95, 95, 101];   // meio de cada zona em %FCmáx (Z6 N/A; Z7 MÁX guarda-se como 101)
+  const ZONE_MID_FC = [58, 70, 78, 83, 88, 95, 101];   // meio de cada zona em %FCmáx (Z7 MÁX guarda-se como 101) — recalculado por zonasAplica
   function zoneMidNow(i){ return modoAtual() === 'fc' ? ZONE_MID_FC[i] : ZONE_MID[i]; }
   // alvo do intervalo: 0 = sem alvo exato, vale o intervalo da zona. Aulas antigas (sem campo) usam a intensidade.
   function alvoOf(b){ return !b ? 0 : (b.alvo === undefined || b.alvo === null ? (b.ftp || 0) : (b.alvo || 0)); }
@@ -2777,7 +2796,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   function scaleOf(m){ return (m || modoAtual()) === 'fc' ? {min:40, max:100} : {min:0, max:180}; }
   // conversão aproximada entre %FTP e %FCmáx (só para mudar o modo de uma aula já feita)
   // conversão zona a zona (mantém a zona e a posição dentro dela)
-  const FTP_B = [[40,55],[55,75],[75,90],[90,105],[105,120],[120,150],[150,200]], FC_B = [[50,60],[60,70],[70,80],[80,90],[90,95],[95,100],[101,103]];   // Z5–Z6 de potência cabem na Z5 de FC; a Z7 é a MÁX
+  const FTP_B = [[40,55],[55,75],[75,90],[90,105],[105,120],[120,150],[150,200]], FC_B = [[50,65],[65,75],[75,80],[80,85],[85,90],[90,100],[101,103]];   // zona a zona; a Z7 de FC é a MÁX — recalculado por zonasAplica
   function mapRange(v, from, to){
     for(let i=0;i<from.length;i++){
       const [lo,hi] = from[i];
@@ -3193,7 +3212,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // =====================================================================
   const ZONE_DEFAULTS = {
     ftp: [ {ftp:50, rpm:80}, {ftp:65, rpm:90}, {ftp:83, rpm:90}, {ftp:98, rpm:85}, {ftp:113, rpm:95}, {ftp:135, rpm:100}, {ftp:170, rpm:110} ],
-    fc:  [ {ftp:55, rpm:80}, {ftp:65, rpm:90}, {ftp:75, rpm:90}, {ftp:85, rpm:85}, {ftp:95, rpm:95}, {ftp:95, rpm:100}, {ftp:101, rpm:110} ],
+    fc:  [ {ftp:58, rpm:80}, {ftp:70, rpm:90}, {ftp:78, rpm:90}, {ftp:83, rpm:85}, {ftp:88, rpm:95}, {ftp:95, rpm:100}, {ftp:101, rpm:110} ],
     zonas: [ {ftp:45, rpm:80}, {ftp:65, rpm:90}, {ftp:83, rpm:90}, {ftp:98, rpm:85}, {ftp:113, rpm:95}, {ftp:135, rpm:100}, {ftp:170, rpm:110} ]
   };
   let TRACK_H = 260;
@@ -3695,9 +3714,41 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // botões grandes de zona (com a faixa de intensidade por baixo)
   const ZONE_RANGE = {
     ftp: ['0–55%', '56–75%', '76–90%', '91–105%', '106–120%', '121–150%', '>150%'],
-    fc:  ['50–60%', '60–70%', '70–80%', '80–90%', '90–100%', 'N/A', 'MÁX'],
+    fc:  ['50–65%', '65–75%', '75–80%', '80–85%', '85–90%', '90–100%', 'MÁX'],
     zonas: ['Recuperação', 'Resistência', 'Tempo', 'Limiar', 'VO2máx', 'Anaeróbio', 'Explosão']
   };
+  // ——— limites das zonas (topo da Z1 à Z6, + início da Z1 por FC). Editáveis pelos gestores em 📐 Regras → 🎯 Zonas de treino.
+  // Ficam na nuvem (Firebase: zonasTreino) e vão com cada aula ao vivo (sessions/<pin>/zonas) para a app do aluno usar as mesmas.
+  const ZLIM_ORIG = { ftp: [55, 75, 90, 105, 120, 150], fc: [65, 75, 80, 85, 90, 100], fcMin: 50 };
+  let ZLIM = JSON.parse(JSON.stringify(ZLIM_ORIG));
+  function zlimOk(v){
+    if(!v || typeof v !== 'object') return false;
+    const ok = (L, lo, hi)=> Array.isArray(L) && L.length === 6 && L.every((x, i)=> typeof x === 'number' && isFinite(x) && x > (i ? L[i-1] : lo) && x <= hi);
+    const m = typeof v.fcMin === 'number' ? v.fcMin : 50;
+    return m >= 30 && m < 100 && ok(v.ftp, 0, 400) && ok(v.fc, m, 100);
+  }
+  function zonasAplica(v){
+    ZLIM = zlimOk(v) ? { ftp: v.ftp.slice(), fc: v.fc.slice(), fcMin: typeof v.fcMin === 'number' ? v.fcMin : 50 } : JSON.parse(JSON.stringify(ZLIM_ORIG));
+    const F = ZLIM.ftp, C = ZLIM.fc, m = ZLIM.fcMin, r = Math.round;
+    F.forEach((x, i)=> ZONES[i].max = x); ZONES[6].max = 9999;
+    C.forEach((x, i)=> ZONES_FC[i].max = x); ZONES_FC[6].max = 9999;
+    ZONE_RANGE.ftp = F.map((x, i)=> (i ? F[i-1] + 1 : 0) + '–' + x + '%').concat('>' + F[5] + '%');
+    ZONE_RANGE.fc = C.map((x, i)=> (i ? C[i-1] : m) + '–' + x + '%').concat('MÁX');
+    ZONE_MID.splice(0, 7, ...[Math.max(1, F[0] - 10)].concat(F.slice(1).map((x, i)=> r((F[i] + x) / 2)), F[5] + 20));
+    ZONE_MID_FC.splice(0, 7, ...C.map((x, i)=> r(((i ? C[i-1] : m) + x) / 2)).concat(101));
+    FTP_B.splice(0, 7, ...F.map((x, i)=> [i ? F[i-1] : Math.min(40, x - 1), x]).concat([[F[5], Math.max(200, F[5] + 50)]]));
+    FC_B.splice(0, 7, ...C.map((x, i)=> [i ? C[i-1] : m, x]).concat([[101, 103]]));
+    ZONE_DEFAULTS.ftp.forEach((d, i)=> d.ftp = i ? ZONE_MID[i] : Math.max(1, F[0] - 5));
+    ZONE_DEFAULTS.fc.forEach((d, i)=> d.ftp = ZONE_MID_FC[i]);
+    ZONE_DEFAULTS.zonas.forEach((d, i)=> d.ftp = ZONE_MID[i]);
+  }
+  function zonasLim(){ return { ftp: ZLIM.ftp.slice(), fc: ZLIM.fc.slice(), fcMin: ZLIM.fcMin }; }
+  try{ const zc = JSON.parse(localStorage.getItem('prZonas') || 'null'); if(zc) zonasAplica(zc); }catch(e){}
+  // ouve a nuvem (chama-se depois de entrar): qualquer mudança de um gestor chega logo a todos os professores
+  let ZONAS_REF = null;
+  function zonasOuve(){ if(ZONAS_REF || typeof fbDb === 'undefined' || !fbDb) return; ZONAS_REF = fbDb.ref('zonasTreino');
+    ZONAS_REF.on('value', sn=>{ const v = sn.val(); zonasAplica(v); try{ if(v) localStorage.setItem('prZonas', JSON.stringify(v)); else localStorage.removeItem('prZonas'); }catch(e){}
+      try{ if(typeof current !== 'undefined' && current) render(); }catch(e){} try{ const rt = $('rtOv'); if(rt && rt.dataset.aba === 'zonas' && rt.__pinta && !rt.__sujo) rt.__pinta(); }catch(e){} }, ()=>{}); }
   const ICON_SPLIT = '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1"/><path d="M9 7v10M15 7v10"/></svg>';
   const ICON_COOL = '<svg viewBox="0 0 24 24"><path d="M3 7h6v10H3zM9 11h6v6H9zM15 14h6v3h-6z"/></svg>';
   const ICON_PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
@@ -3712,6 +3763,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     regras: '<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
     jogos: '<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>',
     imp: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    eq: '<svg viewBox="0 0 24 24"><path d="M4 20v-6M4 10V4M12 20v-9M12 7V4M20 20v-4M20 12V4M1.5 14h5M9.5 7h5M17.5 16h5"/></svg>',
     rota: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/></svg>',
     xadrez: '<svg viewBox="0 0 24 24"><path d="M5 21V3"/><rect x="5" y="4" width="14" height="9"/><g style="fill:var(--c);stroke:none"><rect x="5" y="4" width="3.5" height="3"/><rect x="12" y="4" width="3.5" height="3"/><rect x="8.5" y="7" width="3.5" height="3"/><rect x="15.5" y="7" width="3.5" height="3"/><rect x="5" y="10" width="3.5" height="3"/><rect x="12" y="10" width="3.5" height="3"/></g></svg>'   // 🏁 bandeira de xadrez (Teste FTP)
   };
@@ -3731,12 +3783,14 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       ['zbImport', 'imp', 'Importar', 'Importar aulas de um ficheiro .json']];
     // cada ferramenta tem a sua cor, diferente das zonas e dos degraus de baixo
     const TC = ['#7B7BFF', '#F2B33D', '#9BD94A', '#FF7A66'];   // Modelos índigo, Aula rápida âmbar, Regras lima, Importar coral
-    h += '<div class="zs-grp"><div class="zs-tools">' + T.map((t, i)=> '<button class="zt zt-c" id="' + t[0] + '" title="' + t[3] + '" style="--c:' + TC[i] + '"><span class="zs-luz" aria-hidden="true"></span>' + ICO[t[1]] + '<span>' + t[2] + '</span></button>').join('') + '</div><div class="zs-xrow">'
+    h += '<div class="zs-grp"><div class="zs-col"><div class="zs-tools">' + T.map((t, i)=> '<button class="zt zt-c" id="' + t[0] + '" title="' + t[3] + '" style="--c:' + TC[i] + '"><span class="zs-luz" aria-hidden="true"></span>' + ICO[t[1]] + '<span>' + t[2] + '</span></button>').join('') + '</div><div class="zs-xrow">'
       + X('zbSplit', 'split', 'Dividir bloco', 'Separador de segmento: na projeção mostra o segmento seguinte', zoneColor('--seg') || '#A35CFF')
       + X('zbCool', 'cool', 'Arrefecimento', 'Arrefecimento: acrescenta o retorno à calma (fica sempre no fim da aula)', zoneColor('--cool') || '#1FC8B0')
       + X('zbFtpTest', 'xadrez', 'Teste FTP', 'Teste FTP de 20 minutos (Allen-Coggan): acrescenta o bloco de teste à aula (ou monta a aula inteira de teste). No fim a app calcula o FTP de cada aluno', '#D9DCE1')
       + X('zbJogos', 'rota', 'Jogos e percursos', 'Jogos e percursos virtuais: escolhe um jogo para cada bloco da aula', '#FF4FA3')
-      + '</div></div></div></div>';
+      + '</div></div>'
+      + '<button class="zs-est" id="estBtn" title="Estúdio de música: monta a música da aula com as tuas músicas, BPM acertado à cadência e transições automáticas"><span class="zs-luz" aria-hidden="true"></span>' + ICO.eq + '<small>Estúdio de música</small><i>BPM</i></button>'
+      + '</div></div></div>';
     $('zoneDots').innerHTML = h;
   }
   function doSegments(){
@@ -3744,7 +3798,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     pushUndo();
     const m = modoAtual();
     const n = current.blocos.filter(x=> x.tipo === 'seg').length + 2;
-    const b = newBlock({ tipo:'seg', nome:'Segmento ' + n, min:1, sec:0, ftp: m === 'fc' ? 55 : (m === 'zonas' ? ZONE_MID[0] : 50), rpm:80, rpm2:85, tecnica:'Plano Sentado' });
+    const b = newBlock({ tipo:'seg', nome:'Segmento ' + n, min:1, sec:0, ftp: m === 'fc' ? ZONE_MID_FC[0] : (m === 'zonas' ? ZONE_MID[0] : 50), rpm:80, rpm2:85, tecnica:'Plano Sentado' });
     insertAt(selIdx >= 0 ? selIdx + 1 : current.blocos.length, b);
     render(); scrollToSel();
   }
@@ -4269,6 +4323,40 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     if(!confirm('⬆ Importar?\n\n• regras de ' + rg.length + ' tipos de treino (substituem as tuas desses tipos)\n• ' + tp.length + ' templates (juntam-se aos teus; os que já tens com o mesmo código são atualizados)')) return false;
     rg.forEach(g=>{ modRegrasMeus[g] = D.regras[g]; }); modGuardaRegras(); tp.forEach(t=> tplGrava(JSON.parse(JSON.stringify(tplNorm(t)))));
     toast('⬆ Importado: ' + rg.length + ' tipos e ' + tp.length + ' templates.'); return true; }
+  // ——— 🎯 Zonas de treino: edição dos limites por %FTP e por %FCmáx (só os gestores gravam; todos veem) ———
+  function zedCorpo(ZE){
+    const pode = eGestorFixo(auth && auth.currentUser), v = ZE.v   /* só o Mário e o Pedro (igual à regra zonasTreino do Firebase) */, dis = pode ? '' : ' disabled';
+    const tab = (k, Z, L, ini, uni)=>{
+      const lin = Z.map((z, i)=>{ const cor = zoneColor(z.css) || '#888', nm = escapeHtml(String(z.name).replace(/^Z\d\s*/, ''));
+        const de = i === 0 ? (k === 'fc' ? '<input type="number" class="ze-n" data-zl="fcMin" min="30" max="99" step="1" value="' + ini + '"' + dis + '>' : '<span class="ze-f">0</span>')
+                           : '<span class="ze-f" data-de="' + k + i + '">' + (k === 'ftp' ? L[i-1] + 1 : L[i-1]) + '</span>';
+        const ate = i < 6 ? '<input type="number" class="ze-n" data-zl="' + k + i + '" min="1" max="' + (k === 'fc' ? 100 : 400) + '" step="1" value="' + L[i] + '"' + dis + '>'
+                          : '<span class="ze-f ze-max">' + (k === 'fc' ? 'MÁX' : 'acima') + '</span>';
+        return '<div class="ze-r" style="--c:' + cor + '"><i></i><b>Z' + (i + 1) + '</b><span class="ze-nm">' + nm + '</span>' + (i < 6 ? de + '<em>–</em>' + ate + '<u>' + uni + '</u>' : '<span class="ze-f"' + (k === 'ftp' ? ' data-de7' : '') + '>' + (k === 'fc' ? '> 100' : '> ' + L[5]) + '</span><em></em>' + ate + '<u>' + (k === 'fc' ? '' : uni) + '</u>') + '</div>'; }).join('');
+      return '<div class="ze-t"><h4>' + (k === 'fc' ? '❤️ Por %FCmáx' : '⚡ Por %FTP') + '</h4>' + lin + '</div>'; };
+    return '<p class="qr-d" style="margin:0 0 10px">Os limites de cada zona valem para todos os professores, para o editor, para a projeção e para a app do aluno (vão com cada aula ao vivo). As aulas guardadas mantêm a % de cada bloco; só muda a zona em que cai.' + (pode ? '' : ' <b>Só os gestores podem alterar as zonas.</b>') + '</p>'
+      + '<div class="ze">' + tab('ftp', ZONES, v.ftp, 0, '%FTP') + tab('fc', ZONES_FC, v.fc, v.fcMin, '%FCmáx') + '</div>'
+      + '<p class="ze-err" hidden></p>'
+      + (pode ? '<div class="rt-top" style="margin-top:12px"><button type="button" class="rt-b pri" data-a="zguarda">💾 Guardar zonas</button><button type="button" class="rt-b" data-a="zdesfaz">↶ Desfazer alterações</button><button type="button" class="rt-b" data-a="zrepor">↺ Valores de origem</button></div>' : '');
+  }
+  function zedLe(ov, ZE){ const g = k=> { const x = ov.querySelector('[data-zl="' + k + '"]'); return x ? Math.round(parseFloat(x.value)) : NaN; };
+    ZE.v = { ftp: [0,1,2,3,4,5].map(i=> g('ftp' + i)), fc: [0,1,2,3,4,5].map(i=> g('fc' + i)), fcMin: g('fcMin') };
+    for(let i = 1; i < 7; i++){ const a = ov.querySelector('[data-de="ftp' + i + '"]'), b = ov.querySelector('[data-de="fc' + i + '"]');
+      if(a) a.textContent = isNaN(ZE.v.ftp[i-1]) ? '—' : ZE.v.ftp[i-1] + 1; if(b) b.textContent = isNaN(ZE.v.fc[i-1]) ? '—' : ZE.v.fc[i-1]; }
+    const zx = ov.querySelector('[data-de7]'); if(zx) zx.textContent = isNaN(ZE.v.ftp[5]) ? '—' : '> ' + ZE.v.ftp[5]; }
+  function zedVerifica(ov, ZE){ const ok = zlimOk(ZE.v), e = ov.querySelector('.ze-err'), b = ov.querySelector('[data-a="zguarda"]');
+    if(e){ e.hidden = ok; e.textContent = ok ? '' : '⚠ Cada limite tem de ser maior do que o anterior (por FC: entre o início da Z1 e 100%).'; } if(b) b.disabled = !ok; return ok; }
+  function zedGuarda(ov, ZE, feito){
+    if(!eGestorFixo(auth && auth.currentUser)){ toast('Só os gestores podem alterar as zonas.'); return; }
+    zedLe(ov, ZE); if(!zedVerifica(ov, ZE)) return;
+    const v = { ftp: ZE.v.ftp, fc: ZE.v.fc, fcMin: ZE.v.fcMin }, orig = JSON.stringify([v.ftp, v.fc, v.fcMin]) === JSON.stringify([ZLIM_ORIG.ftp, ZLIM_ORIG.fc, ZLIM_ORIG.fcMin]);
+    const fim = ()=>{ zonasAplica(orig ? null : v); try{ if(orig) localStorage.removeItem('prZonas'); else localStorage.setItem('prZonas', JSON.stringify(v)); }catch(e){} try{ render(); }catch(e){} feito && feito(); };
+    if(!fbDb){ fim(); toast('✅ Zonas aplicadas neste PC (sem ligação à nuvem).'); return; }
+    const u = auth && auth.currentUser, ref = fbDb.ref('zonasTreino');
+    (orig ? ref.remove() : ref.set(Object.assign({}, v, { por: (u && u.email) || '', em: Date.now() })))
+      .then(()=>{ fim(); toast('✅ Zonas guardadas · todos os professores e alunos passam a usar estas zonas'); },
+            e=> toast('⚠ Não consegui guardar as zonas: ' + (e && e.message || e) + '. Confirma a regra "zonasTreino" no Firebase.'));
+  }
   function rtAbre(aba, depois){
     $('rtOv') && $('rtOv').remove(); aba = aba || 'regras';
     const ov = document.createElement('div'); ov.id = 'rtOv'; ov.className = 'qr-ov rt-ov'; const AM = {}, am = (g, nova)=> (nova || !AM[g]) ? (AM[g] = modBlocos(g, new Date())) : AM[g];
@@ -4278,22 +4366,29 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         + Object.keys(MOD_AULAS).map(g=>{ const meu = !!modRegrasMeus[g];
           return '<div class="rt-i" data-g="' + escA(g) + '" style="--c:' + corGrupo(g) + '"><div class="rt-t"><b>' + escapeHtml(g) + (meu ? ' <small>· regras tuas</small>' : '') + '</b><span>' + escapeHtml(MOD_AULAS[g].d) + '</span><i>' + escapeHtml(modResumo(g)) + '</i></div>' + barra(g)
             + '<div class="rt-a"><button type="button" class="rt-b pri" data-a="cfg">⚙️ Editar regras</button><button type="button" class="rt-b" data-a="dup" title="Cria um template teu com a versão que vês (depois podes mudar as partes à vontade)">🧩 Criar template a partir deste</button><button type="button" class="rt-b" data-a="usar">▶ Usar na aula</button>' + (meu ? '<button type="button" class="rt-b del" data-a="repor">↺ Repor as regras de origem</button>' : '') + '</div></div>'; }).join('') + '</div>';
+      else if(aba === 'zonas') corpo = zedCorpo(ZE);
       else corpo = '<p class="qr-d" style="margin:0 0 10px">Um template é uma aula tua com a sequência que quiseres (zona, duração, terreno, repetições, recuperação). Fica na tua conta e aparece nos 📋 Modelos e na ⚡ Aula rápida, ajustado à duração que escolheres.</p>'
         + '<div class="rt-top"><button type="button" class="rt-b pri" data-a="novo">➕ Novo template</button><button type="button" class="rt-b" data-a="daaula" title="Usa os blocos da aula aberta">📥 Template a partir da aula aberta</button></div>'
         + (TL.length ? '<div class="rt-l">' + TL.map(T=> '<div class="rt-i" data-g="tpl:' + escA(T.id) + '" style="--c:' + corGrupo(T.grupo) + '"><div class="rt-t"><b>🧩 ' + escapeHtml(T.nome) + ' <small style="color:#8a93a3">· ' + escapeHtml(T.grupo || '') + '</small></b>' + (T.d ? '<span>' + escapeHtml(T.d) + '</span>' : '') + '<i>' + escapeHtml(tplResumo(T)) + '</i></div>' + barra('tpl:' + T.id)
             + '<div class="rt-a"><button type="button" class="rt-b pri" data-a="cfg">✏️ Editar</button><button type="button" class="rt-b" data-a="usar">▶ Usar na aula</button><button type="button" class="rt-b" data-a="copia">⧉ Duplicar</button><button type="button" class="rt-b del" data-a="apaga">🗑</button></div></div>').join('') + '</div>'
           : '<p class="est-vz" style="text-align:center;padding:20px;color:#9aa6bf">Ainda não tens templates. Cria um novo, copia a aula aberta ou parte de um tipo de treino (separador ⚙️ Regras → 🧩).</p>');
       ov.innerHTML = '<div class="qr-box"><div class="qr-h"><div><b>📐 Regras e templates</b><small>Edita as regras de cada tipo de treino e cria os teus templates de aula</small></div><button type="button" class="qr-x" data-a="x">✕</button></div>'
-        + '<div class="rt-tabs"><button type="button" data-tab="regras" class="' + (aba === 'regras' ? 'on' : '') + '">⚙️ Regras por tipo de treino</button><button type="button" data-tab="tpl" class="' + (aba === 'tpl' ? 'on' : '') + '">🧩 Os meus templates <small>' + TL.length + '</small></button></div>'
+        + '<div class="rt-tabs"><button type="button" data-tab="regras" class="' + (aba === 'regras' ? 'on' : '') + '">⚙️ Regras por tipo de treino</button><button type="button" data-tab="tpl" class="' + (aba === 'tpl' ? 'on' : '') + '">🧩 Os meus templates <small>' + TL.length + '</small></button><button type="button" data-tab="zonas" class="' + (aba === 'zonas' ? 'on' : '') + '">🎯 Zonas de treino</button></div>'
         + corpo + '<div class="rt-pe"><button type="button" class="rt-b" data-a="exp" title="Guarda num ficheiro as tuas regras e os teus templates (para outro professor ou como cópia)">⬇ Exportar</button><label class="rt-b" title="Junta regras e templates de um ficheiro exportado">⬆ Importar<input type="file" accept=".json,application/json" hidden data-imp></label><span></span><button type="button" class="rt-b" data-a="x">Fechar</button></div></div>';
       const inp = ov.querySelector('[data-imp]'); inp.onchange = async ()=>{ const f = inp.files[0]; if(f && await rtImporta(f)){ Object.keys(AM).forEach(k=> delete AM[k]); pinta(); } };
+      ov.dataset.aba = aba; const pe = ov.querySelector('.rt-pe'); if(pe && aba === 'zonas') pe.querySelectorAll('[data-a="exp"],label.rt-b').forEach(x=> x.hidden = true);   // exportar/importar são das regras e templates
     };
+    const ZE = { v: zonasLim() }; ov.__pinta = ()=>{ ZE.v = zonasLim(); ov.__sujo = false; pinta(); };
     pinta(); document.body.appendChild(ov);
+    ov.addEventListener('input', e=>{ const t = e.target; if(!t.matches || !t.matches('[data-zl]')) return; ov.__sujo = true; zedLe(ov, ZE); zedVerifica(ov, ZE); });
     const fim = ()=>{ ov.remove(); if(depois) depois(); }, repinta = g=>{ if(g) delete AM[g]; pinta(); };
     ov.addEventListener('click', e=>{ if(e.target === ov){ fim(); return; }
-      const tb = e.target.closest('[data-tab]'); if(tb){ aba = tb.dataset.tab; pinta(); return; }
+      const tb = e.target.closest('[data-tab]'); if(tb){ if(aba === 'zonas' && ov.__sujo && !confirm('Há alterações às zonas por guardar. Sair do separador sem guardar?')) return; if(aba === 'zonas'){ ov.__sujo = false; ZE.v = zonasLim(); } aba = tb.dataset.tab; pinta(); return; }
       const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a, it = b.closest('[data-g]'), g = it && it.dataset.g, T = g && tplDe(g);
-      if(a === 'x'){ fim(); return; } if(a === 'exp'){ rtExporta(); return; }
+      if(a === 'x'){ if(aba === 'zonas' && ov.__sujo && !confirm('Há alterações às zonas por guardar. Fechar sem guardar?')) return; fim(); return; } if(a === 'exp'){ rtExporta(); return; }
+      if(a === 'zguarda'){ zedGuarda(ov, ZE, ()=>{ ov.__sujo = false; pinta(); }); return; }
+      if(a === 'zrepor'){ ZE.v = JSON.parse(JSON.stringify(ZLIM_ORIG)); ov.__sujo = true; pinta(); toast('Valores de origem repostos no formulário. Carrega em Guardar para aplicar a todos.'); return; }
+      if(a === 'zdesfaz'){ ZE.v = zonasLim(); ov.__sujo = false; pinta(); return; }
       if(a === 'nova'){ const v = it.querySelector('.rt-v'); delete AM[g]; v.outerHTML = barra(g); return; }
       if(a === 'cfg'){ modCfgAbre(g, ()=> repinta(g)); return; }
       if(a === 'usar'){ const B = AM[g] ? AM[g].map(x=> Object.assign({}, x, { id: uid() })) : null; ov.remove(); modAplica(g, null, false, B); return; }
@@ -4508,7 +4603,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     if(c >= 0){ selIdx = c; renderEditor(); scrollToSel(); toast('A aula já tem retorno à calma (é sempre o último intervalo)'); return; }
     pushUndo();
     const m = modoAtual();
-    const b = newBlock({ tipo:'cool', nome: 'Retorno à calma', min: 4, sec: 0, ftp: m === 'fc' ? 55 : (m === 'zonas' ? ZONE_MID[0] : 45), rpm: 80, rpm2: 85, tecnica: 'Plano Sentado' });
+    const b = newBlock({ tipo:'cool', nome: 'Retorno à calma', min: 4, sec: 0, ftp: m === 'fc' ? ZONE_MID_FC[0] : (m === 'zonas' ? ZONE_MID[0] : 45), rpm: 80, rpm2: 85, tecnica: 'Plano Sentado' });
     current.blocos.push(b); selIdx = current.blocos.length - 1;
     render(); scrollToSel();
   }
@@ -5061,6 +5156,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       treinoNome: nomeProj(),
       descricao: null,   // a descrição é privada do professor: não vai para a aula ao vivo
       modo: modoAtual(),
+      zonas: zonasLim(),   // limites das zonas: a app do aluno usa os mesmos
       blocos: current.blocos.map(x=>({nome:x.nome, min:x.min, sec:x.sec, ftp:x.ftp, alvo:alvoOf(x), teste:x.teste ? true : null, rpm:x.rpm, rpm2:x.rpm2||null, tipo:x.tipo||null, tecnica:x.tecnica||'', jogo:x.jogo||null})),
       state: { blockIndex: 0, status: 'paused', remainingAtStart: blockDurationSec(b), startedAt: tsAgora() },
       raceMetric: raceMetric,
@@ -15061,7 +15157,7 @@ const SR3 = (()=>{
     const bar = $('audBar'); if(!bar) return;
     const a = audInfo();
     if(!a || audEscolha){
-      let h = '<button class="aud-add est-btn" id="estBtn" title="Monta a música da aula com as tuas músicas: BPM acertado à cadência e transições automáticas">🎛️ Estúdio de música (BPM)</button>' + (mixAtivo() ? '<span class="aud-note">🎛️ A aula usa a mistura do Estúdio (' + current.mix.itens.length + ' músicas)</span>' : '') + '<button class="aud-add" id="audAdd">📁 Ficheiro do dispositivo</button>' +
+      let h = '' + (mixAtivo() ? '<span class="aud-note">🎛️ A aula usa a mistura do Estúdio (' + current.mix.itens.length + ' músicas)</span>' : '') + '<button class="aud-add" id="audAdd">📁 Ficheiro do dispositivo</button>' +
         '<button class="aud-add sp-add" id="audSpBtn">🟢 Playlist da minha conta Spotify</button>' +
         '<button class="aud-add" id="audLinkBtn">🔗 Link: OneDrive · Dropbox · Google Drive · SoundCloud · Spotify</button>' +
         (a ? '<button class="ghost" id="audCancel">cancelar</button>' : '');
@@ -15088,7 +15184,6 @@ const SR3 = (()=>{
       if(src !== 'spotify') h += '<label title="Volume">🔊 <input type="range" id="audVol" min="0" max="1" step="0.05" value="' + (a.vol == null ? 0.8 : a.vol) + '"></label>';
       h += '<button class="ghost" id="audTrocar" title="Trocar a música">↺ Trocar</button><button class="ghost" id="audDel" title="Tirar a música">✕</button>';
     }
-    h += '<button class="ghost est-btn" id="estBtn" title="Estúdio de música: BPM acertado à cadência e transições automáticas">🎛️ Estúdio</button>';
     if(mixAtivo()) h += '<span class="aud-note warn">🎛️ A mistura do Estúdio (' + current.mix.itens.length + ' músicas) toca em vez desta faixa</span>';
     if(nota) h += '<span class="aud-note' + (nota.warn ? ' warn' : '') + '">' + nota.txt + '</span>';
     if(!audFalta){
@@ -16238,6 +16333,7 @@ const SR3 = (()=>{
       pendingRegName = '';
       userNome = prof.nome || user.email;
       if(prof.god) JG.godCfg = Object.assign({ on: false, uid: null, rid: null, n: '' }, prof.god);   // God Mode na app PlayRide
+      zonasOuve();
       if(prof.modRegras && typeof prof.modRegras === 'object'){ modRegrasMeus = prof.modRegras; try{ localStorage.setItem('prModRegras', JSON.stringify(modRegrasMeus)); }catch(e){} }   // regras dos modelos de aula
       if(prof.modTpls && typeof prof.modTpls === 'object'){ modTpls = {}; Object.values(prof.modTpls).forEach(T=>{ if(T && T.id) modTpls[T.id] = tplNorm(T); }); tplGuardaTodos(); }   // 🧩 templates
       gruposMeus = Array.isArray(prof.grupos) ? prof.grupos.filter(Boolean) : Object.values(prof.grupos || {});
