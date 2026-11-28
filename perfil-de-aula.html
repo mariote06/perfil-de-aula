@@ -303,7 +303,8 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .est-cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid #262b33}
 .est-col{display:inline-flex;align-items:center;gap:5px;background:#1b1f26;border:1px solid #3a414c;border-radius:999px;padding:3px 11px;font:700 12px Inter,sans-serif;color:#cfd5de;cursor:pointer}
 .est-col small{color:#8a93a3;font-weight:600}.est-col.on{background:#3a2f06;border-color:#FFD60A;color:#FFE680}.est-col.nova{border-style:dashed;color:#8a93a3;background:transparent}
-.est-col button{background:none;border:0;color:inherit;cursor:pointer;padding:0 2px;font-size:12px}.est-col.alvo{outline:2px solid #3DD45C;background:#16301c}
+.est-col button{background:none;border:0;color:inherit;cursor:pointer;padding:0 2px;font-size:12px}
+#estOv .est-af{border-bottom:1px solid #262b33;padding-top:4px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}#estOv .est-af>*{flex:0 0 auto}.est-mash .est-mopc{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;border-bottom:1px solid #262b33;font:12px Inter,sans-serif;color:#cfd5de}.est-mash .est-mopc select{margin-left:4px}.est-mash td small.mau{color:#ff8a8a}.est-af .est-afk{display:inline-flex;border:1px solid #3a414c;border-radius:8px;overflow:hidden;margin-right:4px}#estOv .est-af .est-afk button{border-radius:0;margin:0;background:#14181f;border:0;border-right:1px solid #3a414c;color:#aab3c0;font:700 11.5px Inter,sans-serif;padding:4px 9px;cursor:pointer}#estOv .est-af .est-afk button:last-child{border-right:0}#estOv .est-af .est-afk button.on{background:#3a2f06;color:#FFE680}.est-af .est-col{font-weight:600}.est-af .est-col i{display:inline-block;width:8px;height:8px;border-radius:50%;font-style:normal}.est-af select{background:#14181f;color:#cfd5de;border:1px solid #3a414c;border-radius:6px;font:600 11px Inter,sans-serif;padding:2px 4px}.est-col.alvo{outline:2px solid #3DD45C;background:#16301c}
 .est-acao{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 10px;background:#1d2a3c;border-bottom:1px solid #2d4a6e;font:600 12.5px Inter,sans-serif}.est-acao[hidden]{display:none}
 .est-acao b{color:#fff;margin-right:4px}.est-acao button{border:1px solid #3a414c;background:#22272f;color:#e8ecf2;border-radius:8px;padding:5px 10px;font:700 12px Inter,sans-serif;cursor:pointer}.est-acao button.perigo{border-color:#FF6B6B;color:#FF8A8A}
 .est-acao .est-mv{display:inline-flex;align-items:center;gap:6px;color:#cfd5de}.est-acao select{background:#0f1216;color:#e8ecf2;border:1px solid #3a414c;border-radius:7px;padding:4px 6px;font:600 12px Inter,sans-serif}
@@ -2097,6 +2098,105 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 .cr-top .ct-nx b{font-size:clamp(22px,3.2vh,38px);color:#fff;line-height:1.1}
 .cr-top .ct-nx em{font-style:normal;font-size:clamp(17px,2.4vh,28px);font-weight:700;color:var(--nc)}
 .cr-top .ct-nx small{font-size:clamp(14px,1.9vh,22px);color:rgba(255,255,255,.7)}
+/* ================= 🎨 EDITOR DO PLANEAMENTO · GRAFITE (2026-11-28): escada de zonas, ferramentas, barra da aula, gráfico e mini-vista ================= */
+#editor .kick{font:600 11px 'Inter',sans-serif;letter-spacing:2.2px;color:#8C919B;text-transform:uppercase}
+#editor .zbtns{display:flex;flex-wrap:wrap;justify-content:stretch;align-items:stretch;gap:20px 36px;margin:6px 0 20px;padding:20px 24px;background:linear-gradient(180deg,#17191D,#131518);border:1px solid #262930;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.zs-wrap{flex:1 1 520px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.zs-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.zs-dica{font-size:12.5px;color:#8C919B}
+.zs-row{display:flex;align-items:flex-end;gap:10px;height:132px}
+.zs{flex:1 1 0;min-width:0;height:var(--h);position:relative;overflow:hidden;padding:0 2px 9px;border-radius:12px;border:1px solid #2C3038;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,#17191D),#141619 72%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;color:#fff;transition:transform .15s ease,border-color .15s ease}
+.zs:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,#2C3038);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 32%,#17191D),#141619 72%)}
+.zs .zs-luz{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);box-shadow:0 0 18px 3px var(--c)}
+.zs b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;line-height:1}
+.zs small{font-size:11px;font-weight:500;color:#A3A8B1;white-space:nowrap}
+.zt-wrap{flex:1 1 360px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.zt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#17191D;border:1px solid #2C3038;color:#E6E7EA;font:500 13.5px 'Inter',sans-serif;text-align:left}
+.zt:hover{background:#1C1F24;border-color:#4A4F59;color:#fff}
+.zt svg{width:17px;height:17px;flex:none;fill:none;stroke:#D9B98A;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.zt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#editor .ed-graf{background:linear-gradient(180deg,#17191D,#131518);border:1px solid #262930;border-radius:16px;padding:16px 20px 14px;margin-bottom:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+#editor .ed-cmd{background:transparent;border:0;border-radius:0;padding:0 0 14px;margin:0 0 6px;border-bottom:1px solid #22252B;gap:12px 20px}
+#editor .ed-clock{align-items:baseline;gap:0}
+#editor .ed-clock b{font-size:44px;font-weight:700;letter-spacing:.5px}
+#editor .ed-clock i{font-size:40px;color:#5C616B;padding:0 1px}
+#editor .ed-clock .ck-h[hidden]{display:none}
+#editor .ed-clock .ck-de{margin-left:10px;font:500 14px 'Inter',sans-serif;color:#8C919B}
+#editor .ed-clock .ck-de span{color:#B9BDC5}
+.ed-prog{flex:1 1 140px;min-width:100px;height:4px;border-radius:2px;background:#262930;position:relative}
+.ed-prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--accent);box-shadow:0 0 12px rgba(232,114,44,.7)}
+.ed-sum{font-size:13px;color:#B9BDC5;white-space:nowrap}
+#editor .ed-transport{gap:4px}
+#editor .ed-transport button{width:40px;height:40px;border-radius:50%;color:#C9CCD2}
+#editor .ed-transport button:hover{background:#1C1F24;color:#fff}
+#editor .ed-transport svg{width:20px;height:20px}
+#editor .ed-transport .play{width:46px;height:46px;background:#E6E7EA;color:#0D0E10}
+#editor .ed-transport .play:hover{background:#fff;color:#0D0E10}
+#editor .ed-transport .play svg{width:30px;height:30px;stroke-width:0}
+#editor .ed-transport .play svg circle{display:none}
+#editor .ed-transport .play.on{background:var(--accent);color:#140B04}
+#editor .ed-links{flex:0 1 auto;gap:6px;align-items:center}
+#editor .ed-links button{font-size:13.5px;letter-spacing:0;font-weight:600}
+#editor .ed-links .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;background:#17191D;border:1px solid #2C3038}
+#editor .ed-links .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#editor .ed-links .ic:hover{border-color:#4A4F59;color:#fff}
+.ed-zoom{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#17191D;border:1px solid #2C3038;font-size:12px;color:#8C919B}
+.ed-zoom span{padding:0 4px}
+#editor .ed-zoom button{width:32px;height:32px;border-radius:50%;padding:0;font-size:18px;line-height:1;color:#E6E7EA}
+#editor .ed-zoom button:hover{background:#262930}
+#editor .ed-links .pill{padding:10px 16px;border-radius:999px;background:#17191D;border:1px solid #2C3038;color:#E6E7EA}
+#editor .ed-links .pill:hover{border-color:#4A4F59;color:#fff}
+#editor .ed-links.right{margin-left:auto}
+#editor .ed-links .pri{padding:10px 20px;border-radius:999px;background:var(--accent);color:#160D06;font-weight:700}
+#editor .ed-links .pri:hover{background:#F0803B;color:#160D06}
+#editor .ed-links #clearBtn{color:#8C919B;font-weight:500}
+#editor .ed-links #clearBtn:hover{color:#FF8A8A}
+#editor .ed-nav{display:none}
+#editor .ed-y{width:30px}
+.ylab{position:absolute;left:0;width:28px;height:16px;line-height:16px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;filter:brightness(1.35) saturate(1.1)}
+#editor .ed-actions{gap:6px}
+#editor .act{min-width:0;padding:8px 14px;border-radius:999px;background:#17191D;border:1px solid #2C3038;color:#E6E7EA;font-weight:600}
+#editor .act:hover{background:#1C1F24;border-color:#4A4F59;color:#fff}
+#editor .act:disabled{background:transparent;border-color:#22252B;color:#5C616B}
+#editor .act.danger{color:#FF8A8A}
+#editor .act.danger:disabled{color:#5C616B}
+#editor .ed-scroll{border-left:1px solid #262930}
+#editor .ed-ref{border-top:1px solid #1E2126}
+#editor .ed-ref.ftp100{border-top:1px dashed rgba(255,255,255,.16)}
+#editor .ed-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,transparent),color-mix(in srgb,var(--c) 20%,transparent));border-radius:6px 6px 0 0;box-shadow:inset 0 2px 0 var(--c),0 -6px 24px -12px var(--c)}
+#editor .ed-bar:hover{filter:brightness(1.15)}
+#editor .ed-bar.sel{outline:2px solid #fff;outline-offset:1px}
+#editor .b-lbl{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65)}
+#editor .b-info{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+#editor .ed-axis{border-top:1px solid #262930}
+#editor .tick{background:#3A3E46}
+#editor .tick.major{background:#5C616B}
+#editor .tick span{color:#7A7F89}
+#editor .ed-ph::before{display:none}
+#editor .ed-ph i{top:12px}
+#editor .ed-ph b{position:absolute;top:-4px;left:9px;transform:translateX(-50%);padding:1px 8px;border-radius:999px;background:#fff;color:#0D0E10;font:700 11px 'Inter',sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#editor .ed-ph.on b,#editor .ed-ph.drag b{background:var(--accent);color:#140B04}
+.ed-mini{display:flex;align-items:center;gap:14px;margin-top:8px;padding-top:10px;border-top:1px solid #22252B}
+.ed-mini .kick{white-space:nowrap}
+.em-box{position:relative;flex:1;min-width:0;height:40px;border-radius:10px;background:#0F1013;overflow:hidden;cursor:pointer;touch-action:none}
+.em-box canvas{position:absolute;left:0;top:0}
+.em-win{position:absolute;top:0;bottom:0;border:1px solid rgba(255,255,255,.75);border-radius:10px;background:rgba(255,255,255,.05);box-sizing:border-box;pointer-events:none}
+.ed-mini.cheio .em-win{border-color:rgba(255,255,255,.18)}
+.em-ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);pointer-events:none}
+@media (max-width:900px){
+  #editor .zbtns{padding:14px;gap:14px;margin:4px -4px 12px}
+  .zs-row{height:110px;gap:6px}
+  .zs b{font-size:20px} .zs small{font-size:9.5px}
+  .zs-dica{display:none}
+  .zt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zt{padding:9px 10px;font-size:12.5px}
+  #editor .ed-graf{padding:12px 10px 10px;margin:0 -4px 6px}
+  #editor .ed-clock b{font-size:32px} #editor .ed-clock i{font-size:28px}
+  #editor .ed-links.right{margin-left:0}
+  .ed-mini .kick{display:none}
+}
+@media (max-width:480px){ .zs small{display:none} .zs-row{height:96px} }
 </style>
 </head>
 <body data-view="home">
@@ -2214,27 +2314,28 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     <div class="zfeel" id="fFeel"></div>
     <div class="ed-multi" id="edMulti"></div>
 
+    <div class="ed-graf">
     <div class="ed-cmd">
-      <div class="ed-clock" title="Início do intervalo selecionado">
-        <div><b id="clkH">00</b><small>hora</small></div><i>:</i>
-        <div><b id="clkM">00</b><small>min</small></div><i>:</i>
-        <div><b id="clkS">00</b><small>seg</small></div>
+      <div class="ed-clock" title="Posição da cabeça de leitura no gráfico">
+        <span class="ck-h" id="clkHw"><b id="clkH">00</b><i>:</i></span><b id="clkM">00</b><i>:</i><b id="clkS">00</b>
+        <span class="ck-de">de <span id="zbTotalTxt">0:00</span></span>
       </div>
+      <div class="ed-prog" aria-hidden="true"><i id="edProg"></i></div>
+      <span class="ed-sum" id="edSum"></span>
       <div class="ed-transport">
         <button id="trPrev" title="Intervalo anterior" aria-label="Intervalo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="3" height="16" rx="1"/><path d="M20 4v16L8 12z"/></svg></button>
         <button id="trPlay" class="play" title="Play do gráfico (Espaço)" aria-label="Play do gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></button>
         <button id="trNext" title="Intervalo seguinte" aria-label="Intervalo seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="17" y="4" width="3" height="16" rx="1"/><path d="M4 4v16l12-8z"/></svg></button>
       </div>
       <div class="ed-links">
-        <button class="tool" id="undoBtn" title="Desfazer (Ctrl+Z)">desfazer</button>
-        <button class="tool" id="redoBtn" title="Refazer (Ctrl+Y)">refazer</button>
-        <button class="tool" id="zoomInBtn" title="Aproximar">aproximar</button>
-        <button class="tool" id="zoomOutBtn" title="Afastar">afastar</button>
-        <button class="tool" id="previewBtn" title="Abrir a projeção">pré-visualizar</button>
+        <button class="tool ic" id="undoBtn" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button class="tool ic" id="redoBtn" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+        <span class="ed-zoom"><button class="tool" id="zoomOutBtn" title="Afastar" aria-label="Afastar">−</button><span>Zoom</span><button class="tool" id="zoomInBtn" title="Aproximar" aria-label="Aproximar">+</button></span>
+        <button class="tool pill" id="previewBtn" title="Ensaiar a aula na projeção">▶ Ensaiar</button>
       </div>
       <div class="ed-links right">
-        <button class="tool" id="cmdSaveBtn" title="Guardar a aula">guardar aula</button>
-        <button class="tool" id="clearBtn" title="Apagar todos os intervalos">limpar tudo</button>
+        <button class="tool pri" id="cmdSaveBtn" title="Guardar a aula">Guardar</button>
+        <button class="tool" id="clearBtn" title="Apagar todos os intervalos">Limpar</button>
       </div>
     </div>
 
@@ -2242,16 +2343,18 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       <button class="ed-nav" id="prevSel" title="Intervalo anterior (←)">‹</button>
       <div class="ed-y" id="edY"></div>
       <div class="ed-scroll" id="edScroll">
-        <div class="ed-ph" id="edPh" title="Arrasta para a frente ou para trás"><i></i></div>
+        <div class="ed-ph" id="edPh" title="Arrasta para a frente ou para trás"><i></i><b id="edPhT">0:00</b></div>
         <div class="ed-track" id="edTrack"></div>
         <div class="ed-axis" id="edAxis"></div>
         <div class="ed-wave" id="edWave"><canvas id="edWaveCv"></canvas><div class="aud-ph" id="audPh"></div></div>
       </div>
       <button class="ed-nav" id="nextSel" title="Intervalo seguinte (→)">›</button>
     </div>
+    <div class="ed-mini" id="edMini"><span class="kick">Aula toda</span><div class="em-box" id="emBox" title="Carrega ou arrasta para ver outra parte da aula"><canvas id="emCv"></canvas><i class="em-win" id="emWin"></i><i class="em-ph" id="emPh"></i></div></div>
     <div class="ed-audio" id="edAudio">
       <input type="file" id="audFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg" hidden>
       <div class="aud-bar" id="audBar"></div>
+    </div>
     </div>
     <div class="ed-empty" id="edEmpty">Ainda não há intervalos. Carrega numa cor em "adicionar intervalo" para começar, por exemplo pelo azul para o aquecimento.</div>
     <div class="ed-hint">Toca/clica num intervalo para o editar · arrasta o <b>topo</b> para mudar a intensidade e a <b>borda direita</b> para mudar a duração<span class="kb"> · teclas: ← → selecionar, Shift+clique seleciona seguidos, Ctrl+clique um a um, Ctrl+A todos, Delete apagar, Ctrl+C/Ctrl+V copiar/colar, Ctrl+Z desfazer</span></div>
@@ -3211,9 +3314,37 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 
   function edNavSync(){
     const w = $('edScroll'); if(!w) return;
+    edMiniJanela();
     $('prevSel').disabled = w.scrollLeft <= 1;
     $('nextSel').disabled = w.scrollLeft + w.clientWidth >= w.scrollWidth - 1;
   }
+  // 🗺️ mini-vista "Aula toda": a aula inteira em pequeno, com a janela da parte que se está a ver e a cabeça de leitura
+  function edMiniJanela(){
+    const w = $('edScroll'), j = $('emWin'); if(!w || !j) return;
+    const sw = w.scrollWidth || 1, l = w.scrollLeft / sw, r = Math.min(1, (w.scrollLeft + w.clientWidth) / sw);
+    j.style.left = (l * 100) + '%'; j.style.width = Math.max(2, (r - l) * 100) + '%';
+    $('edMini').classList.toggle('cheio', r - l > .985);
+  }
+  function edMiniPinta(){
+    const cv = $('emCv'), box = $('emBox'); if(!cv || !box) return;
+    const W = box.clientWidth || 600, H = box.clientHeight || 40, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const tot = totalDuration(current.blocos), sw = ($('edScroll').scrollWidth || 1), pps = pxPerSec(), esc = Math.min(1, (tot * pps) / sw);   // a aula ocupa esta fração do gráfico
+    if(!tot){ edMiniJanela(); return; }
+    let x = 0; const Wc = W * Math.max(.05, esc), yMax = Math.max(1, ...current.blocos.map(b=> ftpToY(b.ftp)));   // o bloco mais alto enche a altura
+    current.blocos.forEach(b=>{ const d = blockDurationSec(b), bw = d / tot * Wc, bh = Math.max(3, ftpToY(b.ftp) / yMax * (H - 6)), c = zoneColor(blkZone(b).css);
+      g.globalAlpha = .32; g.fillStyle = c; g.fillRect(x + .5, H - bh, Math.max(1, bw - 1), bh); g.globalAlpha = 1; g.fillRect(x + .5, H - bh, Math.max(1, bw - 1), 2); x += bw; });
+    edMiniJanela();
+  }
+  (function(){
+    const box = $('emBox'); if(!box) return; let arr = false;
+    const vai = e=>{ const w = $('edScroll'), r = box.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); w.scrollLeft = f * w.scrollWidth - w.clientWidth / 2; edMiniJanela(); };
+    box.addEventListener('pointerdown', e=>{ arr = true; vai(e); try{ box.setPointerCapture(e.pointerId); }catch(_){} });
+    box.addEventListener('pointermove', e=>{ if(arr) vai(e); });
+    const solta = ()=>{ arr = false; }; box.addEventListener('pointerup', solta); box.addEventListener('pointercancel', solta);
+    window.addEventListener('resize', ()=>{ try{ edMiniPinta(); }catch(_){} });
+  })();
   function scrollToSel(){
     const el = document.querySelector('.ed-bar.sel');
     const wrap = $('edScroll');
@@ -3280,7 +3411,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const sc = scaleOf();
     $('edY').innerHTML = ZZ.map((z,i)=>{
       const lo = i === 0 ? sc.min : ZZ[i-1].max, hi = Math.min(z.max, sc.max);
-      return '<div class="ydot" title="' + z.name + '" style="bottom:' + (ftpToY((lo+hi)/2) - 6 + 22) + 'px;background:' + zoneColor(z.css) + '"></div>';
+      return hi <= lo ? '' : '<div class="ylab" title="' + z.name + '" style="bottom:' + (ftpToY((lo+hi)/2) - 8 + 22) + 'px;color:' + zoneColor(z.css) + '">Z' + (i+1) + '</div>';
     }).join('');
 
     // relógio = posição da cabeça de leitura; ao escolher outro intervalo (parado) a cabeça vai para o início dele
@@ -3291,6 +3422,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     if(edPos > total) edPos = total;
     edPhSync();
     if($('zbTotalTxt')) $('zbTotalTxt').textContent = fmtTime(total);
+    edMiniPinta();
     $('trPrev').disabled = !(selIdx > 0);
     $('trNext').disabled = !(selIdx < current.blocos.length - 1);
 
@@ -3534,23 +3666,32 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   const ICON_COOL = '<svg viewBox="0 0 24 24"><path d="M3 7h6v10H3zM9 11h6v6H9zM15 14h6v3h-6z"/></svg>';
   const ICON_PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
   const ICON_TEST = '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>';
+  // 🎚️ escada de zonas (cada degrau mais alto, com a luz da zona no topo) + ferramentas em grelha
+  const ICO = {
+    split: '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1"/><path d="M12 4v16"/></svg>',
+    cool: '<svg viewBox="0 0 24 24"><path d="M3 7h6v10H3zM9 11h6v6H9zM15 14h6v3h-6z"/></svg>',
+    test: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+    mod: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+    quick: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    regras: '<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+    jogos: '<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>',
+    imp: '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+  };
   function renderZoneButtons(m){
     const Z = zonesOf(m), n = Z.length, R = ZONE_RANGE[m];
-    let h = Z.map((z,i)=>{
+    let h = '<div class="zs-wrap"><div class="zs-h"><span class="kick">Zonas de treino</span><span class="zs-dica">carrega num degrau para juntar um bloco</span></div><div class="zs-row">' + Z.map((z,i)=>{
       const c = zoneColor(z.css);
-      return '<button class="zb" data-z="' + i + '" title="Adicionar ' + z.name + '" style="--c:' + c + ';--p:' + Math.round((i+1)/n*100) + '%"><span class="zb-ring"><span class="zb-core">Z' + (i+1) + '</span></span><span class="zl">' + R[i] + '</span></button>';
-    }).join('');
-    h += '<span class="gap"></span>';
-    h += '<button class="zb" id="zbSplit" title="Separador de segmento: na projeção mostra o segmento seguinte" style="--c:#A35CFF;--p:100%"><span class="zb-ring"><span class="zb-core">' + ICON_SPLIT + '</span></span><span class="zl">Dividir em segmentos</span></button>';
-    h += '<button class="zb" id="zbCool" title="Acrescenta o retorno à calma (fica sempre no fim)" style="--c:#1FC8B0;--p:100%"><span class="zb-ring"><span class="zb-core">' + ICON_COOL + '</span></span><span class="zl">Retorno à calma</span></button>';
-    h += '<span class="gap"></span>';
-    h += '<button class="zb" id="zbFtpTest" title="Teste FTP de 20 minutos (Allen-Coggan): acrescenta o bloco de teste à aula (ou monta a aula inteira de teste). No fim a app calcula o FTP de cada aluno" style="--c:#FFD60A;--p:100%"><span class="zb-ring"><span class="zb-core">' + ICON_TEST + '</span></span><span class="zl">Teste FTP</span></button>';
-    h += '<button class="zb" id="zbModelos" title="Modelos de aula de 50 min (Alto/Baixo Endurance, Montanha, Intervalados, Fartlek, Competição, Recuperação) ajustados ao plano anual" style="--c:#7FB2FF;--p:100%"><span class="zb-ring"><span class="zb-core zb-emo">📋</span></span><span class="zl">Modelos</span></button>';
-    h += '<button class="zb" id="zbQuick" title="⚡ Aula rápida: escolhe as músicas (biblioteca ou pasta), a duração e o tipo de aula; gera os blocos e enche a mistura com músicas escolhidas para cada momento" style="--c:#FF8A1F;--p:100%"><span class="zb-ring"><span class="zb-core zb-emo">⚡</span></span><span class="zl">Aula rápida</span></button>';
-    h += '<button class="zb" id="zbRegras" title="📐 Regras e templates: edita as regras de cada tipo de treino e cria os teus templates de aula" style="--c:#2EC4B6;--p:100%"><span class="zb-ring"><span class="zb-core zb-emo">📐</span></span><span class="zl">Regras e templates</span></button>';
-    h += '<button class="zb" id="zbJogos" title="Jogos e percursos virtuais: escolhe um jogo para cada bloco da aula" style="--c:#FF4FA3;--p:100%"><span class="zb-ring"><span class="zb-core zb-emo">🎮</span></span><span class="zl">Jogos e percursos</span></button>';
-    h += '<button class="zb tool2" id="zbImport" title="Importar aulas de um ficheiro .json"><span class="zb-ring"><span class="zb-core">' + ICON_PLUS + '</span></span><span class="zl">Importar</span></button>';
-    h += '<button class="zb tool2 total" id="zbTotal" title="Duração total da aula" tabindex="-1"><span class="zb-ring"><span class="zb-core">T</span></span><span class="zl" id="zbTotalTxt">0:00</span></button>';
+      return '<button class="zs" data-z="' + i + '" title="Adicionar ' + z.name + '" style="--c:' + c + ';--h:' + Math.round(58 + i * (70 / Math.max(1, n - 1))) + 'px"><span class="zs-luz" aria-hidden="true"></span><b>Z' + (i+1) + '</b><small>' + R[i] + '</small></button>';
+    }).join('') + '</div></div>';
+    const T = [['zbSplit', 'split', 'Dividir bloco', 'Separador de segmento: na projeção mostra o segmento seguinte'],
+      ['zbCool', 'cool', 'Arrefecimento', 'Acrescenta o retorno à calma (fica sempre no fim)'],
+      ['zbFtpTest', 'test', 'Teste FTP', 'Teste FTP de 20 minutos (Allen-Coggan): acrescenta o bloco de teste à aula (ou monta a aula inteira de teste). No fim a app calcula o FTP de cada aluno'],
+      ['zbModelos', 'mod', 'Modelos', 'Modelos de aula de 50 min (Alto/Baixo Endurance, Montanha, Intervalados, Fartlek, Competição, Recuperação) ajustados ao plano anual'],
+      ['zbQuick', 'quick', 'Aula rápida', 'Aula rápida: escolhe as músicas (biblioteca ou pasta), a duração e o tipo de aula; gera os blocos e enche a mistura com músicas escolhidas para cada momento'],
+      ['zbRegras', 'regras', 'Regras e templates', 'Regras e templates: edita as regras de cada tipo de treino e cria os teus templates de aula'],
+      ['zbJogos', 'jogos', 'Jogos e percursos', 'Jogos e percursos virtuais: escolhe um jogo para cada bloco da aula'],
+      ['zbImport', 'imp', 'Importar', 'Importar aulas de um ficheiro .json']];
+    h += '<div class="zt-wrap"><span class="kick">Ferramentas</span><div class="zt-grid">' + T.map(t=> '<button class="zt" id="' + t[0] + '" title="' + t[3] + '">' + ICO[t[1]] + '<span>' + t[2] + '</span></button>').join('') + '</div></div>';
     $('zoneDots').innerHTML = h;
   }
   function doSegments(){
@@ -4564,6 +4705,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const fcMode = modoAtual() === 'fc';
     $('statTss').textContent = fcMode ? '—' : tss;
     $('statTss').title = fcMode ? 'O TSS só se calcula em aulas por %FTP' : '';
+    if($('edSum')) $('edSum').textContent = current.blocos.length ? current.blocos.length + (current.blocos.length === 1 ? ' bloco' : ' blocos') + (fcMode ? '' : ' · ' + tss + ' TSS') : '';
     $('statAvgFtp').textContent = modoAtual() === 'zonas' ? intensLabel(avgFtp, 'zonas') : avgFtp + '%';
     $('statPeakFtp').textContent = modoAtual() === 'zonas' ? intensLabel(peakFtp, 'zonas') : peakFtp + '%';
     $('statAvgLbl').textContent = fcMode ? '%FCmáx médio' : modoAtual() === 'zonas' ? 'zona média' : '%FTP médio';
@@ -13175,7 +13317,7 @@ const SR3 = (()=>{
   // ===== 🧠 CLAP (LAION, licença Apache 2.0): "ouve" a música e compara-a com descrições em texto → género, estado de espírito 🎭 e uma medida de energia =====
   //  modelo de música larger_clap_music_and_speech: só a parte do áudio (8 bits, ~78 MB; a 1.ª vez vem da internet e fica na cache do navegador).
   //  As descrições em texto (géneros, estados de espírito, energia) já vêm calculadas aqui (EST_CLT), por isso o navegador não precisa do modelo de texto.
-  //  Medido no GTZAN, com os 26 géneros da app: ~35 % sem etiquetas (confunde géneros vizinhos); ~53 % com 4 géneros etiquetados; ~78 % com 3–5 músicas etiquetadas em cada género.
+  //  Medido no GTZAN, com os 26 géneros da app: ~35 % sem etiquetas (confunde géneros vizinhos); ~60 % com 1 etiquetada por género; ~77–80 % com 3–8 etiquetadas em cada género.
   var EST_CL = { lib: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js', mod: 'Xenova/larger_clap_music_and_speech', w: null, n: 0, esp: {}, cache: new Map(), prog: 0 };
   const EST_CLT = {"gen":[["afro","Afro house","8unIFvsgBNzd5uhhEh33B+kcXD7nDhT+8AFSAv7sDyEc6folNgY6cjsC/e4b4vX42tLX3hLo6ubOJh3r4ArjJuYgBSPx7xgZGz4luC/pxNYB4crZAgER4AEKCQEN1xTq153V+e4VRiHu2vwrCNEp2sfnC/sWPeEkAzE0Br8l3BzV7f3W5Qnw8PAIPPsUIAYSF/wL3dz09y/UPx/7DAYC4P8FRyv14y8hDMHw50Pf6QoKE/jyFvnw+jLV6/n13Bwr2jAjMvI6Lek+/yXqF0b3+yMdGjjbEr0D0QziEirM3Q4u/Qzd/uX53iYT6+0G8csS70YE9QUf2zoPHL7bCukeFwlX3usN7tzqD+rcGyn1+zIY7d0Qxdj3C9AMwxnUBPkxEO/+LOsWLe0GwA7y1Ps169zqADIZ8f7S4vID5+obLvwDEPsmNPP+7hFBDPYd/jLS0wf5Qhoiw9Is1ioQFt4t3g4INNLu5O4QOM7B9wPlEus68APjvRqu4bNL6gMPLAvh2QIE7uQB/7vR6QYMK/DNFBoREEX8Lxv18sMf/g4AHE7vBB/j/uEAEgoRxfAP2hPoLeQQMz/mJc4nygb8KwXT7gr0IETa0uwqAwQN9CMrEfMo7fEMEBLe6BEPRvobINErNgXuOg4QAM3yRhP5HPKsGQwi2TjbEOnw4+Qpwf+BOA0="],["house","House","1N/o/w/sANnr9QdSIRYLGccoV1jZ3gYNBR5Y8/HSCz7+7gdBWelYTRz4+O391+n/9e/jy+0G5NnlCwQjH/70EeE8DfnO3en8JSUn/iD63LUJFdzSBPTvJx/2KPXvxQsE89PPAP34IgYMB8sABNXzEsoEKekKJ9IOujcn1KQ40xTt2svw0+y60eYAIPY65fT8Axzf6fksHhftDEHN79b6103jHADnIA8UCMPatnXl6iYeAvLaCvsPtj67A+8Puhb2HzMUT+Mm+uhHFB0IEhjq7CUoGybKE+M+HD8GKSb8ySU3ANnIASgZyBYX4+4W2tX6ACD+8SnV+icCJe/g1v0LOh0h7cP59tD8KPUzHB0I9H8MAP3j0r4A3g/XyhW09iojD+cL/vP3/u3MtTPe3uv1LOnoBhAc9PHx0xIB/Pfb+ur6CNIWCdrK4MkmrgQCIT8FxyTcDzQA0fAj7vjhJAMT4eA0E9/9+MMBNdPeHSPgLwVSABbt5xrL06UiIRzp+fPs6/wkswMDC6r4/RIYOeX14zUbEFHqLwW38+UsAgAs4SwO/iABGOwBWhXttBgD/dr0JcUdIDUIHtdDD+0MH9LH+PkWGTrs2xBLC/El5NklM8RI5g8B/S0fAQYoChcO6exAdQ4ZMik+BebwKgHmCO6zSRYX/Bq7DPL1z9k+wxrWbhM="],["tech","Tech house","8OzdAQX68+HqyghmCyD7IN0dSl/j9hcWDAx/7erhEjEJAhg2QtlTcDj3EPUW3uX838722fn06uXV7QP++urcBuIaFgPN3A/zHTsQzD/p7Lwe4sPN/QEMDhYcF/wOuBkD5cG9CAf7NfkP97sA9d3999ruLdsDMOAv1EU48b4Xxxb25vjZ7fTR1+7+S9wzAw7t/xcA7+78JhPUATzjB+j02yDjTC3h/QoFIr7ctlvo2/oMCNztAgb+2kHdBOYhuBYp8AwnQ95a9fRH7BIEADft9ioqMVDBIrwfA1z+My7bvR5A6gXH8f4K1zIE3dZJ6ejbDk34CDff0kAHMevj+vMYLxhK5MvwDfzmA/gTMBP7/UoC4uEExdAG6QHbvBqyFBItJ/8RBQMJDhrlsB7u178NDOrrGhgkAAPbwQ7219/r/+sG/eoLF83S7fdL0w7nGVfn1yvlJ04p9dUl/Rv2IuhE7/QsGtTzD9YqIMO6ExTfN/FeAhe1zQuu4qI+7RDtFBD89PsgzuYA97rd+A38MAHLBhYsGVbZHhrQ2/MWDhMn+1L7/CfIGtv6SSL7sR/1A/jSKNsrGkD2IOA14/cDI9Xo9AMHH0HQ4uRIHA8V8OsETd4/5OcjCjf87AYjNAv5F+5DYvLwRzwa+PP5JCXxCOqdK+48+zPMFO3o4u8evum1V/0="],["deep","Deep house","6e+/9dgA693byRd/ER/9B+AsS17c6QYlD/t/8vLOEDY92/0wP9tPZzjK9AEu+b/13evj1iLn79nd6v/s++HfGdY+KgDI4PbfJRMWzT/w7bQf2suc9QDyIB0XFg4CzxLw1cCo5vkOQgoBF+H+5OD38bzvK9H6O8sLxUk/CeMb6PnXvgLf8Oa62tASLMMnFREIBwYF5ebnMhnSD0PkAOrn5hv1WSjH//wWQqTP1WjW3PIMMADtCgEF1kLKCdUewiUQ2Qg6SelPB/ZXEuv3D0Pc3BM3IVHEI8cH8VrlMBu3uC1L4uvH8/kGuxAJ1tBD27r8IEwc8jLDyEUNL+rZAez6LTJXxr7WKu397RQeUyIXGVMC0dD/sdTgzfbpnyaw0/82IgH2B/ceAg/xvBncxMsBDe3/ETYTEv3Oz/f2we72/ezv8QQNEOjK+vs6zyXSImr3whPMOTov8vUh9RYUDQA9AvQ4EMvDEr8TL7u7OAe/UwVmA/K1vAKYzosj8hkLHw723A8NrtXe8bjh1SkESAa3AiQl/mvtFhjE6MtGLiMcGHHVEh3NIAADVCIRmP3yAPzmJdAeBicPHtNI8gH+IODWCQMTOTDJyN0/Cvcd6/8DNtpW+uY2DFgO6/MuDu8tIsZKfAP6Migo6uPuNTf1GfCVRvtG51zMIsYT6/wfuPTCUwY="],["prog","Progressive house","8/3e5QH3D9bfvxlaDSQeKq4eRVvK4QsiCQB5AfLZATkI2vwkWdY3TVAPIvYa3N7n8uLz5SDb/8/jAAAMC9fk6ssKHgu+4ejSGR0bziri87cN0NXECwzuEhUGGwcSxwYD7NXBBegSHQcw9NoHyef0BMX5FdEORtQbrCQ57+IQ3Rv73vvoDRLI1ugeH8U5EQv3EvoI8AMFFRTHAC3l9MjM6zLdKSzaC+0LJMPkz2X+2/wi/Ov3DRAAxCnABeEN0v0R6htJQN8/ANtX/OfxIjzn6DcjEmHH9N4BCWYNKhjTtwc85wPH4hoO0iz82Ow249/6E14c5U3h2TcGGO3F99kIKf9z7ub7DuHZ9O8qSiLuD03y8tcCxbP44gzQtRumDh4sLPz7CPMW+enhvzHi9eEL/wL0HC8sCvXa3Bby3eDhFN754O/9GdfI4wlDngbpDGb20S7YRi8e6OkF3xADIwVTCPMZBd3dALYRQtW/DxLaNhlVFiu2tiKn2Zc69xn/JAEM1wAkxRbUAYH73/oMNAzcDwz9D0rmFAuuzPId/QgN/DD8+hLf/OjtTQcJlv8M4vXlI+wdFSoILdcw9PPrIsfX7AIJOEDI4+EuIf8Z2Nn9QPJV6ekpGUL36A//FPknD+JQcAcRNzQODfjtGCvpHPOxNuUe2UzQ8dzr8+QpwwHLXxM="],["techno","Techno","zNeh6Dfa3gMg9jUrDwkAIakKIj/O1OkWBQlVF/Ox/lcJ3gdAUMJOICz+COjnJ8rYwQb1zwoNHvHF+fIEBPnq1/IWDtCsCsfxJDIA6Eq7ubwB2vGj7+3+UPb6JP/cuQ4v5+K/JP4H+vES/uPt6OXgCbwJRNHz49MYyik+B+ALwQIG1c7p2wnK1eEVG9VE9v359k3O2SsDNQLw9TkB88v3zSLpF/bt6P4gDdT3ymP18sTtLfLdG/n1yDPbC/cVsB8SDB0YI8hI8NFByfTr/grYFvb9GTCyI/Yi/loTPxUDvx0PLfHx9T0yzh3c1PI6z+TbPBvT+kfH3C3zGQny7gUNOhZGBevICvXs8xRcQg375iLb9fL/1ur8jBvizzLC/gIdBQf9AxXq7hvcwxn3+cbkGecaCfkdFcbzzR3W5wTr8fbe7sMByMmaDeM1mAjiC1AoETrc90L7C9wUIPzxHQ9CH88d59jr6ckPFbfGTw7kGgdR7/LC2QWs6q8xByEeAzMv+tostATt9ODv9w7hTwTx7kYf+mH8FN/E3fQbFzJOGBge6grZB/UrfwPzqRD1J+HaC+gL/iU1JtEO7doDOOng5fIbICPep+44Ld499wX4Pc9EzPtHISHe6eQgI/8az9sQbg8EFighA/8GEf3h2vjJPewVByH0Gvzg/y0HqfT1Pvo="],["trance","Trance","o/PC/irnzPoI8DQaCg/kF8EjKl7a1gb9/h4cK/PFCE7x+QBBV8tJLyf6/gDf9eDo2uXdyun/BuXk9usQBwANFuktJ8zF6djqH0D9H1Pjyo4PA9vOCPT+OwADKfravA048cy8OQT1Ev8C+dQADt/nPdEHO+IZ7+gi1Es31rkLxi8Yw7r9tQPB288QId9Q9PAFC1rX3BsvUgX//UHl2Nr/10nrHPPuAv01DdICsnHr6d33CB7XDfkMvTLYEAAaqQL/FSUcNsAp8Ndd1god+CXhCwjmLBbTBu4/LVQBUyUdvTgaLefq/FEOxU3qCgQ2zPXmIh3iB0fW/BfhKAnt4+0MNxwiAMXbEtL3GRZMLQgL11gb/xXv8MoYrhrC0D/C9h4AC9olDx/88vfcpxD156/lTvL8/wcZ+NLq0h3R+gHJ7vXwBcsF0qWBBcEllBLpGE41AhHl8D/g7O4XM/bgKvFF+MoWCMfv5ZsFKLrMPhX7IPRP/PHy6erF5ZE0BDHt0vjw5gUrtfL76MHg+xwKQwEE2kQbE1r9LfO56fQdICVF4xQ86iXUOAMVcQjqsiD3LtzYGNobAk0uJeIX7foZIurP1A8XFyXRq/dFLfI42/YRS9xowecDBiT07+c3Jh4G1fUkbu36Ij9MFQjuFvfz2fzMP/0FCg/sC/Lj8gQYuhbQVPY="],["edm","EDM / Big room","yP8D+BfJ8An/ySAMFRQdN6jzaE+yzQn/8AoXCSK2CkkD2hoxfsUuPknzDPP4APLfsiUO2xMFFsQT5QM679/6zcgAHf3X8KjzJBoG+Qnn6+DzCcLH8BL5SAXtH+bmvQgF6v4BBeHO+dUXA7oR8hLtRvUbJN0Q/84bxwdO4e0SwjIO58gnBDoNw98P5MUw+yX0CCL0ykYLNCbZ0RTJ0tPd5UW84wvy4s7u8uPKxmUK3AQl5frqQPcbsw7HJvr/uCTV5h9KJtclFq9yuNkBGDHdBi//IRquB/YXLFcJQxDboRkk+ezZ4ykc5VXwviUw7BgNOTAC3U6kJBr3HD0A5dsiJvcMAtv+Itfx7RNPPPzuAUEP9egB1t4vyzqp4yvMER0YL+AoEwXv3Av3v3/xHuvgFgsG9BoxH9US3DjW1hy+Bp/55LEYxOOUzukSk+bQLFEc7VrD5zIk4+fsFwkZMBwNEd8s3PkU5rwVJxDMGin1I9A9+PXf7vbM/aEaKQkI4REx4wc2ngvn1rQkFBEnG+wF7Ar/AzrrAgaJvggd7wBS3xcm7A4DNtr3Whv0hhLyB8ng2dPqJQQvNMr3C+LqGp//2P0bCiH7vfYlSuQ5tcLvPt9L4NoDBhIJ4Bz1FQwQx8s+WOf/PA8QCP8M5gvxG/7xQb7z10DV3vHu+vs8yhMGViw="],["dnb","Drum & bass","zM8NBRPeAfLh3AowDSfaJaErUUH4zAYMABoYIvzqCRbQ+to3KNZFDh0q6ugU7eDy38Le8OjhDvf5Gt045+L57c8WFPX108gG+DISCx/5ztDn8QYSHADeFuYELf/01BER+8r6LNwR8P4WuvUH4PT3PgEMMP4xGfD44vkzyekC4jQY1b0U4xzNtNQlBu1D6+sMDC0D6SBWEAv25jLh+9/w6kzQ9/bpHP31/PH/pUjy0gEc/RnyOAv5vSXIDBPzw+cO7AYkGdQG+MpH8vQKJiL87CgECSrjyAgQMzLbSv4m0QMMBRnP+CEBxDkX/hIbBQIEMwwZ2lvUEgHh6SCv6eP9GRURENT298349tM8IkH5BUn+Jvz07Mzu1RrP4CS6GE0MHfUXBAb5H9b21T8I/xTnE/H2/e0B7NoHClETK+rNFgX1CNH1FKnL0tIitOn2IzoU8grwFv/N8t4LC/TZFv84+Ncb6Qgb/cPyLA7jCibzIRIH6xIPxQzw3fU6FEDQ6ggc3/sctQ7+5YEGAOQwHg4YGBrKE0LsDfzD9dMf9P3+2AAt6/UNCODfbQL2puAUEP/w8vkyBDDyKwkCAw/uIOPF6/UtQgXW2vIkKPcmqAELEuNT1RTfGyLuHxf1Dhcd3C4PPBoUGDUPJxvbEQXoBBnrD87qEBza3+bk+Okv0ysAah8="],["dubstep","Dubstep","3hXI4CkC6Prs7VIm80/qBuoq3UL11bAQNRgiLcvZJH8DGfckJ6w+AB4j//rn5tML3/L5uPAoDdbH67AO40Po/84m4c2R488D+BL7JkL7vqUP9SjoIs7AVyvfH++4B/1E/O7NPfAJK94sPePsCwre/AUwH88D5wcQ6RodvMgD4vYs5twP/c3n78wQO9Ny+eLuBE3l8jcVBgE4DPztAuwJ+UGiBhMB8wI65eHcz3PXyNsZMePnGwHiiya3HwX9zd/+Gyj9UdQw4x1c+vEy6RDTNg7OEffj+/dfLF9CNEEhwTErBxLt1GcWpyXqCyEp1+7XKfjyHx222eT11BoJ8t8gL/0Z/9r+IufcExdAIS9FFzH6DvbXpfkCnFy4oh6/CB8WVa8OCRz1COQU0xLxFLnbKOz5IvI768PeqiS1LMwGwPLl6dwGweyC/eA3r+4QTg/2FQXdDR7H5NH2PyLzBeYUIu0nC/b37NfZOdrMPTHhLRsv5RDu29ve99EgCgbnyP8BDeg96AjZHdn+5w3yxOzmBy8yBArXJ/LR6/gwIxxd4A4wxnXfIBYPZurBw/ofHeYH8Okw3gEgJvMB8hP9FALT1fwaGDr1qQMFGMPlyAIYFqx8DtzoHBf6HR8v/+cougcNIwAGCSr8ARbnAfsA+R7BF8ca9/S7Qg/t4SP8GN3xEAw="],["hard","Hardstyle","yAPzz/YI0xMH6Ef35y4BBOIG4iD7yugIBwzwMPDlMCzzAvT2Oc8MDAsF7APj7OPv4dQDB/REHubbENgI5Ejz7swIEsHACMbz/C/oKzYW9672/gz3L/UCOhv0L8/p69056N/BHNvWEePtE/UV/vIKN/stB9IK9w4X+Rz0zBL+tCI38s4q+x717usA9co++SDx0iTc5jAd/fMb3w/n6s7q5FudBQAQ0OAh1Rfz1nDy4hsBFBHdMBfyyhT0GgsJ1v3uACwiE7sLAfA24MIN7g3JCSTeKBLa4vlKYysrJBoF5hMvLxQT31UD3zf8GiYW7Pjc/SL/7xLMBPXW4kv05dsxTe/3Ft4aItT39QpB9xohGCv+HAbq0/4RzzW/wxi2FyYGRhImBCb97OYD0ikDOPrMO/IFC+89EdYM7kDMFwLm0tvV/ALv2MaW794QmA3jPxkgGSnk+R/q3/zyHSrGAugdGuoX+wP58rXRBPPTDjXeIRQcEfoP3NDhNs4RBxXo9Pct0PYO6QIKDdMN7iEF4+0ACS8R/QvuDt2y1s8DDOdDxOhDzTcM/f/5RvfRy+0eJPHs1vgx3worPCMG5TsCF+TizBIaEzLejgAANg7zxdQBBsl/8u/aBv8FDQo29/IesPkPCPcA9ioo8if59B/4EiT2I8fW8f/P9gTd8/4lCP34Lgg="],["disco","Disco / Nu disco","7LcGIBngA/zhByYwGiTQDLckYk7b5/ga8BQtGAbFABXq9uBUQtFMGTYo8/AM6tkDwN/Ex9rs+v30C9o08fECDOcaEvbm3NUL7zgOBBnmw77gFfTsLxQEJP7vI+wLzgsP+cL9L+4p4ggp2tcAyuv4IPMRJhATHMf54hpHycIp4iX9ysjz2wS5tdgWJgZR9coeGyrPyxBCJA3cDEzc/+8GzkPg+QfoIQkG+uUTp2b91f0GBQ7tHAUQsT64BA4VuhL8HQsWQM0hBNE/EAINKR737CIBHSbW7/cWDDHfOAMkxB79+vO+Chvyvi8O6gkqCv8OJhwl2XLJGzAF+Qil6Pr2H0Ix99zY3csLCus5GDr64EUBE/v44MT4yxDFzivQ71YCDfYi9wH+A/P4v0oD2wAAEuf7/Afw5ekE8Tb9GxPTCvnzBLQg97XB5bYPn9MCByYb5Bzd9wjS5MkO59wCKww5/Nwf/uIZ59D/K//wESkHHBUv+RAS5yLBzNxINTbm5AgM7QQHvhLl1ZgO++gPL+ME6ir8KE/0MOLJC+0o9wAN5yEV+REGHNz4dAAIq/L2DvL0AuMnMj0CKOT/Auj6HtHb8PYaOSvysu1CIu47wvP8F+Y36Q74/iUMFQz1CgwN3AkiUBUDLiMZHRvuE87h7fbiFfT/ERX7AOUC/OMcvkLofyQ="],["funk","Funk / Soul","3aH9JyHd1/XR9CBLKi7LDbBFZmPf8+EqrCIPKeq69RLs4N5iOdh8RR5F9foN09cJzLWc4cvsAvzMJsQ7/PsAC9A3HPHkt7UK8VEg3B7OwLnkGObxLfj6F+33OOv/vyEWCankTvUg9iEXwdz40tUMJt0TZSAcAtb40zNm17Mjxjsp27Lv5AaspccbTg1lFKsPO1PEwQdHFiDmDW/oB/X6ykvjAQ3nQRYbCq4nm2rZ2NHv7hPnE/AirkeuABkjw/gcID42QcMs/8prFw4ALCj25jUPHRvN3PcdCFDpPxIlnDEKQAqlBhgDuisMAukyAv0aGwM36nbVEz/9+eqN99f9MktP9cLIzt7kKRBEIDXrumIlMwHcBbcJ1TC2tSbsA1Ed9tQ68fwtHNnxqST+yOcMLMvpDg/byOkTzzTyCRTgCCH7I7QuCq7F079Cmdbl6DYywPfGHgXP1MIX59UBTylT+9gZB9sm4rUfE+XvJCj6Lwc7HfsO1ze/uat9LjTg3wQHCgQSx/fK3oHq780fVPgU5zkHR1b6TPOo8eY34AYZ4iIU0gT6DMYafe8HjvseDu8WJ+hBPFAEKvAF6+PrKdfe/OdULUvGtvleHeYxvQQHIu02zCDW1GAAAPUT/Bb63AoeWhbrXjs8MRHgEsPU0t/GGfYXBRn/JOnQ9vInpzrGdgM="],["pop","Pop","4tD4ERLv+e3k/i07FiLfGKI0YFbg0v0JAgwvFPbF+jfSD+BDUsZbJiso0/ID69H+1sToo8/i4vIA/uxL7PHuHc8cHP7t18USGjYMDTv8yKPcNOL6Iw4MJPbmNAjryvz6CNMHL+oJ9AYq08f/5vXyQe0RNgYdLc8OvwY/q64Y2zT6u7UEwP/Vvc8qMRBs6vcXK0DozwFRKQX6CljD3OQKy2fnEObgJA4Q4fT+iHrs0hQFBiDWMwIdpDuxCgkEsQbrDxwKRr0iCcs9BBElLTL53iDiDSXayvgjJCrVTQMgyhUDDObDJkfxoEQL6yQZAAUIEhn411jTHxP0Dx2/6/PvPD0Z9cXjELYSIs5BETAB+n8IF/f637nlzRqv1CK0+1X6EuQ0/BLrBdjnskf/7eb+EAHS8v4C1ADo6E78GQasCOP9/6oU+5St66EEhugDIjwl5A/U+zG/690W/O3iLPo42eogCc4H5rLzNfrQBjYGLBU59QMX5hnH6c9OO0K+1Qzr1QgJnBn65Iof+/oHNfQE9DrrNTzvK/PCBMw26ugLwCI6/B/mJdD+YAn1qgXTE+zP8uxFFUAJMusRHf0CJNm93xsJQCXouA4wD/BAs+UCKdVO5gLk9BT6NQkAAzQc1xIxZwsOEjklDxHeBNLc8f3XTfPuBBru4gP+2rxCz0DseBs="],["dpop","Dance pop","4N4DDP/T7eru8Uo+KwvzD7siSF65xQUO/xBH5AarE0Pk8OM+WaNHJlIE5hf+8drvuO0Sqfnj+8MFC/w92eQAAt0GIgPZz7ENDRwH9RzzvLXkD8TJDSMgLQvZKvz4ugT46/DzMu4a5QRF8bv99wf5LOwWKPMLO9AZ2As8wcgHxinu0NIg9BrY1dsMFN589+k0ESrf2kIlEADw7EDi4eDztF3IBxzhIQUN29nkln8b4Bj7HQTaHRAgsiLCCf4OrQ7ZCRkkX9sgDrdI6/sJHTjz5zIEFy3F3uweEEQBUPrxpwkUCOCnBhn5sl4VyBo+6AIgGyUE4l7OEx8N+i7W9+7uJzM49PDkGMn/4d1LLRwJFkAC8dsVzcz13QqqryrS9UbnIc8nGAf54O4MvFT44uzuFfb+AhMq+d/xyWH6CPu2+8nr2MMoArqj47T+iOH2JzQQ1x/K9C/d2d0O/wYjNxQsCfIc9cIK27X+QPfbGkISHB9F5RQD5xCb7aguQyj25woEzwcuvyHo6bEp8vMHQOkB9SYBHkTcFtqy0eo76fQg6Swn9BrxKtXvYQ3zguntJevg1eoqGD4gIcgn9PH/OsHd5hj8Rj3yrxIkNN02xdjzPNtD8uoL9i33Hw36ESsLz+ckYwXnKC/zGAbw6fDZDgPcTNv+71Lf9e4K690l3hwCaDI="],["rock","Rock","o9z1Evz76OMI2AM+GSUNDp4UQRzu49kJ7hTqNgTe+hnS6fMnRvI3M/ZG2s0FyuL06dK+9/AfHvbuEe0/Kh4CEc4hIPX/2eDy6ywBCCvz6KroHQMUL8/uDPXqEv3nzfod89rxDPAR/RT+z/gO99kHKdsgR+MoB+D/tBEVwt1O8isw5Kri0RvlyfY/DSEX/gPoADL78O9HKiX9/yfj1scI8U/r4d/8+uUP6vortWDKxhQ6/iDQKeQBwBrQCicf1+wGDCIMA9IECtk8CwszLhQLAB0DE/rczBQaQBbSHAVPzigpKNb2Bjv+tvT0+xHY+/QBFwsC4hjcCOPgF/vDzscELxDxE7wL3b4GRP4rFDkBy38DPgvYC8oG1RK13RTHCig6Df8l9fzhDb7JrybuIg7vJd7X2gj+yfMOFycFBRvWEAH4A7cg/djZ3t4OuusJFDAi5fMBFgLF5OQI8PbKHfE25tcK5/0D568VAu/XFB/dDRYKEPsf5hUJ8N9EAyvI+N/m2u/8q/0I8Jrx/f77F/En+THlRRr/O+jND80BA/gUxv4S7wgqA+n8UPrS0/8J9OrWGcskIx33PQP7IwMC9+274fg6HhP6wgUxGv8hx/Ef9OZZ3yvI+BX/+RH0ASMu4hcvJBUXDzRbFBLrGfn4+gfXPQjt7vbe3Qvh3N871yzwRhA="],["metal","Metal","z8ghBxrgvd35yTw0HjPr9bpYJwcTzMYDwRXlN+fhF9znA8szMd9eW/oh4w0b0fQA8azCIQERItfc8+lB0igj/8o1OAXu2r4ECEoZORH41cL6Bv4IN9DPAeQNKePhyPY9F+/1Nd3uGSnu6RQW5/Y2PNIYQegy+A0DzOQzwAwRyRFOFtcR7Cvsu+snFfEuDe3qzHsP+P9SGxkc+C4SBs7V1H+84fL4PukQzOcGnUnH2hwT/FzxC+gYzyXtGCUA9xEJ7S/8JtftHcs38OUqFB7x8B7mFAvhrAYjXznBT/895wQ0RQPZ203l3wwH/T0a6+0PThcQ+RTRHfrGCx3A8NAdJvnpI7HPA9wA1yVMDzE03FgUUBXpBx7f7Q6E6PXg/kEmNw4V8Bn5D9XYtxsVEgLWKdzK3+ny4dMtJVUkBCXwBvzlG+j8Ir+2w9kzuNDnKTMc3tnXEQC0+gst8+26Phko4sgaz+4047jWAADbBi0aN/cR6hI91w/+/NI/8UWVCuUg+Pz1vQPi2IsYC+ILIQtNCCTtISAIK+im7b8p7gUZ2wE46wE/ABYIaQa0qtQnEAAUw8tgHR4TSgroBw/lKhK68f94LRvhmw5DIsgKteUKHfRl6Qi31CbRA/ga/v4LxQnv5yzoOjBU/DPW9gHn+Cn/HtrT3SP14fvNAfMywhPvUgQ="],["hiphop","Hip hop / Rap","6McTRDDMy9rl3hctLyS/9ORkSCnVyv8w3i8VEeefBivoCv10Je9/EgsDBOc3zsov76KpqrkWCO7i89E29PcMIMVP+e7i/AEUC10fDxrqpa34MfL1G8zJKvHoE8TMyCEW8OH2OxAhKPkx2+sD8e/vJuD7RgcOG+fm3Ck31pkl3uL+D+n09se8oNb9Tsxh/8g1Dzfb6hwzN/sHMDDpJAkQ40PYGunjMx0Q4u4FwVf79sjwBBQHDwIao0vG2xk1n9vpGTADXsInE/pKCxYs/Qj57ynQGeLoAAIfRUnMKSwWCE8SLAms5Tnsuxsf7Rc+5P0BP/AhDFStG0EC1QSy4wjtITQE6dDH8P8OHwVFAC8k6EIFBeQHC7z/0VivvCPZAl00Jdc+//f3+eIRqifbvsnyOfoL/O3K4/v7zDcROwbg7g3uPbws98bG0q0dw/fh/wge2PK5GQnO/bI3FtkRMBQMANYeBOYf/9H2B+fx6TopSAMu8+ggGPXD1eVlORa+6xIvB/cdu+vg07gSD/sjMt8Z1CQkOyrZReLAEwpD/wxN4FgjBzviJ+HhaAnnu/ffSNMgCO5IGzLkAOr+3RHtI9HO/N4wJCPirANb99chte8kNdYm8vT7vR0cGvs6Cu0D9i0XNRDnRRUtGxIEHbzr1vHrHwk3OSAGH/Ha7+YGwknqYAs="],["reggaeton","Reggaeton","++zvFRPv7wPX1iExCwX/AOcvPFPY+voQ4jJO9+PmHhwo7ewcNN8fHn/5JRAM1O4M2ubd2Q/UGuISEAIAz/kIIOIiBhvsweEd/Dw0BAP1wrTt89rc8vfkGi3TAPjK2RL209fpJPksCAtA6O4S9NXz/MrcGBIDPecD9wQy3bH5xwTw5wb0/dvz/PUAQ8xbE71tCgEP+S4GzPrvMjkJBgsA1E25GTrzLCwq3tbn2VMB+/fz/QYnFgsa0jDR/eQSuhr/CkARdej3Mu9hFw3tGiH/6DIIIivu5dclDgv6NRPqwh74BxKn5BPk0js15Co508opGSBCHEP+/CEG0ubW7O0JDB1T6PnF6tz15ef1FTAUFBMT59cgrNoB6gHyzwj29y0BDrEbD+IR6fwbqzHJ0wTs/ukECyDsEO/s0C30CvIbDOXTCNQiFOyn8dEB18j7IAuyw/zPIBb83Moq4Rg5EA0WAgMjM/36/MbTLtjpBh4tFg4w7RQB6/eN6qciGBDq+PPn0Qsp6vv1B7oKHe45Lhvw7hsIIzTsHeLE6Ooy8gk5GSYKBjQoIwjCMwL+qc0cF+tP99gnIzgLGcAT0gPzMN746gMFGFADsP9D89UI5AsTEe0pG+cQDBv5JyAGEu0L+90yMiXmOgjlF/0BHgzqFAvHJv0L9FfwFOjm5+Eb3RrLW0c="],["latin","Latino","C5rySgo8ISj7Bwka/fIRBMceUjDbGhznxQtFbxAyBg43B/g4QSwYQlfyELz/4hLcYdzQOd4d8e/fLPzp7icLRgka+RPhEvQqJDYqNScC19waHQfAJxrR/CoC9vPcvPDl4pPiBM4GLBbsu0861sHlDJzo+D7tF90b00RV1fVUyAb4A+rcounfJRIU+AYc+DFiD7vb3rED4iPyFVL18Onq8kHG/9gX7f0nChX++mfPDAATAQUeIgbp31PSC/g08yg5FE8BItr4MyBYQwLTYhnX8j89ADvD/h8c3ubrLfL89zMLLxDyEjnS9hbmAAjZ/PkX0jr95w8d+UcuI+vV3d45RR8o++Hsv8P+M83T50wH/FrqD+EC1M8DEcEq7kTZ+RJEGufqxd45AhjHyPLT9hEU8gDnIB7N0PjN7e7XFwzyTBLKH/seF/XU/PQkphboBx3m1vvIJxn+ltNGsBrELMww7CVHU+v3Ca3MMLUUAw7r8PguCDcC4kvQ1Kw/HzfSKAK/Av4HvQDeAMTW9uQ+SAzm5grzLlP4LwHWH7pNwRgY1RTe3xdQGerRAQVZtN0t4tE1NfQXL2XyM9H38e3nOvDVAAI7DVHgreY40g8l+fgJ6kUMBQz9HeEf9/kDG8xZFtcyVO3//R8qT9PIbd7t8/3fSRvQIBnTrur6+68/yeuqfzQ="],["afrobeat","Afrobeat / Kizomba","FMS+QxMg7L/HIddRLFbY+vVzcXHaEufa2vQxGQzoMzAd6vpEFPxGWkQKAhE60hAOBM+ftvaw2ebmMSbYugUDUuA7AjYP0jc6MUBWzQ7GkrbWCsnQG+ra4wUDHwzK6ibV+rb6+OsfIxYkyScbAeD968ncChYJRN/dDCxeAowZ7NW0CRPv+8jA4coNU+syKaouIjQ9x9n00TnTdS0AJx0P6yXxPkf2QlxI+MD47CYBH/4U7w4hOPvk4FWoy+jdxQwv038kPgY1RLxITknwHiT9/zL/ARnY6K/W//vlPjLZBAEaChKx5Afx1Ccs8BXx3qc4EiorFxgt8zEA3NCYCNgEBBBQvdT4tP4c/ee/CS0JKxQ3DPIE0rTQ/90EzAUE7TQtDsEJKtQMK8sSuiHpjP4/2/rsCT7L7drS5w8wGOEmJuz+KPUkKP367fNN//4q5R7GstLzZCj9pMZF6CshD+ALzBv/MqjQ++/eRM7x6ug0Ne8i3RYT0R6zxK5R5ijZNQ7RrvMOzdPxK5337fgxRBH43Twf9C4SKfvZF71L1hriOWgEHEbk+/kECRUTo+E8/Q09HOo9SkPyG8cQvQb2VD2+/w3zEVDi3BBKy9T97zpe4+824wYZ/AS6HPgMMO0dMNz1TkUTLPv47qzwRQHvGNvfICoU4kb2Eezm39oq0DmVYAc="],["rnb","R&B","4cD4Pgn83Ni3Be8tKjDC5/VWalbQ8f4T3vbuKPjIDTXyEOdD/v9uPQ716A8ux/Mc+buwu8zg4/MIEgAc5+QiUM9aDAkNvv4nEzEl1PbquZTvReLiM+DiFxHkGf7L5BbjBekEAOEhE/8Xwu0N9g35GfbfHSYPH8/p8StK5JYp7PLs89v+59usvcsCQfpG+qY3BBoN38cuAh0BHznbDAMq403uJ/r5PR4P6OYBw03r+BT46A0JMPIbm0mv3v8RtvX5/EEMReciPudHRiMvGy4X1i3pE9nm4+3/S/u8PSYJ7CwE+uif7BH0uA0S8Bob7uglAPIfCDTdNSYI3/qr+u3ZJiYI183q8uITK+v29DwLGUwsHvYG8r3M9zTHrxEA4mQzI9tCBOUJB9IByjTYq/IYGwPw5hbDvAXh0R5AJPLeFQHjS7siGs3p6LEJxAbxAgz/sc3UNBLE2thH6O4kMPMI1uURNMT6DNDhJu7xzQsPDvZABwoq/guz6ctKGyXTAgMM5BEKpNYO/KQVBgEvM94PziklLxr2NN3WJftF/Q318H/3BULhGMz2UPUJwQcLOOkf/d80KSD5De/07x0FHunDD/0gKiLl3wJE3+ISyfwk/OAiCQr4uCUYFf4zDQcfICQWVx4GIwIjAt7jI7byFN33Jx8HGBryBPDhBMch01H1WRM="],["chill","Chillout / Ambiente","9fbRCu/qAu7P3NxJIx7TFQlWUEjf8enxLPURKfLp7jf+Hisy+QFAHR4eHO1o9uIQL5fCwdra7AUEuPAAAdHzEwY1De72Bjb7GTgeCAviuYHl+9jx9drcDRr1AC3Z5xUU9ubo1O//KP4w3QwL2B7VKcbUI/n4GujfwSgw8pET6uv10xTP7uW6oNkpO94NGPcSCxIT4u0hOuPjAyLG/NYTABznP/vJERH1BwEQ3jAM3soe+u8DCvcAqjHaBPMvm/UVy/sST9MxMPgoPDJJ//kPBA8EEA7ZEgHlTBzHNRIWLUcLzeO1IC7btRHz5Bg06+XzNg8QDELaDDT01ue7HvDmFyr/0snxA/U2Iu/2FD0YKlHn9PT8BLrR2h3u3e7L5EU8BQEhFv78Dur5tg7Wr68DDTnwFOPftfvH2ykl+tun9C4ANffo/7Gm+dgrsAq/J0Dr7uDdQBQQMfNNKOrsLvU27gDzLcXTMdoBH9/ADusPQuAm5uv1+PDa4fpP7iD38hAR6fUNktQf/LUBCyYhMATYyD0IIjMiG/zbGAo1HjUP8XgRGT/RIM7NUx8M3CrLOdj3GQos3i72DQECFg4AExa7Cf0KIA7sAvQ69fgZ9CEwKOEo2ewd5hn2DvsWHwURMSbtZOIN/fotAQ4IC+Mc7tvKSiYjKBkW8PTU7gERvD3pVtU="],["epic","\u00c9pica / Cinem\u00e1tica","P+Hn+yjvF/js0erm/kHsUuQGcrDF69DF2PvzBvGvDw86HjAGagkVFSL+B7okO4oXBjg21zIT76bs1sMZq+wazdvl9BO8OfS1+VsdChcC6CXH/yrN4eC8IxQ4Agnk8RHzCzsmAunQJsfIDxUpAUIXdewX8roMDcrUpbwcGkkd5yDi+eMG5xfYArrtCMcYI0wTzRkatSEePAT4D9fY4sjJyycZx+oJ7OEdIi6l5x0jzuxL4S38PusC5ADH/NjnICACy9L539zjCBP27jYd78P8Ae4B8xfG+gOPMSnyI9r0EcMx9Q7i0VT+EA25pw0wDfvhfgTm4+upOATPATYwCuY6Ugjiv9fY8bk0t/Ux+/Ds/B3iEzE3D/31tDa7ACCj7CZQFgLt2PEFzizz5TL4JqXmsV36EsPSz+LW6wcJCjXn+KTU3/e6yQXeuAwwzwEEKCfcQi66+SIgG/UTGQzFAkEy7wszsdP9B07q5f3N6CoaSqbgqfzl0A8b/ycjB+abCShJHBIUgTrIw9dA8e7r9v/sKS/w6d44LyeP6fAa/NhnDSQRDST1A+saIijL4N/J78sF0cz46swdGMaSD9ai8A8OOhciDOHazNMYDfs82drmVSlW+/PtOO0aJO3ZGMAa9P6zOeZa7efo3S8NB+LMDvg3ABPpAAgbsi7zCwbjyTAnOB8="],["classical","Cl\u00e1ssica / Piano","UBUf9uvl7aP+HRPJ6jnmBCEYC9TF+xn4wgsQ6iHS/TvnThLDD/YjCiz+6+8BOO0HN98f0dhS9gH7GA/q6C39A+TwLSveITArEi4V3un06N0MM+nIMh4YIPzbH+ovwsXaHyQGzQ7mBLvzAgMr6Q4r+AT/JAyIAdcP5Bj24/QG+PTRMuMNBe3sDhcNBfsX80flCB3p4buuIun5+Eyt9Kv37w4K8dYCwLkZ2yEHBiz98Psc+zUaChIX3vzf9SFe9dD34xc61uId+A78DgxJLtEi5ycM/vy9SO+7GyzpEuLC5AA79ej19zTaCBny+00+PxMZINLvE+PoFg07MkAEBSINAjrwtx/78twU3Nv+5enN+Q/lBxosCuHz4DbD4i+//BEb40X9ChL38usS9Act/OkD4vcHBAr0mf8Ky+o6G/rPK8EA8wgQybj81/00sv0M8A4zCVDlC7ks9vQqCAYTFik0+xf1BLolBR3L3/7A5uvvMsUm5wzmBfT9Cc4XPPXsKxUj4TsExQnvBPdG/unQ9evqEwggI/nqIcz15h3q4+4O3B7g7Bb8Gtz+KDoPD23nFqwd4ucXLu0HH+bYReTZCd3s9/zZ7SMN3OwX7BIH9oH4JCEZBeny3RUsINoOKecfCPz7UCHKBOvxDQTe9cgM5d8F8g0IKTAFvxxJP6nY3iYYEPM="],["jazz","Jazz / Blues","A9HiIAUc/dTpI/IdBjoFBbVXUyzg3wkC4e3tYBT3+SnoGfMoDPtnIwY68KsP/dj8I76h7Mf33O/iXP0NDw3yOsc6D/zb8+gWEzc5AiDbvLnqNxPwRuLOKRjtLAnJtB7p4uLp9tQf6v7soCkB7t384fwmUhoGAMTcvys12+s5AvAUAbDY6uys3vIrMCk69+MYEgPm26YN6BH3IFLB4MgA4Tnr+cIRA9Q42+Qy3Vbe8PMn6R4GU87rpWnLBQYC5+IrFFotB/kSCeZgWRQJaBoD8+8A6O7I2gjQNvvAMuAGyggHJwfB+TYHphDk5/Lh+f4QDPYR9Q3fEt/+FNbO/eH4QA5KB7fjwcQlXP0WDB0P63byTSLPDd619UDXtS7NEy9dAfnw5N4kGK/h0AcNA/sx/P3NDQi4r/fWBhEVKxrcO0D0KLr79c7+xvhnoSvc70Ay1urjTuLxxug76+Tp/AJO7vwhA9gAHcvPEbrd/+fc/fwiA0H01ifg0ehBADG3KxgD7PkJnBDTHq0dyuTlUgoa8y8AQhwnVODJM9MZ1SP/5VbY/AMM2dgRMNErwfIrK7kiPepTJRH1HfYHIPLo9//G+exBHjDvxwg51Qwn2vQU5wZd9B735hAlJOkY7O9TE/sEfywgEBNYIfi3PcQC6sTXQSkK/hb40v/g/OxG3z7vMgk="]],"mo":["/vG+C+f3CNm09sQvAj37D+JaYBDq/+zsBd78RPv3/j4JPjYm/jE8FBYSBOBK5eMde7Xd5Nvf8vsh9/n3+uXYLvw8CRjqGR8DMCtUMvsY1LoXEAPa7O7IBVIYIS+u3gEXGgHZuun6Q+sPryIl7CfiNbTMNC0GBtrupk4kC8os2+sK4+TIxc665usmKw0WAusPFNcV+KYrI+bwBEXA69k5GCXeJt7zHA4Z6uoHvCH34/U35QIZMQLmpwX17AMbyu9I3CUXMff/GAQjSSU9Ld0s6vQaAfPw5w3Be+PNMPsFNzocD+G5BCXnyhAG/C0dBN71LOz1B/3WHyDw3u/79ev5Vhnr08IS29wTRsvz/BEKHnjuJvjmGbeu6f0N7ePQ8CNX+uQa9vEgNtbLz/DR464RCSjTLujArwPVwPRP7sucKxcJMA7WDLjPCvNBuzbNIhTf3tHsTgEEE/xg6PK96QchxSsGKaboVNXZLMbZ8tzdNvQFBgf0De/w1/RH9DDv5vzOBhr8guULEbfu2CNCNjDi2kcCGEY1ZxnSGABOCuTm63+9Fi35It/DEi8s6h/xLbo4Tuz461MlBwvmIibl/hy0I/cm+wHRJ/UkvgcR8hMpBQow4w7yyS8NHOgoGQIoJCavevQmEvBJFd3sItcSHsXPZCP8RQr2pfPo3NgwtCP5cg4=","Mc4X88MAV+ni6c4gDRIYEtJKUzD19f3BDvBMOCEI9DT/7yY9JAguIvlM56IiKf3YPtvjIuPp7+nKSvftChW88zQKIvToADwGEStO7frH1Arb0N3/IAED+yoKHy4JzAzyALYC/gQZ09H/uCklDfkN3soVKVDaFfDk7h4j5vEsxRAK8MK4+f/TA/oJBSUDJfMQJsfM49kA6QADJSP1E/sM7xXQC9b47hwCEQAf7hoj4M4s/QPlTd/I4BnSEhgwzs9/8Q/9IgIM6B4XKkMhVdM2/fdpDSXaGunu8A3A7/39DBvZyy3cFO8Lsk8Z4P4pQdz+J+oCCe7i/uoW3N3eFwcnP0AlD+74kdrwKMf/Cwzr9kz2QvsFB/fd9PIL7wPsGB8y3SM72f4iPebhAwMRGNpC3frLI+XA173x4ij2HuPbKyv1E+Pn5MoEoPMrzfML+DDP/g4LJewf58063+fxKAdZE/gdO+YoGRUG6NvyWinoHMwM/yjh4Eva1R9dKPkGMSrtG/YRqjn849X+B9kLFQ/aAx/tMmcjDxDm+9gExeIP0RXG3woQAcmnH/RI3Q7l2NIXKBcrHDz4EBorJN7E9xAEMM724EXq7zQ46iMdCuEO2DcI4T75DSgkFffc8Pkg8EfFYeku9vjtQ+nxIQXY6+S4CBscXxfk8/AB9xAU9MnQWQo=","7OzoAhf7Aej049b5Gx4JSLz1ZtTE49/H5+oBJvHGABgyGyMKZ/0LKRr29cwFDLwGGikt5QYh3b/5zuQc1AYP6tbxBSPPJvfUBEEHDDEM7gPpEBnU6uHGIPAb8P/W6/j4BAwo/uPvKNvKAgomDSv3f+n978YgB9/0wd0f8DU1zhz/+dUS0Rnx78H779oGDFEM3v0MyAsiRv8J7dPT1s7W9kH+7vn/7+8ODyjOxS8L0gQp8B/WNfjx3AfrCOn2AxX1xgbl7ej5LwYj5iceBegH9QD++QjQGvfrPy3wF/zpDPUd/fAB6U4B+SPeujP9FfzzYRPU6/THMffZGy846dwtTf3B3MnkAM0u0gQyBuXwAzDzHh0zA/QKzhvH6xesCQJPG/YN9/cG4CLv0CHdKMXi1lP68Ozm3ufWDAgCBBvW8LLXCfTI4/7H3QkS1/L6Fh3tLCHW8jQNBv8OBBK+ASEX4gMmztzzACP9CvjH4yADOMry0vf12/UeBPoHCfuv/RYX6/8AiiHqytET/foD7Az2JyT2+fAmHiek7M8k5u5f+CX/Fyf4CvIC/zzn7/Lp7tf2z8z26ukxMOy/HNumBfPbIx4dB+TpxtYYC/wo4+j3JQ9GAN/kI+0XH/ruE+gl/hLbJ+Uy4gUEAP3/CQXbGgQdHSvr8g3sviLy5OwE1SAOSio=","0+778ADg5/Hs0A4FEhsLEpc4Sybtsf3m2wH7SwXrHw/v8gUPLQ41Igsa9PMqAgbL7szeGQ7aHecFDQE4/wQB6NcNNgPz3tH6HDMeFgDg3djv6/UOFfXtE+wZIw7U3u8bC+3tBdvb+xoB5gMr+xToTtwNMO8bAPAB6c8t2gICzDod8rsG6j3wvP856fkU+Qnn6DsP9exSBwD/3hDz+s7d82XF8/XUE8/vBg77s0Pf8QUh7DHlL+8AuRASIhjq5vsT3yoOCNnyIrs/xPAUBQYH8xv6FB/zxw8FWiLYRQEY8+YTEw7h/z/23C0K7Q4d6AABSggT2CHpJN65AB3X9tkTL//3JsXjA9P69fg1HCH99FAVIw3yAAz04vStCwjUFD8SGxYd9CrxFefa0zUIIgrqHQba8M3q+t0AHEAUEwLYKvzxDsrUA7i12N8fqNn7ElH38xPrDR7qGQciDO+8EhEr870Vz/c08NrvDBjaDjHuFvMO7xIM1g8ED/EpACK++v8a2fsUtCIM1oEUJ/cmKhw7By/zEjIP/wSd8M0UAv0r3Aw64vM49AXpXAfUseMPCu753u079hAjPf39AAbrIO/j7glBGRXc1AInHPMmrugNF/BOygrrAyTw6voBGAUQxgQGNhgXEhY7FSP2AQ/c+xcHINTdERjr3urT7QsxqicPYDE="],"en":["878A4tXtLyQe+RshNdov/YH2Jy0P4yTg8fJFNycCBfTatM87GREbK/v4/rro+v2y1foGNSPlJOqxOEf+8Bfo1OXqNgj759wA/iLbtxDB6DP3uxYYCf/u/9kXF/oUCvjW/rsheP4Hvhr15P0JF9ID1ghJ5N/5GfkzQMAY4CAA4lTaC8/6MEfq7voA0dT/DRH3+f7l/RAm4zMTDN43AdXG+wTt99X54xTxMPfu9CfrE/rlH+rlA+/y/xoARAjkD+094g3h9gUaE/IisjLL+Rq16yFOLijlGOwgxAL8DiED4LbP3k39DAEq5hkK77fc5SLy9wzz7AT6+uT7NOrcAQ0iDtI7N+/o+wjM+PUHDCzh1+/8KtEa5fsl7dXxASrpR/AyEBzx6/ftBCLqHh0KCzUsA/kc6uHiK7XEIzjZNvRX/fewHKLX9fcc3PsdAetExyv1FxwMFyzo1Abc9e7tFBEyK8oV6CEuwyU2+vsZQiv91vMO8kTDvVbh7vDz9dbiPxcd6skyFzTv6ODEOsbWNAERPgHfADfN1AUJ0M7S5P4oGLwq7NMS6/UJG+0W08dIryXG5TkP+wb3GO8fzuD8CNIRE/MVKTPd1O8VABsj5wD76jEE4AkZU+/26grZARQe5u86AyQPvR7iEuzcKRbV3B4C1dji+B7NM/bO8yzaANcGHxI=",0.1470376958838211]};
   const EST_GEN = EST_CLT.gen.map(g=> [g[0], g[1]]);
@@ -13185,6 +13327,8 @@ const SR3 = (()=>{
   const estDot = (x, y)=>{ let s = 0; for(let i = 0; i < x.length; i++) s += x[i] * y[i]; return s; };
   const estNorm = v=>{ let n = 0; for(let i = 0; i < v.length; i++) n += v[i] * v[i]; n = Math.sqrt(n) || 1; for(let i = 0; i < v.length; i++) v[i] /= n; return v; };
   const EST_GENC = EST_GEN.map((g, i)=> 'hsl(' + Math.round(i * 360 / EST_GEN.length) + ',65%,62%)');
+  // 🎤 direção "tem voz" do CLAP (frases: cantor/letra/rap − instrumental); no GTZAN separa instrumental de cantado com AUC 0,94
+  const EST_CLVZ = (()=>{ const a = estI8("4wL4FP8TtQLXEw79DNMc+6jkMA3N0yoMywcGwvK5Fuw4CLvd7fIUEiHE7SbNwzMZj0HqCgP50vUWJgo54PRAWtMgNP7+1sH+8Ozj9/8V+Pm+N+MG8SMgEg3DAur5/tW4DgP7H8cswTD7Cg0vGgreBO8CHvP879LrC6jsshbrAhQG2PruwyTj9b462TAh0vwPIPvZ+fMB5/4F2BDk0fvs7kYL+/QAMg8LDrjA/jfYKi7nNgLoLyJREEXv+6jsJGq9IxYUAhX+HQFFDBr1JQESxUrhz/r65fdCFuYkCgDzlvAh4u7nLfT8BPUL5xHz6go+Me4LMxzvYObsVx8a6rW6PRrlCtm+G8H56S4SAecR8/NKOjT08foNJA/j1j/k3Rvz3IEW7QERyfgA4Trk6ksXQA35yzUHIwje9g/sTEYpO8fMGtY28yTr4rjS+wAr7f8S2iHm4QDT8EAY9PokLhenvsElCCDa2McESgAs4y4t+SlEDtwh9QPJB63lWSn4APX50iTp6RHZC9L2ENLyZvsX3yAy5eYIGOXk2gzn2AL77Rkn2Dvz6+o2BvT/5PohA/6w+coLKABJIRUz/f4NBdsY+AkMK/4T9CQr+egI8w8y5PogN/jjwzs+HdghwSbuBtRfFQXgJwbsFN78EhPIHgkzBCgP5SLvF9b45L5C6xcnQzA=", true), k = 0.09354485889130293 / 127; return a.map(x=> x * k); })();
   function estClTem(t){ return !!(t && t.ce); }
   function estClV(t){ if(!estClTem(t)) return null; const c = EST_CL.cache.get(t.id); if(c && c.b === t.ce) return c.v; const v = estI8(t.ce); EST_CL.cache.set(t.id, { b: t.ce, v }); return v; }
   // o modelo corre num "worker" à parte (o Estúdio não fica parado); carrega a biblioteca transformers.js e o modelo na 1.ª música
@@ -13209,22 +13353,25 @@ const SR3 = (()=>{
     const E = (await estClPede({ segs }, segs.map(x=> x.buffer))).map(v=> estNorm(Float32Array.from(v)));
     const m = estNorm(E[0].map((_, j)=> E.reduce((s, v)=> s + v[j], 0))), en = E.map(v=> estDot(v, EST_CLE));
     return { ce: estB64(m), eC: Math.round(en.reduce((s, x)=> s + x, 0) / en.length * 1000) / 1000, eCx: Math.round(Math.max(...en) * 1000) / 1000 }; }
-  // ---- 🎵 género: nota de cada género = semelhança com a descrição em texto + semelhança com a média das músicas que etiquetaste ----
-  //  áudio↔áudio dá valores muito mais altos que áudio↔texto, por isso a parte do áudio é descontada (−0,15): assim um género sem etiquetas ainda pode ganhar
+  // ---- 🎵 género: nota de cada género = semelhança com a descrição em texto + as 5 músicas etiquetadas mais parecidas ----
+  //  cada vizinha etiquetada soma 120 × (semelhança − 0,6) ao seu género (só as bem parecidas contam). Medido no GTZAN (26 géneros,
+  //  30 repetições): igual ou melhor que a média por género em todos os cenários, +4 a +11 pontos com 1 etiqueta por género.
+  //  Uma regressão logística treinada com as etiquetas foi testada e ficou abaixo (aprende demais com poucas etiquetas).
   function estGenNome(k){ const g = EST_GEN.find(x=> x[0] === k); return g ? g[1] : k; }
   function estGenCor(k){ const i = EST_GEN.findIndex(x=> x[0] === k); return i >= 0 ? EST_GENC[i] : '#9aa3b2'; }
   function estGenModelo(){ if(EST_LM.gen) return EST_LM.gen; const L = estLib(), lab = L.filter(t=> t.gn && estClTem(t));
     const keys = EST_GEN.map(g=> g[0]).concat([...new Set(lab.map(t=> t.gn))].filter(k=> !EST_GEN.some(g=> g[0] === k)));
-    const por = {}; lab.forEach(t=> (por[t.gn] = por[t.gn] || []).push(t));
-    const media = E=>{ const v = new Float32Array(512); E.forEach(e=>{ for(let j = 0; j < 512; j++) v[j] += e[j]; }); return estNorm(v); };
-    const proto = fora=> keys.map((k, i)=>{ const E = (por[k] || []).filter(t=> t !== fora).map(estClV), T = i < EST_GEN.length ? EST_CLG[i] : null; if(!E.length && !T) return null;
-      return { T, M: E.length ? media(E) : null, al: !T ? 0 : E.length >= 3 ? .3 : .5 }; });
-    const nota = (P, e)=> P.map(p=> !p ? null : !p.M ? estDot(p.T, e) : p.al * (p.T ? estDot(p.T, e) : 0) + (1 - p.al) * (estDot(p.M, e) - .15));
-    const top = (P, e)=>{ const s = nota(P, e); let bk = -1, bv = -9; s.forEach((v, i)=>{ if(v != null && v > bv){ bv = v; bk = i; } }); return keys[bk]; };
-    const P = proto(null); let ok = 0; if(lab.length >= 5) lab.forEach(t=>{ if(top(proto(t), estClV(t)) === t.gn) ok++; });   // acerto: cada etiquetada é prevista sem contar com ela
-    return (EST_LM.gen = { keys, P, nota, n: lab.length, acc: lab.length >= 5 ? Math.round(ok / lab.length * 100) : null, cache: new Map() }); }
+    const viz = lab.map(t=> ({ t, k: keys.indexOf(t.gn), v: estClV(t) }));
+    const nota = (e, fora)=>{ const tx = keys.map((k, i)=> i < EST_GEN.length ? estDot(EST_CLG[i], e) : null), m = tx.filter(x=> x != null).reduce((a, b)=> a + b, 0) / EST_GEN.length;
+      const z = tx.map(x=> 60 * (x == null ? m : x)), V = [];
+      for(const q of viz){ if(q.t === fora) continue; const s = estDot(q.v, e); if(s <= .6) continue; V.push([q.k, s]); }
+      V.sort((a, b)=> b[1] - a[1]); for(let i = 0; i < Math.min(5, V.length); i++) z[V[i][0]] += 120 * (V[i][1] - .6);
+      return z; };
+    const top = z=>{ let bk = 0; z.forEach((v, i)=>{ if(v > z[bk]) bk = i; }); return keys[bk]; };
+    let ok = 0; if(lab.length >= 5) viz.forEach(q=>{ if(top(nota(q.v, q.t)) === q.t.gn) ok++; });   // acerto: cada etiquetada é prevista sem contar com ela
+    return (EST_LM.gen = { keys, nota, n: lab.length, acc: lab.length >= 5 ? Math.round(ok / lab.length * 100) : null, cache: new Map() }); }
   function estGenProb(t){ if(!estClTem(t)) return null; const G = estGenModelo(), c = G.cache.get(t.id); if(c) return c; const e = estClV(t);
-    const s = G.nota(G.P, e).map(v=> v == null ? -1e9 : v * 60), mx = Math.max(...s), ex = s.map(v=> Math.exp(v - mx)), se = ex.reduce((a, b)=> a + b, 0); let bk = 0; ex.forEach((v, i)=>{ if(v > ex[bk]) bk = i; });
+    const s = G.nota(e, t.gn ? t : null), mx = Math.max(...s), ex = s.map(v=> Math.exp(v - mx)), se = ex.reduce((a, b)=> a + b, 0); let bk = 0; ex.forEach((v, i)=>{ if(v > ex[bk]) bk = i; });
     const r = { k: G.keys[bk], p: ex[bk] / se }; G.cache.set(t.id, r); return r; }
   function estGenero(t){ return t && (t.gn || (estGenProb(t) || {}).k) || null; }
   function estGenSel(t){ const pr = !t.gn && estGenProb(t), k = t.gn || (pr && pr.k), cor = k ? estGenCor(k) : null, G = estGenModelo();
@@ -13272,7 +13419,7 @@ const SR3 = (()=>{
         '<button type="button" id="estExp" title="Guarda um ficheiro com a aula e a mistura (só os nomes das músicas)">💾 Exportar ficheiro</button><button type="button" id="estExpMm" title="Ficheiro .mmp que abre no MixMeister">🎛️ Exportar MixMeister</button><button type="button" id="estMp3" title="Grava a aula toda num MP3 de 320 kbps">🎧 Exportar MP3</button></div></div>' +
         '<div class="est-dd"><button type="button" class="est-ddb">🛠 Ferramentas ▾</button><div class="est-ddm est-ddr"><button type="button" id="estNiv" title="Verifica os níveis da aula toda e mostra onde pode distorcer">📊 Verificar níveis</button><button type="button" id="estLimpa" title="Tira todas as músicas da mistura">🗑 Limpar a mistura</button></div></div>' +
         '<span class="est-nivr" id="estNivRes"></span><button type="button" class="est-ok" id="estFecha">✓ Fechar</button></div></div>' +
-      '<div class="est-mid"><div class="est-lib"><div class="est-h">Biblioteca ' + (EST_FS ? '<button type="button" id="estDir" title="Como no MixMeister: escolhe a pasta onde tens as músicas. O PlayRide lê-as de lá e não faz cópias">📁 Ligar pasta</button>' : '') + '<button type="button" id="estAdd" title="' + (EST_FS ? 'Junta músicas soltas (fica só o atalho, sem cópia)' : 'Junta músicas (ficam copiadas no navegador)') + '">＋ Músicas</button><input type="file" id="estFich" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple hidden><div class="est-dd"><button type="button" class="est-ddb" title="Análise, estilos, cópias de segurança e diagnóstico">⋯ Mais ▾</button><div class="est-ddm"><button type="button" id="estEnMede" title="Mede de novo a energia (pulso, pancada nos graves, partes calmas) na música toda, sem mexer na chave. Nas músicas com BPM do MixMeister, verifica também esse BPM e corrige-o se não bater com a música. As selecionadas, ou as que ainda não têm a medida nova">⚡ Medir energia (nova)</button><button type="button" id="estReA" title="Volta a medir o BPM, a batida e a chave Camelot (das selecionadas, ou de todas se nenhuma estiver selecionada) com a análise nova, mais precisa">' + (EST.anal ? '⏹ Parar análise' : '🔁 Reanalisar BPM') + '</button><button type="button" id="estCopG" title="💾 Cópia de segurança: guarda num ficheiro as análises de todas as músicas, as pastas, as escolhas aprendidas 🧠 e o modelo dos estilos 🎭 (as músicas não vão, ficam nas tuas pastas)">💾 Cópia de segurança</button><button type="button" id="estCopR" title="📥 Repor uma cópia de segurança (junta à biblioteca, não apaga nada)">📥 Repor cópia</button> <button type="button" id="estDiagB" title="🩺 Diagnóstico do som: testa a base de dados, as pastas, a autorização e tocar uma música, e mostra onde falha">🩺 Diagnóstico do som</button><input type="file" id="estCopF" accept=".gz,.json,application/json,application/gzip" hidden><button type="button" id="estYmB" title="O YAMNet (Google) ouve ~30 s de cada música (das selecionadas, ou de todas as que faltam) para conhecer o estilo: géneros, instrumentos, voz, música alegre, excitante… Depois etiqueta algumas na coluna Estilo e o modelo aprende a etiquetar as outras">🎭 Ouvir estilo</button><button type="button" id="estClB" title="O CLAP (LAION) ouve 3 partes de 10 s de cada música (das selecionadas, ou de todas as que faltam) e diz o género, o estado de espírito 🎭 e uma medida de energia. Depois corrige os géneros errados na coluna Género: aprende com isso">🧠 Ouvir com o CLAP</button></div></div><button type="button" id="estStopV" class="est-stopv" hidden title="Parar a análise que está a correr">⏹ Parar análise</button><input type="search" id="estBusca" class="est-busca" placeholder="🔎 Procurar música" title="Procura pelo nome (título ou ficheiro)"><span class="est-est"></span></div><div class="est-dirs" id="estDirs"></div><div class="est-cols" id="estCols"></div><div id="estMoSt" style="padding:3px 12px 5px;font:600 11.5px Inter,sans-serif;color:#8a93a3;cursor:help"></div><div id="estClSt" style="padding:0 12px 5px;font:600 11.5px Inter,sans-serif;color:#8a93a3;cursor:help"></div>' + '<div class="est-acao" id="estAcao" hidden><b id="estAcaoN"></b><button type="button" id="estLibNa" title="As músicas selecionadas deixam de ser escolhidas ao encher a aula automaticamente (ou voltam a poder ser)">⛔ Fora do automático</button><label class="est-mv">📂 Mover para <select id="estMover"></select></label><label class="est-mv" title="Dá o mesmo estilo a todas as selecionadas (o modelo aprende com elas)">🎭 Estilo <select id="estMoSet"><option value="">escolher…</option>' + EST_MOODS.map(m=> '<option value="' + m[0] + '">' + m[1] + ' ' + m[2] + '</option>').join('') + '<option value="_auto">auto (tirar etiqueta)</option></select></label><button type="button" id="estLibDel" class="perigo" title="Tira da biblioteca as músicas selecionadas">🗑 Eliminar</button><button type="button" id="estSelX" title="Limpar a seleção">✕</button></div><div class="est-tab" id="estLibT"></div></div>' +
+      '<div class="est-mid"><div class="est-lib"><div class="est-h">Biblioteca ' + (EST_FS ? '<button type="button" id="estDir" title="Como no MixMeister: escolhe a pasta onde tens as músicas. O PlayRide lê-as de lá e não faz cópias">📁 Ligar pasta</button>' : '') + '<button type="button" id="estAdd" title="' + (EST_FS ? 'Junta músicas soltas (fica só o atalho, sem cópia)' : 'Junta músicas (ficam copiadas no navegador)') + '">＋ Músicas</button><input type="file" id="estFich" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple hidden><div class="est-dd"><button type="button" class="est-ddb" title="Análise, estilos, cópias de segurança e diagnóstico">⋯ Mais ▾</button><div class="est-ddm"><button type="button" id="estEnMede" title="Mede de novo a energia (pulso, pancada nos graves, partes calmas) na música toda, sem mexer na chave. Nas músicas com BPM do MixMeister, verifica também esse BPM e corrige-o se não bater com a música. As selecionadas, ou as que ainda não têm a medida nova">⚡ Medir energia (nova)</button><button type="button" id="estReA" title="Volta a medir o BPM, a batida e a chave Camelot (das selecionadas, ou de todas se nenhuma estiver selecionada) com a análise nova, mais precisa">' + (EST.anal ? '⏹ Parar análise' : '🔁 Reanalisar BPM') + '</button><button type="button" id="estCopG" title="💾 Cópia de segurança: guarda num ficheiro as análises de todas as músicas, as pastas, as escolhas aprendidas 🧠 e o modelo dos estilos 🎭 (as músicas não vão, ficam nas tuas pastas)">💾 Cópia de segurança</button><button type="button" id="estCopR" title="📥 Repor uma cópia de segurança (junta à biblioteca, não apaga nada)">📥 Repor cópia</button> <button type="button" id="estDiagB" title="🩺 Diagnóstico do som: testa a base de dados, as pastas, a autorização e tocar uma música, e mostra onde falha">🩺 Diagnóstico do som</button><input type="file" id="estCopF" accept=".gz,.json,application/json,application/gzip" hidden><button type="button" id="estYmB" title="O YAMNet (Google) ouve ~30 s de cada música (das selecionadas, ou de todas as que faltam) para conhecer o estilo: géneros, instrumentos, voz, música alegre, excitante… Depois etiqueta algumas na coluna Estilo e o modelo aprende a etiquetar as outras">🎭 Ouvir estilo</button><button type="button" id="estClB" title="O CLAP (LAION) ouve 3 partes de 10 s de cada música (das selecionadas, ou de todas as que faltam) e diz o género, o estado de espírito 🎭 e uma medida de energia. Depois corrige os géneros errados na coluna Género: aprende com isso">🧠 Ouvir com o CLAP</button></div></div><button type="button" id="estStopV" class="est-stopv" hidden title="Parar a análise que está a correr">⏹ Parar análise</button><input type="search" id="estBusca" class="est-busca" placeholder="🔎 Procurar música" title="Procura pelo nome (título ou ficheiro)"><span class="est-est"></span></div><div class="est-dirs" id="estDirs"></div><div class="est-cols" id="estCols"></div><div class="est-cols est-af" id="estAf"></div><div class="est-sts" style="display:flex;flex-wrap:wrap;gap:2px 18px;padding:3px 12px 5px;font:600 11.5px Inter,sans-serif;color:#8a93a3"><span id="estMoSt" style="cursor:help"></span><span id="estClSt" style="cursor:help"></span></div>' + '<div class="est-acao" id="estAcao" hidden><b id="estAcaoN"></b><button type="button" id="estLibNa" title="As músicas selecionadas deixam de ser escolhidas ao encher a aula automaticamente (ou voltam a poder ser)">⛔ Fora do automático</button><label class="est-mv">📂 Mover para <select id="estMover"></select></label><label class="est-mv" title="Dá o mesmo estilo a todas as selecionadas (o modelo aprende com elas)">🎭 Estilo <select id="estMoSet"><option value="">escolher…</option>' + EST_MOODS.map(m=> '<option value="' + m[0] + '">' + m[1] + ' ' + m[2] + '</option>').join('') + '<option value="_auto">auto (tirar etiqueta)</option></select></label><button type="button" id="estLibDel" class="perigo" title="Tira da biblioteca as músicas selecionadas">🗑 Eliminar</button><button type="button" id="estSelX" title="Limpar a seleção">✕</button></div><div class="est-tab" id="estLibT"></div></div>' +
       '<div class="est-spv" id="estSpV" title="Arrasta para mudar a largura"></div><div class="est-lis"><div class="est-h">Mistura da aula <span class="est-res"></span></div><div class="est-tab" id="estMixT"></div></div></div>' +
       '<div class="est-sph" id="estSpH" title="Arrasta para mudar a altura"></div><div class="est-falta" id="estFalta" hidden></div><div class="est-prog" id="estProg" hidden></div>' +
       '<div class="est-insp" id="estInsp"></div>' +
@@ -13439,6 +13586,39 @@ const SR3 = (()=>{
     EST_TS[t.id] = { k, v }; return v; }
   const estSemCol = (t, C)=> !t.col || !C.some(c=> c.id === t.col);
   function estColVai(id){ EST.col = id; try{ localStorage.setItem('prEstCol', id); }catch(e){} estPintaLib(); }
+  // ---- 📁 pastas automáticas: a biblioteca arrumada por BPM, género, estilo ou energia, só com atalhos (as músicas não saem das tuas pastas) ----
+  //  juntam-se às tuas pastas e à pesquisa: p. ex. "Aquecimento" + "85-90 BPM" + "Afro house"
+  EST.af = (()=>{ try{ const o = JSON.parse(localStorage.getItem('prEstAf') || 'null'); if(o && o.k) return { k: o.k, v: o.v == null ? null : String(o.v), w: o.w === 10 ? 10 : 5, fe: !!o.fe }; }catch(e){} return { k: 'bpm', v: null, w: 5, fe: false }; })();   // fe: pastas ocultas (carregar no separador ativo mostra/oculta)
+  function estAfGrava(){ try{ localStorage.setItem('prEstAf', JSON.stringify(EST.af)); }catch(e){} }
+  const EST_AFK = [['bpm', '🥁 BPM'], ['gn', '🎵 Género'], ['mo', '🎭 Estilo'], ['en', '⚡ Energia']];
+  // a "pasta" de cada música em cada arrumação ('_' = ainda sem esse dado)
+  function estAfVal(t, k, w){
+    if(k === 'bpm'){ const b = +t.bpm; if(!(b > 0)) return '_'; return String(Math.floor(b / w + 1e-9) * w); }   // 85,0 vai para 85-90
+    if(k === 'gn'){ const g = estGenero(t); return g || '_'; }
+    if(k === 'mo'){ const m = estMoTop(t); return m ? String(m.k) : '_'; }
+    if(k === 'en'){ const e = estEnergia(t); return e == null || isNaN(e) ? '_' : String(e); }
+    return '_'; }
+  function estAfNome(k, v, w){
+    if(v === '_') return k === 'bpm' ? 'Sem BPM' : k === 'gn' ? 'Sem género' : k === 'mo' ? 'Sem estilo' : 'Sem energia';
+    if(k === 'bpm') return v + '-' + (+v + w) + ' BPM';
+    if(k === 'gn') return estGenNome(v);
+    if(k === 'mo'){ const m = EST_MOODS[+v]; return m ? m[1] + ' ' + m[2] : v; }
+    return '⚡ ' + v; }
+  function estAfPassa(t){ const A = EST.af; return !A || A.v == null || estAfVal(t, A.k, A.w) === A.v; }
+  function estPintaAf(T){
+    const box = $('estAf'); if(!box) return; T = T || estLib(); const A = EST.af, cnt = new Map();
+    T.forEach(t=>{ const v = estAfVal(t, A.k, A.w); cnt.set(v, (cnt.get(v) || 0) + 1); });
+    if(A.v != null && !cnt.has(A.v)){ A.v = null; estAfGrava(); }
+    const ord = [...cnt.keys()].sort((x, y)=> x === '_' ? 1 : y === '_' ? -1 : A.k === 'gn' ? estGenNome(x).localeCompare(estGenNome(y), 'pt') : (+x) - (+y));
+    const cor = v=> v === '_' ? '' : A.k === 'gn' ? estGenCor(v) : A.k === 'mo' ? (EST_MOODS[+v] || [])[3] : A.k === 'en' ? 'hsl(' + Math.round(200 - (+v - 1) * 22) + ',75%,58%)' : '';
+    box.innerHTML = '<span class="est-afk" title="Pastas automáticas: a biblioteca arrumada sozinha. As músicas não saem das tuas pastas no disco.">' + EST_AFK.map(([k, n])=> '<button type="button" data-afk="' + k + '"' + (A.k === k ? ' class="on" title="' + (A.fe ? 'Mostrar as pastas' : 'Ocultar as pastas') + '"' : '') + '>' + n + (A.k === k ? (A.fe ? ' ▸' : ' ▾') : '') + '</button>').join('') + '</span>' +
+      (A.fe ? (A.v != null ? '<button type="button" class="est-col on" data-afx="1" title="Está a mostrar só esta pasta. Carrega para ver todas as músicas">' + escapeHtml(estAfNome(A.k, A.v, A.w)) + ' <small>' + (cnt.get(A.v) || 0) + '</small> ✕</button>' : '') : (A.k === 'bpm' ? '<select id="estAfW" title="Largura de cada pasta de BPM"><option value="5"' + (A.w === 5 ? ' selected' : '') + '>de 5 em 5</option><option value="10"' + (A.w === 10 ? ' selected' : '') + '>de 10 em 10</option></select>' : '') +
+      ord.map(v=>{ const c = cor(v), on = A.v === v; return '<button type="button" class="est-col' + (on ? ' on' : '') + (v === '_' ? ' est-viz' : '') + '" data-afv="' + escapeHtml(v) + '" title="' + (on ? 'Carrega outra vez para ver todas' : 'Mostrar só estas') + (A.k === 'gn' && v === '_' ? ' · o género vem do 🧠 CLAP (⋯ Mais)' : A.k === 'mo' && v === '_' ? ' · o estilo vem do 🎭 Ouvir estilo ou do 🧠 CLAP (⋯ Mais)' : '') + '">' + (c ? '<i style="background:' + c + '"></i>' : '') + escapeHtml(estAfNome(A.k, v, A.w)) + ' <small>' + cnt.get(v) + '</small></button>'; }).join(''));
+    box.querySelectorAll('[data-afk]').forEach(b=> b.onclick = ()=>{ if(EST.af.k === b.dataset.afk) EST.af.fe = !EST.af.fe; else { EST.af.k = b.dataset.afk; EST.af.v = null; EST.af.fe = false; } estAfGrava(); estPintaLib(); });
+    box.querySelectorAll('[data-afx]').forEach(b=> b.onclick = ()=>{ EST.af.v = null; estAfGrava(); estPintaLib(); });
+    box.querySelectorAll('[data-afv]').forEach(b=> b.onclick = ()=>{ const v = b.dataset.afv; EST.af.v = EST.af.v === v ? null : v; estAfGrava(); estPintaLib(); });
+    const w = $('estAfW'); if(w) w.onchange = ()=>{ EST.af.w = +w.value === 10 ? 10 : 5; EST.af.v = null; estAfGrava(); estPintaLib(); };
+  }
   function estPintaCols(T, C){
     const box = $('estCols'); if(!box) return; T = T || estLib(); C = C || estCols();
     const n = id=> T.filter(t=> id === '_sem' ? !t.col || !C.some(c=> c.id === t.col) : t.col === id).length, a = EST.col;
@@ -13482,15 +13662,16 @@ const SR3 = (()=>{
     const COLS = estCols(); if(EST.col == null){ try{ EST.col = localStorage.getItem('prEstCol') || 'all'; }catch(e){ EST.col = 'all'; } } if(EST.col !== 'all' && EST.col !== '_sem' && EST.col !== '_loop' && EST.col !== '_amb' && !COLS.some(c=> c.id === EST.col)) EST.col = 'all';
     const nrm = x=> String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), qB = nrm(EST.busca).trim();
     const viz = EST.col === '_loop' || EST.col === '_amb' ? EST.col.slice(1) : null;   // 🔎 vistas "prováveis loops / sons ambiente" (só os que ainda não estão numa pasta)
-    const TODAS = estLib(), L0 = TODAS.filter(t=> (EST.col === 'all' || (viz ? estSemCol(t, COLS) && (estTipoSom(t) || {}).k === viz : EST.col === '_sem' ? estSemCol(t, COLS) : t.col === EST.col)) && (!qB || nrm(t.nome + ' ' + (t.fich || '')).includes(qB) || (estClTem(t) || t.gn ? nrm(estGenNome(estGenero(t) || '')).includes(qB) : false)));   // procura também pelo género
+    const TODAS = estLib(), L0 = TODAS.filter(t=> (EST.col === 'all' || (viz ? estSemCol(t, COLS) && (estTipoSom(t) || {}).k === viz : EST.col === '_sem' ? estSemCol(t, COLS) : t.col === EST.col)) && estAfPassa(t) && (!qB || nrm(t.nome + ' ' + (t.fich || '')).includes(qB) || (estClTem(t) || t.gn ? nrm(estGenNome(estGenero(t) || '')).includes(qB) : false)));   // procura também pelo género
     const VV = L0.map(t=> [t, fv(t)]).sort((A, B)=>{ const x = A[1], y = B[1]; if(x == null && y == null) return 0; if(x == null) return 1; if(y == null) return -1;   // sem valor: sempre no fim
       return (typeof x === 'string' ? x.localeCompare(y, 'pt') : x - y) * dd || String(A[0].nome || '').localeCompare(String(B[0].nome || ''), 'pt'); }), L = VV.map(v=> v[0]);
     // com milhares de músicas só se desenham as primeiras (o resto aparece com "mostrar mais" ou procurando): a página não fica presa
-    const qK = qB + '|' + EST.col + '|' + EST.ord.k + EST.ord.d; if(!EST.libMax || EST.libQ !== qK){ EST.libMax = 250; EST.libQ = qK; } const V = L.slice(0, EST.libMax);
+    const qK = qB + '|' + EST.col + '|' + EST.af.k + EST.af.w + ':' + EST.af.v + '|' + EST.ord.k + EST.ord.d; if(!EST.libMax || EST.libQ !== qK){ EST.libMax = 250; EST.libQ = qK; } const V = L.slice(0, EST.libMax);
     const th = (k, txt, tt)=> '<th data-ord="' + k + '" class="est-ord' + (EST.ord.k === k ? ' on' : '') + '" title="' + (tt ? tt + ' · ' : '') + 'Carrega para ordenar (outra vez para inverter)">' + txt + (EST.ord.k === k ? (dd > 0 ? ' ▲' : ' ▼') : '') + '</th>';
     estPintaDirs();
     EST.ov.querySelector('.est-est').textContent = EST.estado || ((qB || L.length !== TODAS.length ? L.length + ' de ' : '') + TODAS.length + ' músicas · arrasta ficheiros para aqui · arrasta uma música para a linha do tempo');
     estPintaCols(TODAS, COLS);
+    estPintaAf(TODAS);
     const vizBar = viz && L.length ? '<div class="est-vizb">🔎 ' + L.length + (viz === 'loop' ? ' prováveis loops' : ' prováveis sons ambiente') + ' sem pasta. Confirma a lista (▶ para ouvir; tira o visto aos que não são) e muda-os de pasta na barra de ações. <button type="button" id="estVizTodos">☑ Selecionar os ' + L.length + '</button></div>' : '';
     $('estLibT').innerHTML = L.length ? '<table><tr><th class="est-ck"><input type="checkbox" id="estSelAll" title="Selecionar todas as que estão à vista"></th>' + th('nome', 'Título') + th('bpm', 'BPM') + th('cam', 'Chave', 'Chave na roda de Camelot (muda se estiver errada)') + th('en', 'Energia', 'Energia 1–10 (relativa à tua biblioteca; muda se não concordares)') + th('mo', 'Estilo', 'Estilo da música (🎭): o teu (normal) ou o previsto pelo modelo (itálico, com a certeza)') + th('gn', 'Género', 'Género da música (🧠 CLAP): o teu (normal) ou o previsto (itálico, com a certeza). Corrige os errados: o CLAP aprende') + th('cad', 'Cadência') + th('dur', 'Tempo') + th('kbps', 'kbps') + th('uso', 'Usada', 'Quantas vezes está na mistura desta aula') + '<th></th></tr>' + V.map(t=> '<tr draggable="true" data-sk="' + t.id + '" data-lib="' + t.id + '" class="' + (t.falta || t.semF ? 'falta' : '') + (t.noAuto ? ' noauto' : '') + '"><td class="est-ck"><input type="checkbox" data-ck="' + t.id + '"' + (EST.libSel && EST.libSel.has(t.id) ? ' checked' : '') + '></td><td title="' + escapeHtml((t.dir ? '📁 ' + (estPastas().find(q=> q.id === t.dir) || {}).nome + '/' + (t.path || '') : t.fh ? '🔗 atalho para o ficheiro' : '💾 cópia guardada no navegador') + (t.falta ? ' · NÃO ENCONTRADA na pasta' : '')) + '">' + (t.dir ? '<span class="est-src">📁</span>' : t.fh ? '<span class="est-src">🔗</span>' : t.semF ? '<span class="est-src" title="sem ficheiro: liga a pasta dos originais">⚠️</span>' : '<span class="est-src" title="cópia no navegador">💾</span>') + escapeHtml(t.nome) + estFormaTag(t) + (viz ? (v=> v ? ' <small class="est-tsr">' + (v.k === 'loop' ? '🔁 ' : '🌧 ') + escapeHtml(v.r) + '</small>' : '')(estTipoSom(t)) : '') + (t.falta ? ' <small class="mau">(não encontrada)</small>' : '') + '</td><td><input type="number" step="0.1" min="40" max="220" value="' + t.bpm + '" data-bpm="' + t.id + '"' + (t.mxm === 1 ? ' class="est-mx" title="BPM do MixMeister (lido do ficheiro .mxm). Se estiver errado, corrige aqui"' : t.mxDif ? ' class="est-mxd" title="⚠️ O MixMeister diz ' + t.mxDif + ' BPM, mas os ataques da música não batem com isso: o PlayRide mediu ' + t.bpm + ' e usa este. Se o MixMeister estiver certo, escreve-o aqui"' : ' title="Se o BPM estiver errado (ex.: metade ou o dobro), corrige aqui"') + '>' + (t.mxDif ? '<small class="est-mxdw" title="O MixMeister diz ' + t.mxDif + ' BPM (não bate com a música)">⚠️Ⓜ ' + t.mxDif + '</small>' : '') + '</td><td>' + estCamSel(t) + '</td><td>' + estEnSel(t) + '</td><td>' + estMoSel(t) + '</td><td>' + estGenSel(t) + '</td><td>' + estCadDe(t.bpm) + ' rpm' + (estMu(t.bpm) !== 1 ? ' <small>(' + (estMu(t.bpm) < 1 ? '÷2' : '×2') + ')</small>' : '') + '</td><td>' + fmtTime(Math.round(t.dur)) + '</td><td class="' + (estKbps(t) && estKbps(t) < 192 ? 'mau' : '') + '" title="' + (estKbps(t) && estKbps(t) < 192 ? 'Qualidade baixa: nota-se nas colunas da sala' : 'Qualidade média do ficheiro') + '">' + (estKbps(t) || '…') + '</td><td>' + (uso[t.id] ? '×' + uso[t.id] : '') + '</td><td><button type="button" data-na="' + t.id + '" class="est-na' + (t.noAuto ? ' on' : '') + '" title="' + (t.noAuto ? 'Fora do enchimento automático (ex.: som ambiente). Carrega para voltar a poder ser escolhida' : 'Carrega para esta música nunca ser escolhida ao encher a aula automaticamente (ex.: sons ambiente)') + '">' + (t.noAuto ? '⛔' : '✨') + '</button><button type="button" data-ouv="' + t.id + '" title="Ouvir 15 s">▶</button><button type="button" data-por="' + t.id + '" title="Pôr na mistura no cursor">＋</button><button type="button" data-del="' + t.id + '" title="Tirar da biblioteca">🗑</button></td></tr>').join('') + '</table>' + (L.length > V.length ? '<button type="button" class="est-mais" id="estMais">Mostrar mais ' + Math.min(500, L.length - V.length) + ' (faltam ' + (L.length - V.length) + ' de ' + L.length + ') · ou procura em cima</button>' : '')
       : qB ? '<p class="est-vz">Nenhuma música com "' + escapeHtml(EST.busca) + '".</p>' : '<p class="est-vz">Junta as tuas músicas (MP3, M4A, WAV…): carrega em <b>＋ Músicas</b> ou arrasta os ficheiros para esta janela. O BPM é medido sozinho.</p>';
@@ -13579,7 +13760,7 @@ const SR3 = (()=>{
     if(!M){ $('estMixT').innerHTML = '<p class="est-vz">Ainda sem mistura. Junta músicas à biblioteca e carrega em <b>✨ Encher a aula automaticamente</b>, ou arrasta músicas da biblioteca para aqui ou para a linha do tempo.</p>'; return; }
     const O = estOrdem(M, true);
     $('estMixT').innerHTML = '<table><tr><th>#</th><th>Título</th><th>BPM</th><th title="Chave (Camelot) e se combina com a música anterior">Chave</th><th title="Energia da música (▲▼ = muito acima/abaixo da intensidade do bloco)">Energia</th><th>Cadência</th><th>Quando</th><th>Entrada</th><th></th></tr>' + O.map((it, n)=>{ const i = M.itens.indexOf(it), t = lib.find(x=> x.id === it.id) || { bpm: 0 }, pc = Math.round((it.rate - 1) * 1000) / 10;
-      return '<tr class="' + (i === EST.sel ? 'sel' : '') + '" data-i="' + i + '"><td>' + (n + 1) + '</td><td>' + escapeHtml(estNomeDe(it.id)) + '</td><td>' + (t.bpm || '—') + '</td><td>' + estCamTag(t.cam) + (n && !it.ov ? (()=>{ const ant = lib.find(x=> x.id === (O[n - 1] || {}).id) || {}, d = estCamDist(ant.cam, t.cam); return d < 0 ? '' : ' <small class="est-camok d' + d + '" title="' + ['mesma chave da anterior', 'vizinha na roda (combina)', 'subida de energia (+2 ou diagonal): combina com cuidado', 'chaves que chocam'][d] + '">' + ['=', '✓', '↗', '✗'][d] + '</small>'; })() : '') + '</td><td>' + estEnTag(estEnergia(t), estAlvoEn((it.c != null ? it.c : it.t0) + 20)) + '</td><td>' + Math.round(t.bpm * (it.mu || 1) * it.rate) + ' rpm <small style="color:#8a93a3">(' + Math.round(t.bpm * it.rate * 10) / 10 + ' BPM)</small> <small class="' + (Math.abs(pc) > 8 ? 'mau' : '') + '">(' + (pc >= 0 ? '+' : '') + String(pc).replace('.', ',') + '%)</small></td><td>' + fmtTime(Math.round(it.t0)) + '–' + fmtTime(Math.round(it.t1)) + '</td><td>' + (it.ov ? '◈ overlay' : n ? escapeHtml((EST_TRANS[it.trans] || {}).n || 'manual').replace(/ \(.*\)/, '') : '—') + '</td><td><button type="button" data-tr="' + i + '" title="Trocar por outra música com BPM parecido">↔</button><button type="button" data-tira="' + i + '" title="Tirar">🗑</button></td></tr>'; }).join('') + '</table>';
+      return '<tr class="' + (i === EST.sel ? 'sel' : '') + '" data-i="' + i + '"><td>' + (n + 1) + '</td><td>' + escapeHtml(estNomeDe(it.id)) + '</td><td>' + (t.bpm || '—') + '</td><td>' + estCamTag(t.cam) + (n && !it.ov ? (()=>{ const ant = lib.find(x=> x.id === (O[n - 1] || {}).id) || {}, d = estCamDist(ant.cam, t.cam); return d < 0 ? '' : ' <small class="est-camok d' + d + '" title="' + ['mesma chave da anterior', 'vizinha na roda (combina)', 'subida de energia (+2 ou diagonal): combina com cuidado', 'chaves que chocam'][d] + '">' + ['=', '✓', '↗', '✗'][d] + '</small>'; })() : '') + '</td><td>' + estEnTag(estEnergia(t), estAlvoEn((it.c != null ? it.c : it.t0) + 20)) + '</td><td>' + Math.round(t.bpm * (it.mu || 1) * it.rate) + ' rpm <small style="color:#8a93a3">(' + Math.round(t.bpm * it.rate * 10) / 10 + ' BPM)</small> <small class="' + (Math.abs(pc) > 8 ? 'mau' : '') + '">(' + (pc >= 0 ? '+' : '') + String(pc).replace('.', ',') + '%)</small></td><td>' + fmtTime(Math.round(it.t0)) + '–' + fmtTime(Math.round(it.t1)) + '</td><td>' + (it.mash ? '🎭 mashup' : it.ov ? '◈ overlay' : n ? escapeHtml((EST_TRANS[it.trans] || {}).n || 'manual').replace(/ \(.*\)/, '') : '—') + '</td><td><button type="button" data-tr="' + i + '" title="Trocar por outra música com BPM parecido">↔</button><button type="button" data-tira="' + i + '" title="Tirar">🗑</button></td></tr>'; }).join('') + '</table>';
     $('estMixT').querySelectorAll('tr[data-i]').forEach(r=> r.onclick = e=>{ if(e.target.closest('button')) return; EST.sel = +r.dataset.i; const it = M.itens[EST.sel]; EST.pT = it.t0; if(it.t0 < EST.x0 || it.t0 > EST.x0 + estVis()) EST.x0 = Math.max(0, it.t0 - 10); estPinta(); });
     $('estMixT').querySelectorAll('[data-tira]').forEach(b=> b.onclick = ()=>{ estTiraItem(M, +b.dataset.tira); EST.sel = -1; mixRefaz(); persist(); estPinta(); });
     $('estMixT').querySelectorAll('[data-tr]').forEach(b=> b.onclick = ()=> estTrocaAbre(+b.dataset.tr));
@@ -13639,6 +13820,81 @@ const SR3 = (()=>{
         const n = ate - it.t1 > 4 ? estPreencheVazio(M, it, ate) : 0;   // a música nova é mais curta: o espaço que fica é preenchido com outra(s) música(s)
         estTempoSync(); mixRefaz(); persist(); ov.remove(); estPinta(); toast('↔ ' + c.t.nome + (n ? ' · +' + n + (n === 1 ? ' música' : ' músicas') + ' para preencher o espaço' : '')); } };
   }
+  // ================= 🎭 MASHUP (fase 1): duas músicas inteiras ao mesmo tempo, mesmo BPM, alinhadas ao compasso, graves só de uma =================
+  // 🎤 tem voz? CLAP primeiro (medido: AUC 0,94); sem CLAP, o YAMNet (canto/rap/coro); sem nenhum dos dois, não se sabe
+  function estVoz(t){
+    if(estClTem(t)){ const s = estDot(EST_CLVZ, estClV(t)); return { k: s > .055 ? 'voz' : s < .015 ? 'inst' : 'pouca', s }; }
+    if(estYmTem(t)){ const y = t.ys, s = Math.max(y[24], y[25], y[27], y[30], y[31]) / 255; return { k: s > .35 ? 'voz' : s < .15 ? 'inst' : 'pouca', s }; }
+    return null; }
+  const EST_VOZN = { voz: '🎤 com voz', inst: '🎹 instrumental', pouca: '🎤 pouca voz' };
+  // pares para mashup com a música A (bpmA = BPM a que A está a tocar): BPM até ±6 %, chave compatível na roda de Camelot,
+  //  de preferência uma com voz e a outra instrumental, energia parecida
+  function estMashPares(A, bpmA){
+    const vA = estVoz(A), eA = estEnergia(A), R = [];
+    estLib().forEach(t=>{ if(t.id === A.id || !t.bpm || t.semF) return; const r = bpmA / t.bpm, dv = Math.abs(r - 1); if(dv > .06) return;
+      const d = estCamDist(A.cam, t.cam); if(d === 3) return;   // chaves que chocam: fora
+      const vT = estVoz(t), vv = vA && vT ? (vA.k === 'voz' && vT.k === 'voz' ? 'duas' : vA.k === 'inst' && vT.k === 'inst' ? 'nenhuma' : 'ok') : '?';
+      const en = estEnergia(t), de = eA != null && en != null ? Math.abs(eA - en) : 2;
+      const nota = 1 - dv * 4 - (d < 0 ? .25 : [0, .06, .3][d]) - ({ duas: .35, nenhuma: .08, ok: 0, '?': .12 })[vv] - de * .04;
+      R.push({ t, r, d, vT, vv, en, nota }); });
+    return R.sort((a, b)=> b.nota - a.nota); }
+  // instante da aula em que A está no segundo pos da música (A toca sempre para a frente: procura por bisseção)
+  function estMashTPos(A, pos){ let a = A.t0, b = A.t1; for(let i = 0; i < 40; i++){ const m = (a + b) / 2; if(estPosMus(A, m) < pos) a = m; else b = m; } return (a + b) / 2; }
+  // primeiro início de compasso de A (4 batidas a partir da 1.ª batida) a partir do instante Td
+  function estMashCompasso(A, tA, Td){ const bl = 60 / tA.bpm, b0 = tA.beat0 || 0, p = estPosMus(A, Math.max(A.t0, Td)), k = Math.ceil((p - b0) / (4 * bl) - 1e-6), pos = b0 + Math.max(0, k) * 4 * bl;
+    return pos > estPosMus(A, A.t1) ? null : estMashTPos(A, pos); }
+  // põe B por cima de A: overlay numa pista livre, mesmo BPM, a 1.ª batida de B (+ compassos saltados) no início de um compasso de A
+  function estMashPoe(iA, idB, o){
+    const M = mixAtivo(), A = M && M.itens[iA], L = estLibMap(), tA = A && L[A.id], tB = L[idB]; if(!A || !tA || !tB) return null;
+    const T0 = estMashCompasso(A, tA, o.de); if(T0 == null){ toast('A música de baixo já não tem compassos depois deste ponto.'); return null; }
+    const bpmP = estBpmEm(A, T0), barS = 4 * 60 / bpmP, iniB = (tB.beat0 || 0) + (o.salta || 0) * 4 * 60 / tB.bpm, rateB = estTempo() ? estTempoEm(estTempo(), T0) / tB.bpm : estRateEm(A, T0) * tA.bpm / tB.bpm;
+    const fimB = T0 + Math.max(0, tB.dur - iniB - .5) / rateB, T1 = Math.min(A.t1, fimB, o.comp ? T0 + o.comp * barS : 1e9, audTot());
+    if(T1 - T0 < barS * 2){ toast('Não há espaço para o mashup aqui (menos de 2 compassos).'); return null; }
+    pushUndo();
+    const np0 = estPistas(M), usadas = new Set(M.itens.filter(x=> x !== A && x.t0 < T1 && x.t1 > T0).map(x=> x.p || 0)); usadas.add(A.p || 0);
+    let p = 0; while(usadas.has(p) && p < np0) p++; if(p >= np0){ if(np0 < 6){ M.pistas = np0 + 1; p = np0; } else p = ((A.p || 0) + 1) % np0; }
+    const B = { id: idB, t0: Math.round(T0 * 1000) / 1000, t1: Math.round(T1 * 100) / 100, ini: Math.round(iniB * 1000) / 1000, rate: Math.round(rateB * 1e6) / 1e6, fIn: Math.round(barS * 10) / 10, fOut: Math.round(barS * 10) / 10, cIn: 'eq', cOut: 'eq', g: o.g != null ? o.g : .85, bpm: A.bpm, mu: estMu(tB.bpm), p, ov: true, mash: A.id };
+    if(!estTempo() && A.env && A.env.bpm && A.env.bpm.length){ const d = B.t0 - A.t0; B.env = { bpm: A.env.bpm.map(q=> [Math.round((q[0] - d) * 100) / 100, q[1] * tB.bpm / tA.bpm]) }; }   // A tem rampa de BPM: B segue a mesma rampa
+    // 🔈 graves só de uma: corta os graves (−15 dB) da outra durante o mashup
+    const corta = (it, a, b)=>{ it.env = it.env || {}; const P = (it.env.b || []).filter(q=> q[0] < a - .06 || q[0] > b + .06), r = v=> Math.round(v * 100) / 100, base = estEnv(it, 'b', it.t0 + a - .06);
+      P.push([r(a - .05), base], [r(a), -15], [r(b), -15], [r(b + .05), base]); it.env.b = P.sort((x, y)=> x[0] - y[0]); };
+    if(o.graves === 'B') corta(A, B.t0 - A.t0, B.t1 - A.t0); else corta(B, 0, B.t1 - B.t0);
+    M.itens.push(B); estApJunta(idB, B.t0, .5, 'a'); EST.sel = M.itens.length - 1; mixRefaz(); persist(); estPinta();
+    toast('🎭 Mashup: ' + tB.nome + ' por cima de ' + tA.nome + ', aos ' + fmtTime(Math.round(B.t0)) + ' · ' + Math.round((B.t1 - B.t0) / barS) + ' compassos' + (Math.abs(rateB - 1) > .005 ? ' · ' + (rateB > 1 ? '+' : '') + String(Math.round((rateB - 1) * 1000) / 10).replace('.', ',') + '% de BPM' : ''));
+    return B; }
+  // janela: escolhe a música de cima, ouve as duas juntas e põe na mistura
+  function estMashAbre(iA){
+    const M = mixAtivo(), A = M && M.itens[iA], L = estLibMap(), tA = A && L[A.id]; if(!A || !tA){ toast('Escolhe primeiro uma música da mistura.'); return; }
+    if(!tA.bpm){ toast('Esta música ainda não tem BPM.'); return; }
+    const de0 = EST.pT > A.t0 && EST.pT < A.t1 - 8 ? EST.pT : A.t0 + Math.max(A.fIn || 0, 1);
+    const bpmA = estBpmEm(A, de0), P = estMashPares(tA, bpmA).slice(0, 14), vA = estVoz(tA), f1 = v=> String(Math.round(v * 10) / 10).replace('.', ',');
+    let ov = $('estTroca'); if(ov) ov.remove(); ov = document.createElement('div'); ov.id = 'estTroca'; ov.className = 'est-troca est-mash';
+    const simb = d=> d < 0 ? '<i class="est-camok" title="chave desconhecida">?</i>' : '<i class="est-camok d' + d + '">' + ['=', '✓', '↗', '✗'][d] + '</i>';
+    const vozT = (v, vv)=> !v ? '<small title="Ouve a música com o 🧠 CLAP para saber se tem voz">?</small>' : '<small' + (vv === 'duas' ? ' class="mau" title="As duas têm voz: as vozes vão chocar"' : '') + '>' + EST_VOZN[v.k] + '</small>';
+    ov.innerHTML = '<div class="est-trb"><div class="est-trh"><b>🎭 Mashup com “' + escapeHtml(tA.nome) + '”</b><span>' + f1(bpmA) + ' BPM · ' + (tA.cam || 'chave ?') + ' · ' + (vA ? EST_VOZN[vA.k] : 'voz ?') + ' · ⚡' + (estEnergia(tA) != null ? estEnergia(tA) : '?') + '</span><button type="button" data-x>✕</button></div>' +
+      '<div class="est-mopc"><label>começa <select data-o="de"><option value="' + de0 + '">no compasso aos ' + fmtTime(Math.round(de0)) + '</option><option value="' + A.t0 + '">no início de “' + escapeHtml(tA.nome).slice(0, 28) + '”</option></select></label>' +
+      '<label>dura <select data-o="comp"><option value="16">16 compassos</option><option value="32" selected>32 compassos</option><option value="64">64 compassos</option><option value="0">até ao fim</option></select></label>' +
+      '<label>a de cima entra no <select data-o="salta"><option value="0">início (1.ª batida)</option><option value="8">compasso 9</option><option value="16">compasso 17</option><option value="32">compasso 33</option></select></label>' +
+      '<label>graves <select data-o="graves"><option value="A">da de baixo (a atual)</option><option value="B">da de cima (a nova)</option></select></label></div>' +
+      (P.length ? '<table><tr><th></th><th>Música de cima</th><th>BPM</th><th>Ajuste</th><th>Chave</th><th>Voz</th><th>Energia</th><th></th></tr>' +
+        P.map((c, n)=> '<tr><td><button type="button" data-ouv="' + n + '" title="Ouvir as duas juntas (20 s)">▶</button></td><td title="' + escapeHtml(c.t.nome) + '">' + (n === 0 ? '⭐ ' : '') + escapeHtml(c.t.nome) + '</td><td>' + c.t.bpm + '</td><td class="' + (Math.abs(c.r - 1) > .045 ? 'mau' : '') + '">' + (c.r >= 1 ? '+' : '') + f1((c.r - 1) * 100) + '%</td><td>' + estCamTag(c.t.cam) + ' ' + simb(c.d) + '</td><td>' + vozT(c.vT, c.vv) + '</td><td>' + estEnTag(c.en, estEnergia(tA)) + '</td><td><button type="button" class="est-pri" data-usa="' + n + '">usar</button></td></tr>').join('') + '</table>'
+        : '<p class="est-vz">Nenhuma música da biblioteca serve: é preciso BPM a menos de 6 % de ' + f1(bpmA) + ' e uma chave que não choque com ' + (tA.cam || '?') + '.</p>') +
+      '<p class="est-dica">⭐ = a que melhor combina. ✓ = chaves vizinhas na roda de Camelot, ↗ = combina com cuidado. O melhor mashup é uma com voz e a outra instrumental; a música de cima entra sempre no início de um compasso da de baixo e toca ao mesmo BPM.</p></div>';
+    EST.ov.appendChild(ov);
+    let ouve = null; const para = ()=>{ if(ouve){ ouve.els.forEach(e=>{ try{ e.pause(); }catch(x){} }); try{ ouve.ctx.close(); }catch(x){} clearTimeout(ouve.tm); ouve = null; } ov.querySelectorAll('[data-ouv]').forEach(x=> x.textContent = '▶'); };
+    const opc = ()=>{ const g = k=> ov.querySelector('[data-o="' + k + '"]').value; return { de: +g('de'), comp: +g('comp') || 0, salta: +g('salta') || 0, graves: g('graves') }; };
+    ov.onclick = async e=>{ const b = e.target.closest('button'); if(e.target === ov || (b && b.hasAttribute('data-x'))){ para(); ov.remove(); return; } if(!b) return;
+      if(b.dataset.ouv != null){ const era = ouve && ouve.n, n = +b.dataset.ouv; para(); if(era === n) return; const c = P[n], o = opc(), T0 = estMashCompasso(A, tA, o.de); if(T0 == null) return;
+        const [uA, uB] = await Promise.all([estUrl(A.id), estUrl(c.t.id)]); if(!uA || !uB){ toast('Não consegui abrir uma das músicas.'); return; }
+        const C = window.AudioContext || window.webkitAudioContext, ctx = new C(), mk = (u, pos, rt, cortaGraves, vol)=>{ const el = new Audio(u); el.preservesPitch = el.mozPreservesPitch = el.webkitPreservesPitch = true; el.currentTime = Math.max(0, pos); el.playbackRate = rt;
+          const src = ctx.createMediaElementSource(el), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowshelf'; f.frequency.value = 120; f.gain.value = cortaGraves ? -15 : 0; g.gain.value = vol; src.connect(f); f.connect(g); g.connect(ctx.destination); return el; };
+        const rtA = estRateEm(A, T0), rtB = rtA * tA.bpm / c.t.bpm, eA = mk(uA, estPosMus(A, T0), rtA, o.graves === 'B', .85), eB = mk(uB, (c.t.beat0 || 0) + o.salta * 4 * 60 / c.t.bpm, rtB, o.graves !== 'B', .75);
+        await Promise.all([eA, eB].map(x=> new Promise(r=>{ if(x.readyState >= 3) r(); else { x.oncanplay = r; setTimeout(r, 3000); } })));
+        await ctx.resume().catch(()=>{}); eA.play().catch(()=>{}); eB.play().catch(()=>{});
+        ouve = { n, els: [eA, eB], ctx, tm: setTimeout(para, 20000) }; b.textContent = '⏸'; return; }
+      if(b.dataset.usa != null){ para(); const c = P[+b.dataset.usa]; if(estMashPoe(iA, c.t.id, opc())) ov.remove(); } };
+    ov.querySelectorAll('select').forEach(s=> s.onchange = para);
+  }
   // painel da música escolhida: parte da música, BPM, volume, fades, curvas, pista e transição de entrada
   function estTempoDesloca(it, d){ const P = estTempo(); if(!P || !d) return; let n = 0; P.forEach(p=>{ if(p[0] >= it.t0 - .01 && p[0] <= it.t1 + .01){ p[1] = Math.round((p[1] + d) * 100) / 100; n++; } }); if(!n){ const v = Math.round((estTempoEm(P, it.t0) + d) * 100) / 100; P.push([Math.round(it.t0 * 100) / 100, v]); P.sort((a, b)=> a[0] - b[0]); } estTempoSync(); }
   function estPintaInsp(){
@@ -13660,12 +13916,13 @@ const SR3 = (()=>{
       '<label title="BPM no início e no fim desta música (muda-se na faixa de BPM no fundo das pistas)">BPM ' + String(Math.round(estBpmEm(it, it.t0) * 10) / 10).replace('.', ',') + ' → ' + String(Math.round(estBpmEm(it, it.t1) * 10) / 10).replace('.', ',') + (it.env && it.env.bpm && !estTempo() ? ' <button data-a="bpmx">limpar rampa</button>' : '') + (estTempo() ? ' <button data-a="tmpx" title="Apaga a faixa de BPM da mistura: cada música volta ao seu BPM">↺ BPM automático</button>' : '') + '</label>' +
       '<label title="Acerta a grelha das batidas desta música (linhas laranja com zoom) se não cair em cima dos golpes">grelha <button data-a="grel" data-d="-0.01">◀</button><button data-a="grel" data-d="0.01">▶</button></label>' +
       '<button data-a="toda" title="Estica a janela até à música inteira (do início ao fim)">⇤ música toda ⇥</button>' +
-      '<button data-a="ouve">▶ daqui</button><button data-a="dup">⧉ duplicar</button><button data-a="tira">🗑</button>';
+      (it.mash ? '<small class="est-dica">🎭 mashup com “' + escapeHtml(estNomeDe(it.mash)) + '”</small>' : '') + '<button data-a="mash" title="Pôr outra música a tocar por cima desta (mesmo BPM, alinhada ao compasso, graves só de uma)">🎭 Mashup</button><button data-a="ouve">▶ daqui</button><button data-a="dup">⧉ duplicar</button><button data-a="tira">🗑</button>';
     const muda = ()=>{ estTempoSync(); mixRefaz(); persist(); estPintaLista(); estPintaInsp(); estDesenha(); };
     box.querySelectorAll('button[data-a]').forEach(b=> b.onclick = ()=>{ const a = b.dataset.a, d = +b.dataset.d;
       if(a === 'slip'){ const bl = 60 / (T.bpm || 120), maxI = Math.max(0, T.dur - (it.t1 - it.t0) * it.rate - .2); it.ini = Math.max(0, Math.min(maxI, it.ini + d * bl)); muda(); }
       else if(a === 'bpm'){ if(estTempo()) estTempoDesloca(it, d); else it.rate = Math.max(.7, Math.min(1.3, (bpmA + d) / T.bpm)); muda(); }
       else if(a === 'ouve'){ EST.pT = it.t0; estPrevComeca(); }
+      else if(a === 'mash') estMashAbre(EST.sel);
       else if(a === 'bpmx'){ delete it.env.bpm; muda(); }
       else if(a === 'tmpx'){ if(confirm('Apagar os pontos da faixa de BPM da mistura? Cada música volta a tocar ao seu BPM.')){ delete M.tempo; EST.tSel = -1; muda(); } }
       else if(a === 'grel'){ const L2 = estLib(), q = L2.find(x=> x.id === it.id); if(q){ const per = 60 / q.bpm; q.beat0 = Math.round((((q.beat0 + d) % per) + per) % per * 1000) / 1000; estGravaLib(L2); estDesenha(); } }
@@ -14702,6 +14959,11 @@ const SR3 = (()=>{
     $('clkH').textContent = String(Math.floor(t/3600)).padStart(2,'0');
     $('clkM').textContent = String(Math.floor(t%3600/60)).padStart(2,'0');
     $('clkS').textContent = String(t%60).padStart(2,'0');
+    const tot = totalDuration(current.blocos);
+    $('clkHw').hidden = tot < 3600 && t < 3600;   // sem horas nas aulas de menos de 1 h
+    $('edProg').style.width = (tot ? Math.min(100, edPos / tot * 100) : 0) + '%';
+    $('edPhT').textContent = fmtTime(t);
+    const emp = $('emPh'); if(emp) emp.style.left = (tot ? Math.min(100, edPos / tot * 100) : 0) + '%';
     if(seguir && !edArrasto){   // a tocar: o gráfico acompanha a cabeça
       const w = $('edScroll');
       if(x > w.scrollLeft + w.clientWidth - 40 || x < w.scrollLeft) w.scrollLeft = Math.max(0, x - w.clientWidth * 0.25);
