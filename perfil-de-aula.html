@@ -2183,6 +2183,13 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 #editor .ed-transport svg{width:20px;height:20px}
 #editor .ed-transport .play{width:46px;height:46px;background:#E6E7EA;color:#0D0E10}
 #editor .ed-transport .play:hover{background:#fff;color:#0D0E10}
+/* barra da aula: relógio · ▶ (transporte) · ações do intervalo (copiar … apagar) · progresso · resumo · ferramentas */
+#editor .ed-cmd .ed-actions{margin:0;flex-wrap:nowrap;gap:6px}
+#editor .ed-cmd .ed-actions .act{min-width:0;padding:7px 12px;font-size:13px}
+#editor .ed-cmd .ed-prog{flex:1 1 0;min-width:0}
+#editor .ed-cmd .ed-transport{margin-left:-8px}
+@media (max-width:1500px){ #editor .ed-cmd .ed-actions .act{padding:6px 9px;font-size:12.5px} }
+@media (max-width:900px){ #editor .ed-cmd .ed-actions{flex:1 1 100%;justify-content:flex-start;margin:0 -12px;padding:0 12px 4px} #editor .ed-cmd .ed-prog{display:none} }
 #editor .ed-transport .play svg{width:30px;height:30px;stroke-width:0}
 #editor .ed-transport .play svg circle{display:none}
 #editor .ed-transport .play.on{background:var(--accent);color:#140B04}
@@ -2343,17 +2350,6 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
 
     <div class="zbtns" id="zoneDots"></div>
 
-    <div class="ed-actions">
-      <button class="act" id="copyBtn">copiar</button>
-      <button class="act" id="pasteBtn">colar</button>
-      <button class="act" id="halfBtn" title="Parte o intervalo em duas metades iguais">50/50</button>
-      <button class="act" id="mergeBtn" title="Junta com o intervalo seguinte">juntar</button>
-      <button class="act" id="dupBtn">duplicar</button>
-      <button class="act" id="moveLBtn" title="Mover para a esquerda">◀ mover</button>
-      <button class="act" id="moveRBtn" title="Mover para a direita">mover ▶</button>
-      <button class="act danger" id="delBtn">apagar</button>
-    </div>
-
     <div class="ed-info" id="edInfo">
       <div class="inf bm-row"><label>🎵 música do bloco</label><div class="bm" id="fMus"></div></div>
       <div class="inf wide"><label>intervalo</label><input type="text" id="fNome" maxlength="40" placeholder="opcional (ex: Aquecimento)"></div>
@@ -2375,13 +2371,23 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         <span class="ck-h" id="clkHw"><b id="clkH">00</b><i>:</i></span><b id="clkM">00</b><i>:</i><b id="clkS">00</b>
         <span class="ck-de">de <span id="zbTotalTxt">0:00</span></span>
       </div>
-      <div class="ed-prog" aria-hidden="true"><i id="edProg"></i></div>
-      <span class="ed-sum" id="edSum"></span>
       <div class="ed-transport">
         <button id="trPrev" title="Intervalo anterior" aria-label="Intervalo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="3" height="16" rx="1"/><path d="M20 4v16L8 12z"/></svg></button>
         <button id="trPlay" class="play" title="Play do gráfico (Espaço)" aria-label="Play do gráfico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></button>
         <button id="trNext" title="Intervalo seguinte" aria-label="Intervalo seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="17" y="4" width="3" height="16" rx="1"/><path d="M4 4v16l12-8z"/></svg></button>
       </div>
+      <div class="ed-actions">
+        <button class="act" id="copyBtn">copiar</button>
+        <button class="act" id="pasteBtn">colar</button>
+        <button class="act" id="halfBtn" title="Parte o intervalo em duas metades iguais">50/50</button>
+        <button class="act" id="mergeBtn" title="Junta com o intervalo seguinte">juntar</button>
+        <button class="act" id="dupBtn">duplicar</button>
+        <button class="act" id="moveLBtn" title="Mover para a esquerda">◀ mover</button>
+        <button class="act" id="moveRBtn" title="Mover para a direita">mover ▶</button>
+        <button class="act danger" id="delBtn">apagar</button>
+      </div>
+      <div class="ed-prog" aria-hidden="true"><i id="edProg"></i></div>
+      <span class="ed-sum" id="edSum"></span>
       <div class="ed-links">
         <button class="tool ic" id="undoBtn" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
         <button class="tool ic" id="redoBtn" title="Refazer (Ctrl+Y)" aria-label="Refazer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
@@ -3534,7 +3540,27 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     $('fFeel').textContent = z.feel || '';
     const mR = modoAtual() === 'fc' ? 'fc' : 'ftp';
     $('fRange').textContent = ZONE_RANGE[mR][zoneIdx(b.ftp, mR)] || '—';
+    feelAlinha();
   }
+  // o texto da zona sobe para a altura do seletor da zona (Z3 Tempo…), encostado à esquerda dele — só se essa faixa estiver livre
+  let feelRaf = 0;
+  function feelAlinha(){ cancelAnimationFrame(feelRaf); feelRaf = requestAnimationFrame(()=>{
+    const f = $('fFeel'), info = $('edInfo'); if(!f || !info) return;
+    f.style.marginTop = ''; f.style.paddingRight = ''; f.style.textAlign = ''; f.classList.remove('zf-al');
+    if(innerWidth <= 900 || !f.textContent || !info.offsetParent) return;
+    const a = [$('fZsel'), $('fZone')].find(x=> x && x.offsetParent && getComputedStyle(x).display !== 'none'); if(!a) return;
+    const ra = a.getBoundingClientRect(), rf = f.getBoundingClientRect(), dir = ra.left - 18;
+    if(dir - rf.left < 240) return;
+    // nada da linha do bloco pode estar nessa faixa (à esquerda do seletor, à altura dele)
+    const ocup = [...info.children].some(c=> { if(c.contains(a)) return false; return [...c.querySelectorAll('*')].some(x=>{ const r = x.getBoundingClientRect(); return r.width && r.height && r.bottom > ra.top + 2 && r.top < ra.bottom - 2 && r.right > rf.left && r.left < dir; }); });   // mede o conteúdo (as colunas esticam até à altura da linha)
+    if(ocup) return;
+    if([...info.children].some(c=> c.getBoundingClientRect().top > ra.bottom - 2)) return;   // a linha do bloco partiu em duas: o texto fica por baixo
+    f.classList.add('zf-al'); f.style.textAlign = 'right'; f.style.paddingRight = Math.max(0, rf.right - dir) + 'px';
+    const r2 = f.getBoundingClientRect(), lh = parseFloat(getComputedStyle(f).lineHeight) || 18;
+    if(r2.height > lh * 1.6){ f.classList.remove('zf-al'); f.style.textAlign = ''; f.style.paddingRight = ''; return; }   // não cabe numa linha: fica onde estava
+    f.style.marginTop = (parseFloat(getComputedStyle(f).marginTop) + (ra.top + ra.height / 2) - (r2.top + r2.height / 2)) + 'px';
+  }); }
+  addEventListener('resize', ()=> feelAlinha());
 
   function updateActionBtns(){
     const has = !!selected();
@@ -12088,7 +12114,7 @@ const SR3 = (()=>{
   // começa a playlist na música e no segundo certos, salta com os blocos e pausa com a aula.
   var SP_CLIENT = '0b04ca629afb456fa2742e909ac43171';
   var SP_SCOPES = 'user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
-  var spTok = null, spEu = null;
+  var spTok = null, spEu = null, SP_ULT = null;   // SP_ULT: o que o PlayRide carregou por último no Spotify (música de bloco ou playlist)
   try{ spTok = JSON.parse(localStorage.getItem('prSpTok') || 'null'); }catch(e){}
   function spRedirect(){ return /(^|\.)playride-coach\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ? 'https://playride-coach.web.app/' : location.origin + location.pathname; }
   function spLigado(){ return !!(spTok && spTok.refresh); }
@@ -12234,7 +12260,7 @@ const SR3 = (()=>{
       seek(s){
         const o = this._onde(s);
         this._pos = s; this._at = performance.now(); this._tocar = true;
-        this._prepara().then(()=> this._cmd('/me/player/play', { context_uri: a.uri, offset: { position: o.i }, position_ms: o.ms })).catch(()=>{ this._tocar = false; });
+        SP_ULT = a.uri; this._prepara().then(()=> this._cmd('/me/player/play', { context_uri: a.uri, offset: { position: o.i }, position_ms: o.ms })).catch(()=>{ this._tocar = false; });
       },
       pos(){
         if(this._tocar && performance.now() - this._poll > 5000){ this._poll = performance.now(); this._acerta(); }
@@ -14948,8 +14974,17 @@ const SR3 = (()=>{
   // leitor de uma música do Spotify (Web API, conta Premium do professor)
   function bmSpPlayer(m){
     const P = audSpApiPlayer({ uri: null, faixas: [{ u: m.uri, d: m.dur || 600 }] });
-    P.seek = function(s){ this._pos = s; this._at = performance.now(); this._tocar = true;
-      this._prepara().then(()=> this._cmd('/me/player/play', { uris: [m.uri], position_ms: Math.max(0, Math.round(s * 1000)) })).catch(()=>{ this._tocar = false; }); };
+    // a música carrega-se uma só vez (play com uris); depois os acertos usam /seek. Alguns leitores (open.spotify.com, alguns PCs)
+    // ignoram o position_ms do play e começam do 0:00 — sem isto, o acerto de 5 em 5 s recomeçava a música em ciclo.
+    const ms = ()=> Math.max(0, Math.round(P.pos() * 1000));
+    P.seek = function(s){ const tocava = this._tocar; this._pos = s; this._at = performance.now(); this._tocar = true;
+      this._prepara().then(async ()=>{
+        if(SP_ULT !== m.uri){ SP_ULT = m.uri; await this._cmd('/me/player/play', { uris: [m.uri], position_ms: ms() });
+          setTimeout(()=>{ if(this._tocar && SP_ULT === m.uri) this._cmd('/me/player/seek?position_ms=' + ms()).catch(()=>{}); }, 1200); }   // garante o segundo certo
+        else { await this._cmd('/me/player/seek?position_ms=' + ms()); if(!tocava) await this._cmd('/me/player/play'); }
+      }).catch(()=>{ this._tocar = false; SP_ULT = null; }); };
+    const acerta0 = P._acerta;
+    P._acerta = async function(){ try{ const st = await spWeb('/me/player'); if(st && st.item && st.item.uri !== m.uri) SP_ULT = st.item.uri; }catch(e){} return acerta0.call(this); };   // outra música no Spotify: volta a carregar esta
     return P;
   }
   async function bmCria(m){
