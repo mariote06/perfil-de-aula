@@ -1090,7 +1090,20 @@ html.fs-on .live-head .fs-btn{display:none;}
   .qr-t.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:#1e2538}.qr-tn{font-weight:800;color:var(--c);font-size:15px}.qr-tt{font-size:11px;color:#9aa6bf;text-align:right}
   .qr-ts{grid-column:1/-1;font-size:12.5px;color:#cfd6e4}.qr-tf{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;color:#9aa6bf}.qr-tf i{font-style:normal;color:#ffc83d;letter-spacing:1px}.qr-tf em{font-style:normal;color:#4a5370}
   .qr-bt{display:flex;justify-content:flex-end;gap:10px}.qr-bt button{background:#1f2638;border:1px solid #34405e;color:#e8ecf4;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}.qr-bt .qr-go{background:#2563eb;border-color:#2563eb}
-.rt-ov{z-index:9750}.rt-ov .qr-box{width:min(920px,100%)}
+.spl-box{width:min(900px,100%)}.spl-op{font-weight:500;letter-spacing:0;color:#8a93a3;margin-left:6px;text-transform:none}.spl-pl{margin:0;font-size:14px}
+  .spl-tx{width:100%;box-sizing:border-box;background:#0f1320;border:1px solid #2c3550;border-radius:10px;color:#e8ecf4;font:12px ui-monospace,Menlo,monospace;padding:8px 10px;resize:vertical}
+  .spl-bar{display:flex;align-items:flex-end;gap:2px;height:70px;margin:10px 0 4px;background:#0f1320;border-radius:8px;padding:6px}.spl-bar i{display:block;border-radius:3px 3px 0 0;min-width:2px}
+  .spl-sum{font-size:12px;color:#b9c3d8;margin-bottom:6px}.spl-l{max-height:300px;overflow:auto;border:1px solid #29324a;border-radius:10px}
+  .spl-r{display:grid;grid-template-columns:28px minmax(0,1.6fr) 44px 58px minmax(0,1.5fr) 48px;gap:8px;align-items:center;padding:5px 10px;border-top:1px solid #222a3e;font-size:12.5px}
+  .spl-r:first-child{border-top:0}.spl-hd{position:sticky;top:0;background:#1a2032;color:#8a93a3;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .spl-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spl-r small{display:block;color:#8a93a3;font-size:11px}.spl-r b{display:inline-block;min-width:26px;text-align:center;border-radius:5px;color:#0a0d12;font-size:11px;padding:1px 4px;margin-right:4px}
+  .cpl-bt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cpl-img{cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#161a22;border:1px solid #2f3542;color:#e8ecf4;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif}.cpl-img:hover{border-color:#1DB954}
+  .cpl-r{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:5px 10px;border-top:1px solid #222a3e;font-size:12.5px}.cpl-r:first-child{border-top:0}
+  .cpl-q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9c3d8}.cpl-m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpl-m small{color:#8a93a3}
+  .cpl-m select{width:100%;background:#0f1320;color:#e8ecf4;border:1px solid #2c3550;border-radius:7px;padding:3px 6px;font-size:12px}
+  .cpl-nm{display:flex;gap:12px;align-items:center}.cpl-nm input[type=text]{flex:1;background:#0f1320;border:1px solid #2c3550;border-radius:9px;color:#fff;padding:8px 10px;font:600 14px Inter,sans-serif}.cpl-nm label{font-size:13px;color:#b9c3d8;white-space:nowrap}
+  .cpl-ok{margin-top:10px}.cpl-ok a{color:#1ED760}
+  .rt-ov{z-index:9750}.rt-ov .qr-box{width:min(920px,100%)}
   .ze{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ze-t{background:#141619;border:1px solid #2C3038;border-radius:12px;padding:10px 12px}.ze-t h4{margin:0 0 8px;font:700 13.5px Inter,sans-serif;color:#E6E7EA}
   .ze-r{display:grid;grid-template-columns:4px 30px minmax(0,1fr) 56px 12px 64px 52px;align-items:center;gap:6px;padding:5px 0;border-top:1px solid #22262d;font-size:13px}
@@ -2662,7 +2675,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     <div class="sub" id="spConta"></div>
     <div class="sp-list" id="spList"></div>
     <p class="sp-dica">Só aparecem prontas as playlists que são tuas. Para usar uma de outra pessoa, no Spotify faz ⋯ → Adicionar à playlist → Nova playlist.</p>
-    <div class="modal-actions"><button id="spFechar">Fechar</button></div>
+    <div class="modal-actions"><button id="spNova" class="ghost">➕ Criar uma playlist nova…</button><button id="spFechar">Fechar</button></div>
   </div>
 </div>
 <div class="modal" id="grpModal">
@@ -4114,6 +4127,240 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // os 8 tipos (com o cartão editado em ⚙️) e depois os teus 🧩 templates
   function qrTipos(){ return QR_TIPOS.map(T=> Object.assign({}, T, modRegras(T.g).card || {}, { c: (GRUPOS_BASE.find(x=> x.n === T.g) || {}).c || '#B07CFF' }))
     .concat(tplLista().map(T=>{ const C = T.card || {}; return { g: 'tpl:' + T.id, n: T.nome, s: C.s || T.d || 'Template', t: C.t || 'Template', fc: C.fc || '', e: Math.max(1, Math.min(5, +C.e || 3)), c: corGrupo(T.grupo), tpl: true, fixo: T.modo === 'fixo' ? 'tempos fixos: ' + tplMs(tplCiclo(T) + (T.aq + T.rc) * 60) : '' }; })); }
+  // =====================================================================
+  // 🟢 AULA A PARTIR DE UMA PLAYLIST: tabela do Sort Your Music (BPM, energia…) colada pelo professor
+  // O Spotify já não dá o BPM/energia a apps novas; o Sort Your Music mostra-os e o professor copia a tabela (Ctrl+A, Ctrl+C).
+  // Os números servem só para montar os blocos: não se guardam (regras do Spotify). A playlist do Spotify é opcional (música de cada bloco).
+  // =====================================================================
+  const SPL = { pl: null, txt: '', rows: [], g: 'ALTO ENDURANCE' };
+  let SPL_ESCOLHE = false;
+  function splNorm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function splMs(x){ const m = String(x || '').trim().match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : 0; }
+  function splParse(txt){
+    const L = String(txt || '').replace(/\r/g, '').split('\n'); let H = null, rows = [];
+    const hi = L.findIndex(l=> /\bBPM\b/i.test(l) && /ENERGY/i.test(l) && /TITLE/i.test(l) && l.includes('\t'));
+    if(hi >= 0){ H = L[hi].split('\t').map(x=> x.trim().toUpperCase());
+      L.slice(hi + 1).forEach(l=>{ const c = l.split('\t').map(x=> x.trim()); if(c.length >= H.length - 2) rows.push(c); }); }
+    else {   // cada célula na sua linha (alguns navegadores copiam assim)
+      const I = L.map(x=> x.trim()).filter(Boolean), k = I.findIndex((x, i)=> x.toUpperCase() === 'TITLE' && I.slice(i, i + 20).some(y=> y.toUpperCase() === 'BPM'));
+      if(k < 0) return [];
+      let a = k > 0 && /^#/.test(I[k - 1]) ? k - 1 : k, e = k; while(e < I.length && /^[#A-Z.\s▲▼↑↓]{1,12}$/.test(I[e])) e++;
+      H = I.slice(a, e).map(x=> x.toUpperCase()); const n = H.length; for(let i = e; i + n <= I.length; i += n) rows.push(I.slice(i, i + n));
+    }
+    const col = k=> H.findIndex(h=> h.replace(/[^A-Z]/g, '') === k);
+    const iT = col('TITLE'), iA = col('ARTIST'), iB = col('BPM'), iE = col('ENERGY'), iL = col('LENGTH');
+    if(iT < 0 || iB < 0) return [];
+    return rows.map(c=> ({ t: c[iT] || '', a: iA >= 0 ? c[iA] || '' : '', bpm: Math.round(+c[iB] || 0), en: iE >= 0 && c[iE] !== '' && !isNaN(+c[iE]) ? +c[iE] : null, dur: iL >= 0 ? splMs(c[iL]) : 0 }))
+      .filter(r=> r.t && r.bpm > 0);
+  }
+  // procura cada linha da tabela na playlist do Spotify (título e artista); se não houver, usa a mesma posição quando o nº de músicas é igual
+  function splFaixa(r, i){
+    const F = SPL.pl && SPL.pl.faixas; if(!F || !F.length) return null;
+    const t = splNorm(r.t), a = splNorm(r.a); let best = null, bs = 0;
+    F.forEach(f=>{ const ft = splNorm(f.n), fa = splNorm(f.a); let sc = ft === t ? 3 : (ft && t && (ft.includes(t) || t.includes(ft)) ? 2 : 0); if(!sc) return; if(a && fa && (fa.includes(a) || a.includes(fa))) sc += 1; if(sc > bs){ bs = sc; best = f; } });
+    return best || (F.length === SPL.rows.length ? F[i] : null);
+  }
+  // energia 0–100 → nível, com a regra das aulas ao contrário (estAlvoEn): Z1 calma (até ~2,6) · Z2 = Z3 média (4,5) · Z4–Z7 forte (8–9,6)
+  // limites a meio caminho entre os alvos: < 35 calma · 35–62 média · ≥ 63 forte. A zona exata dentro do nível vem do tipo de aula escolhido.
+  function splNivel(e){ return e < 35 ? 0 : e < 63 ? 1 : 2; }
+  // zonas da parte fundamental por tipo de aula (indicadas pelo Mário, 2026-11-29); Z1 é aquecimento e retorno à calma (e recuperação no Fartlek)
+  const SPL_PF = { 'ALTO ENDURANCE': { z: [2, 3, 4] }, 'MONTANHA': { z: [2, 3, 4] }, 'FARTLEK': { z: [2, 3, 4], rec: true }, 'COMPETIÇÃO': { z: [3, 4, 5] } };
+  function splZonasTipo(g){ const P = SPL_PF[g]; return P ? P.z : ((g && modRegras(g).z) || [1, 2, 3, 4, 5]).filter(z=> z >= 1 && z <= 7); }
+  function splZona(e, g){
+    const nv = splNivel(e), P = SPL_PF[g];
+    if(P){ const Z = P.z, fortes = Z.filter(z=> z >= 4), medias = Z.filter(z=> z === 2 || z === 3);
+      if(nv === 0) return P.rec ? 0 : Math.min(...Z) - 1;   // música calma: recuperação Z1 (Fartlek) ou a zona mais baixa da parte fundamental
+      if(nv === 1) return (medias.length ? Math.max(...medias) : Math.min(...Z)) - 1;   // média: Z2 = Z3 → a mais alta das duas
+      return (fortes.length > 1 && e >= 92 ? Math.max(...fortes) : Math.min(...fortes.length ? fortes : Z)) - 1; }   // forte: Z4; a mais forte de todas (≥ 92) na zona forte mais alta (Competição: Z5)
+    if(nv === 0) return 0;
+    const Z = splZonasTipo(g);
+    if(nv === 1){ const m = Z.filter(z=> z === 2 || z === 3); if(m.length) return Math.max(...m) - 1;   // média: a mais alta de Z2/Z3 que o tipo usa
+      return 0; }   // o tipo não usa Z2/Z3 (intervalados): música média = recuperação
+    const f = Z.filter(z=> z >= 4); if(f.length) return Math.min(...f) - 1;   // forte: a mais baixa de Z4–Z7 que o tipo usa
+    return Math.max(...Z.filter(z=> z <= 3), 1) - 1; }   // o tipo não vai além de Z3: fica na mais alta dele
+  function splBlocos(){
+    const R = SPL.rows, n = R.length;
+    return R.map((r, i)=>{
+      let cad = r.bpm; while(cad > 115) cad /= 2; while(cad < 55) cad *= 2; cad = Math.round(cad);   // pedalar no tempo da música (160 BPM → 80 rpm)
+      const e = r.en == null ? 50 : r.en; let zi = splZona(e, SPL.g);
+      const sub = cad <= 72, f = splFaixa(r, i), d = Math.round((f ? f.d : r.dur) || 180);
+      const tec = sub ? (e >= 80 ? 'Combinado na Subida' : 'Subida Sentada') : (e >= 88 ? 'Combinado no Plano' : 'Plano Sentado');
+      const aq = i === 0, rc = i === n - 1 && n > 2 && e <= 60; if(aq) zi = 0;   // aquecimento: Z1
+      const b = newBlock({ nome: aq ? 'Aquecimento' : '', min: Math.floor(d / 60), sec: d % 60, ftp: ZONE_DEFAULTS.ftp[zi].ftp, rpm: cad, rpm2: cad, tecnica: rc || aq ? 'Plano Sentado' : tec });
+      if(rc){ b.tipo = 'cool'; b.nome = 'Retorno à calma'; b.ftp = ZONE_MID[0]; }
+      if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (r.t + (r.a ? ' · ' + r.a : '')).slice(0, 60), dur: f.d, ini: 0 };
+      b._spl = { t: r.t, a: r.a, bpm: r.bpm, en: r.en, f: !!f };   // só para a pré-visualização (sai antes de criar a aula)
+      return b; });
+  }
+  function splAbre(){
+    $('splOv') && $('splOv').remove();
+    const ov = document.createElement('div'); ov.id = 'splOv'; ov.className = 'qr-ov';
+    const res = ()=>{
+      const box = ov.querySelector('.spl-res'), go = ov.querySelector('[data-s="go"]'); if(!box) return;
+      const R = SPL.rows, B = R.length ? splBlocos() : [], tot = B.reduce((s, x)=> s + blockDurationSec(x), 0), lig = B.filter(x=> x._spl.f).length;
+      let st = !SPL.txt.trim() ? 'Cola a tabela para ver a aula.' : !R.length ? '⚠ Não encontrei a tabela das músicas: no Sort Your Music abre a playlist (a lista com BPM, ENERGY…) e copia a página toda.' : '✓ ' + R.length + ' músicas lidas' + (SPL.pl ? ' · ' + lig + ' ligadas à playlist do Spotify' + (lig < R.length ? ' (as outras ficam sem música do bloco)' : '') : '');
+      box.innerHTML = '<p class="qr-d spl-st">' + st + '</p>' + (B.length ? '<div class="spl-bar">' + B.map(x=>{ const z = blkZone(x, 'ftp'); return '<i style="flex:' + blockDurationSec(x) + ';height:' + (x.tipo ? 20 : Math.max(18, Math.min(100, x.ftp / 1.3))) + '%;background:' + zoneColor(z.css) + '" title="' + escA(x._spl.t) + '"></i>'; }).join('') + '</div>'
+        + '<div class="spl-sum">⏱ ' + fmtTime(tot) + ' · ' + B.length + ' blocos</div><div class="spl-l"><div class="spl-r spl-hd"><span>#</span><span>Música</span><span>BPM</span><span>Energia</span><span>Bloco</span><span>Tempo</span></div>'
+        + B.map((x, i)=>{ const z = blkZone(x, 'ftp'); return '<div class="spl-r"><span>' + (i + 1) + '</span><span title="' + escA(x._spl.t + ' · ' + x._spl.a) + '">' + (x._spl.f ? '🟢 ' : '') + escapeHtml(x._spl.t) + '<small>' + escapeHtml(x._spl.a) + '</small></span><span>' + x._spl.bpm + '</span><span>' + (x._spl.en == null ? '—' : x._spl.en) + '</span><span><b style="background:' + zoneColor(z.css) + '">' + escapeHtml(x.tipo ? 'RC' : 'Z' + (zoneIdx(x.ftp, 'ftp') + 1)) + '</b> ' + x.rpm + ' rpm · ' + escapeHtml(x.tecnica) + '</span><span>' + fmtTime(blockDurationSec(x)) + '</span></div>'; }).join('') + '</div>' : '');
+      if(go) go.disabled = !B.length; };
+    const pinta = ()=>{
+      ov.innerHTML = '<div class="qr-box spl-box"><div class="qr-h"><div><b>🟢 Aula a partir de uma playlist</b><small>Cada música passa a ser um bloco: zona pela energia, cadência pelo BPM (pedalar no tempo da música)</small></div><button type="button" class="qr-x" data-s="x">✕</button></div>'
+        + '<section><div class="qr-st"><span>1 · PLAYLIST DO SPOTIFY <small class="spl-op">opcional — liga a música de cada bloco</small></span>' + (SPL.pl ? '<button type="button" class="qr-rt" data-s="pl">trocar</button>' : '') + '</div>'
+        + (SPL.pl ? '<p class="spl-pl">🟢 <b>' + escapeHtml(SPL.pl.nome) + '</b> · ' + SPL.pl.faixas.length + ' músicas</p>' : '<button type="button" class="qr-rt" data-s="pl">' + (spLigado() ? '🟢 Escolher a playlist' : '🟢 Ligar o Spotify e escolher a playlist') + '</button>' + (spLigado() ? '' : '<p class="qr-d">Liga o Spotify antes de colar a tabela (a página vai ao Spotify e volta).</p>')) + '</section>'
+        + '<section><div class="qr-st"><span>2 · TIPO DE AULA <small class="spl-op">a energia diz o nível (calma · média · forte); o tipo escolhe a zona</small></span></div><div class="qr-chips">'
+        + QR_TIPOS.map(T=> '<button type="button" class="qr-ch' + (SPL.g === T.g ? ' on' : '') + '" data-spg="' + escA(T.g) + '">' + escapeHtml(T.n) + ' <small>' + splZonasTipo(T.g).filter(z=> z > 1 || !SPL_PF[T.g]).map(z=> 'Z' + z).join(' ') + '</small></button>').join('') + '</div></section>'
+        + '<section><div class="qr-st"><span>3 · TABELA DO SORT YOUR MUSIC</span><button type="button" class="qr-rt" data-s="sym">Abrir o Sort Your Music ↗</button></div>'
+        + '<textarea class="spl-tx" rows="4" spellcheck="false" placeholder="No Sort Your Music abre a playlist, carrega em Ctrl+A e depois Ctrl+C, e cola aqui com Ctrl+V">' + escapeHtml(SPL.txt) + '</textarea>'
+        + '<div class="spl-res"></div></section>'
+        + '<p class="qr-d">Os números (BPM, energia) servem só para montar os blocos e não ficam guardados. Podes afinar tudo no editor depois.</p>'
+        + '<div class="qr-bt"><button type="button" data-s="x">Cancelar</button><button type="button" class="qr-go" data-s="go" disabled>🟢 Criar a aula</button></div></div>';
+      const ta = ov.querySelector('.spl-tx'); let tm = 0; ta.addEventListener('input', ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ SPL.txt = ta.value; SPL.rows = splParse(SPL.txt); res(); }, 150); });
+      res(); };
+    ov.__pinta = pinta; pinta(); document.body.appendChild(ov);
+    ov.addEventListener('click', e=>{
+      if(e.target === ov){ ov.remove(); return; }
+      const tg = e.target.closest('[data-spg]'); if(tg){ SPL.g = tg.dataset.spg; ov.querySelectorAll('[data-spg]').forEach(x=> x.classList.toggle('on', x === tg)); res(); return; }
+      const b = e.target.closest('[data-s]'); if(!b) return; const a = b.dataset.s;
+      if(a === 'x'){ ov.remove(); return; }
+      if(a === 'sym'){ window.open('https://sortyourmusic.playlistmachinery.com/', '_blank', 'noopener'); return; }
+      if(a === 'pl'){ if(!spLigado()){ spLogin(); return; } SPL_ESCOLHE = true; $('spModal').style.zIndex = 9800; spEscolherPlaylist(); return; }
+      if(a === 'go') splCria(); });
+  }
+  async function splPlaylist(id, nome){
+    const lst = $('spList'); lst.innerHTML = '<p class="sp-load">A ler as músicas de "' + escapeHtml(nome) + '"…</p>';
+    try{ let url = '/playlists/' + encodeURIComponent(id) + '/items?limit=50', faixas = [];
+      for(let n = 0; url && n < 10; n++){ const j = await spWeb(url);
+        (j.items || []).forEach(row=>{ const it = row && (typeof row.item === 'object' && row.item ? row.item : (typeof row.track === 'object' ? row.track : null));
+          if(it && it.uri && it.duration_ms) faixas.push({ u: it.uri, n: it.name || '', a: (it.artists || []).map(x=> x.name).join(', '), d: Math.round(it.duration_ms / 1000) }); });
+        url = j.next; }
+      if(!faixas.length){ lst.innerHTML = '<p class="sp-load">⚠ Não consegui ler as músicas desta playlist (o Spotify só deixa ler as playlists que são tuas).</p>'; return; }
+      SPL.pl = { id, nome, faixas }; $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false;
+      const ov = $('splOv'); if(ov && ov.__pinta) ov.__pinta();
+    }catch(e){ lst.innerHTML = '<p class="sp-load">⚠ ' + escapeHtml(e.message || String(e)) + '</p>'; }
+  }
+  function splCria(){
+    const B = SPL.rows.length ? splBlocos() : []; if(!B.length) return;
+    const temBlocos = current.blocos.length > 1 || (current.blocos[0] && !['', 'Aquecimento'].includes(current.blocos[0].nome || ''));
+    if(temBlocos && !confirm('Substituir os blocos desta aula pelos ' + B.length + ' blocos da playlist?')) return;
+    pushUndo(); if(modoAtual() !== 'ftp'){ current.modo = 'ftp'; renderModeUi(); }
+    const bpm = SPL.rows.map(r=> r.bpm), nome = SPL.pl ? SPL.pl.nome : 'Playlist';
+    B.forEach(x=> delete x._spl); current.blocos = B;
+    if(!current.nome) current.nome = (nome + ' ' + new Date().toLocaleDateString('pt-PT').replace(/\//g, '-')).slice(0, 80);
+    const TP = QR_TIPOS.find(T=> T.g === SPL.g); if(TP) current.grupo = TP.g;
+    if(!current.descricao) current.descricao = 'Aula montada a partir da playlist "' + nome + '"' + (TP ? ' (' + TP.n + ')' : '') + ': ' + B.length + ' músicas, ' + Math.min(...bpm) + '–' + Math.max(...bpm) + ' BPM.';
+    selIdx = 0; clearMulti(); render(); $('splOv') && $('splOv').remove();
+    toast('🟢 Aula criada: ' + B.length + ' blocos (' + fmtTime(B.reduce((s, x)=> s + blockDurationSec(x), 0)) + ') · afina no editor e guarda');
+    SPL.txt = ''; SPL.rows = [];
+  }
+  // =====================================================================
+  // 🟢 CRIAR UMA PLAYLIST NO SPOTIFY a partir de uma lista (imagem, texto colado) ou das músicas de uma aula
+  // Procura cada música no Spotify (/search), o professor confirma, e cria a playlist na conta dele (POST /me/playlists + /playlists/{id}/items).
+  // =====================================================================
+  const CPL = { txt: '', R: null, nome: '', priv: true, criada: null };
+  function cplPodeCriar(){ return !spTok || !spTok.scope || /playlist-modify-(private|public)/.test(spTok.scope); }   // tokens antigos sem "scope": tenta e, se recusar, pede nova autorização
+  function cplDaAula(){
+    const L = [], vistos = new Set(), poe = (txt, uri)=>{ txt = String(txt || '').replace(/\.(mp3|m4a|aac|wav|flac|ogg|opus|webm)$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim(); if(!txt) return; const k = uri || splNorm(txt); if(vistos.has(k)) return; vistos.add(k); L.push(uri ? txt + '  ⟨' + uri + '⟩' : txt); };
+    (current.blocos || []).forEach(b=>{ const m = bmMusDe(b); if(m) poe(m.nome || m.url, m.src === 'sptrack' ? m.uri : null); });
+    const M = mixAtivo(); if(M){ const LB = (EST_LIB && EST_LIB.L) || []; M.itens.forEach(it=>{ const t = LB.find(x=> x.id === it.id); if(t) poe(t.nome || t.fich); }); }
+    const a = typeof audInfo === 'function' ? audInfo() : null; if(a && a.src === 'spapi' && a.faixas) a.faixas.forEach(f=> poe((f.n || '') + (f.a ? ' - ' + f.a : ''), f.u)); else if(a && a.nome && a.src !== 'spapi') poe(a.nome);
+    return L; }
+  // uma linha da lista → pesquisa: tira numeração, durações, datas e números de colunas (ex.: tabelas copiadas ou fotografadas)
+  function cplLimpa(l){
+    let x = String(l || '').replace(/\t+/g, '  ').trim(); const u = x.match(/⟨(spotify:track:[A-Za-z0-9]+)⟩/); if(u) return { q: x.replace(u[0], '').trim(), uri: u[1] };
+    if(/^(#\s*)?(title|t[ií]tulo|song|m[úu]sica)\s+(artist|artista)/i.test(x)) return null;   // cabeçalho de tabela
+    x = x.replace(/^\s*(\d{1,3}\s*[.)\-:]?|[•·*▶►✓✔-]+)\s+/, '');
+    const T = x.split(/\s+/); while(T.length > 1 && /^(\d{1,2}:\d{2}(:\d{2})?|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|-?\d+([.,]\d+)?%?|[|•·]|BPM|rpm)$/i.test(T[T.length - 1])) T.pop();
+    x = T.join(' ').replace(/\s+[|•·]\s+/g, ' ').trim();
+    return x.length >= 2 && /[a-zà-ÿ]/i.test(x) ? { q: x } : null; }
+  function cplPontua(q, it){ const a = splNorm(q).split(' ').filter(w=> w.length > 1), alvo = ' ' + splNorm(it.name + ' ' + (it.artists || []).map(x=> x.name).join(' ')) + ' ';
+    if(!a.length) return 0; return a.filter(w=> alvo.includes(' ' + w + ' ')).length / a.length; }
+  async function cplProcura(ov){
+    const linhas = String(CPL.txt || '').split('\n').map(cplLimpa).filter(Boolean).slice(0, 200);
+    if(!linhas.length){ toast('Escreve, cola ou lê de uma imagem a lista das músicas (uma por linha).'); return; }
+    CPL.R = linhas.map(l=> ({ q: l.q, uri: l.uri || null, op: [], i: 0, st: l.uri ? 'ok' : 'a' })); CPL.criada = null; cplPinta(ov);
+    let k = 0; const um = async ()=>{ while(k < CPL.R.length){ const r = CPL.R[k++]; if(r.uri){ r.op = [{ uri: r.uri, n: r.q, a: '', d: 0 }]; continue; }
+      try{ const busca = async q=>{ const j = await spWeb('/search?' + new URLSearchParams({ q: q.replace(/[-–—"]/g, ' '), type: 'track', limit: '5' }));
+          return ((j && j.tracks && j.tracks.items) || []).filter(Boolean).map(t=> ({ uri: t.uri, n: t.name, a: (t.artists || []).map(x=> x.name).join(', '), d: Math.round((t.duration_ms || 0) / 1000), p: cplPontua(r.q, t) })).sort((x, y)=> y.p - x.p); };
+        let it = await busca(r.q), menos = false;
+        // nada encontrado (ex.: o leitor de imagens trocou letras no artista): tenta sem a última palavra, até 2 vezes
+        for(let w = r.q.split(/\s+/), n = 0; !it.length && n < 2 && w.length > 1; n++){ w = w.slice(0, -1); it = await busca(w.join(' ')); menos = true; }
+        r.op = it; r.st = it.length && it[0].p >= .5 && !menos ? 'ok' : it.length ? 'duv' : 'nao'; r.i = 0; }
+      catch(e){ r.st = 'erro'; r.err = e.message; if(e.code === 'nolink'){ k = CPL.R.length; } }
+      cplPintaRes(ov); } };
+    await Promise.all([um(), um(), um()]); cplPintaRes(ov);
+  }
+  function cplPintaRes(ov){
+    const box = ov.querySelector('.cpl-res'), go = ov.querySelector('[data-c="cria"]'); if(!box) return;
+    const R = CPL.R; if(!R){ box.innerHTML = ''; if(go) go.disabled = true; return; }
+    const ok = R.filter(r=> r.st !== 'nao' && r.st !== 'erro' && r.st !== 'a' && r.st !== 'fora' && r.op.length).length, falta = R.filter(r=> r.st === 'a').length;
+    box.innerHTML = '<p class="qr-d spl-st">' + (falta ? '🔎 A procurar no Spotify… ' + (R.length - falta) + '/' + R.length : '✓ ' + ok + ' de ' + R.length + ' músicas encontradas' + (R.some(r=> r.st === 'duv') ? ' · confirma as marcadas com ⚠' : '')) + '</p>'
+      + '<div class="spl-l">' + R.map((r, i)=>{ const o = r.op[r.i];
+        const sel = r.op.length > 1 && !r.uri ? '<select data-ci="' + i + '">' + r.op.map((x, j)=> '<option value="' + j + '"' + (j === r.i ? ' selected' : '') + '>' + escapeHtml(x.n + ' · ' + x.a + (x.d ? ' (' + fmtTime(x.d) + ')' : '')) + '</option>').join('') + '<option value="-1"' + (r.st === 'fora' ? ' selected' : '') + '>— não pôr esta música —</option></select>' : '';
+        const ic = r.st === 'a' ? '⏳' : r.st === 'ok' ? '✅' : r.st === 'duv' ? '⚠️' : r.st === 'fora' ? '⛔' : '❌';
+        return '<div class="cpl-r"><span>' + ic + '</span><span class="cpl-q" title="' + escA(r.q) + '">' + escapeHtml(r.q) + '</span><span class="cpl-m">' + (r.st === 'a' ? '' : r.st === 'erro' ? '<small>' + escapeHtml(r.err || 'erro') + '</small>' : !r.op.length ? '<small>não encontrei no Spotify — corrige a linha e procura outra vez</small>' : sel || escapeHtml(o.n + (o.a ? ' · ' + o.a : '') + (o.d ? ' (' + fmtTime(o.d) + ')' : ''))) + '</span></div>'; }).join('') + '</div>';
+    if(go){ go.disabled = falta > 0 || !ok; go.textContent = '🟢 Criar a playlist' + (ok ? ' (' + ok + ' músicas)' : ''); }
+  }
+  function cplPinta(ov){
+    const nA = cplDaAula().length, pode = cplPodeCriar();
+    ov.innerHTML = '<div class="qr-box spl-box"><div class="qr-h"><div><b>🟢 Criar uma playlist no Spotify</b><small>A partir de uma lista (imagem ou texto) ou das músicas de uma aula: o PlayRide procura cada música no Spotify e cria a playlist na tua conta</small></div><button type="button" class="qr-x" data-c="x">✕</button></div>'
+      + (!spLigado() ? '<section><p class="spl-pl">O Spotify não está ligado neste PC.</p><button type="button" class="qr-go" data-c="liga">🟢 Ligar o Spotify</button></section>'
+         : !pode ? '<section><p class="spl-pl">⚠ Para criar playlists, o PlayRide precisa de uma autorização nova do Spotify (até agora só podia ler e tocar).</p><button type="button" class="qr-go" data-c="liga">🟢 Autorizar outra vez</button></section>' : '')
+      + '<section><div class="qr-st"><span>1 · AS MÚSICAS <small class="spl-op">uma por linha: título e artista</small></span><span class="cpl-bt"><label class="qr-rt cpl-img">🖼 Ler de uma imagem<input type="file" accept="image/*" multiple hidden data-c="img"></label><button type="button" class="qr-rt" data-c="aula"' + (nA ? '' : ' disabled title="Esta aula ainda não tem músicas"') + '>📋 Desta aula' + (nA ? ' (' + nA + ')' : '') + '</button></span></div>'
+      + '<textarea class="spl-tx cpl-tx" rows="7" spellcheck="false" placeholder="Ex.:\n1. Heaven - R3SPAWN\n2. Sweet Dreams - Martin Trevy\n\nTambém podes colar (Ctrl+V) uma captura de ecrã com a lista">' + escapeHtml(CPL.txt) + '</textarea><p class="qr-d cpl-ocr"></p></section>'
+      + '<section><div class="qr-st"><span>2 · NO SPOTIFY</span><button type="button" class="qr-rt" data-c="procura"' + (spLigado() ? '' : ' disabled') + '>🔎 Procurar no Spotify</button></div><div class="cpl-res"></div></section>'
+      + '<section><div class="qr-st"><span>3 · A PLAYLIST</span></div><div class="cpl-nm"><input type="text" maxlength="100" data-c="nome" value="' + escA(CPL.nome || (current.nome || 'PlayRide ' + new Date().toLocaleDateString('pt-PT').replace(/\//g, '-'))) + '"><label><input type="checkbox" data-c="priv"' + (CPL.priv ? ' checked' : '') + '> privada</label></div>'
+      + (CPL.criada ? '<p class="spl-pl cpl-ok">✅ Criada: <b>' + escapeHtml(CPL.criada.nome) + '</b> (' + CPL.criada.n + ' músicas) · <a href="' + escA(CPL.criada.url) + '" target="_blank" rel="noopener">abrir no Spotify ↗</a> · <button type="button" class="qr-rt" data-c="usar">usar como música desta aula</button></p>' : '') + '</section>'
+      + '<p class="qr-d">Só se guardam as músicas na playlist do Spotify; o PlayRide não guarda os resultados da pesquisa.</p>'
+      + '<div class="qr-bt"><button type="button" data-c="x">Fechar</button><button type="button" class="qr-go" data-c="cria" disabled>🟢 Criar a playlist</button></div></div>';
+    const ta = ov.querySelector('.cpl-tx'); ta.addEventListener('input', ()=>{ CPL.txt = ta.value; });
+    const nm = ov.querySelector('[data-c="nome"]'); nm.addEventListener('input', ()=>{ CPL.nome = nm.value; });
+    const fi = ov.querySelector('[data-c="img"]'); fi.addEventListener('change', ()=>{ if(fi.files.length) cplOcr(ov, [...fi.files]); fi.value = ''; });
+    cplPintaRes(ov);
+  }
+  async function cplOcr(ov, files){
+    const st = ov.querySelector('.cpl-ocr'), ta = ov.querySelector('.cpl-tx'), F = files.filter(f=> f && /^image\//.test(f.type)); if(!F.length) return;
+    try{ st.textContent = 'A preparar o leitor de imagens… (a primeira vez demora uns segundos)'; await loadTess();
+      const w = await Tesseract.createWorker('eng'); let out = [];
+      for(let i = 0; i < F.length; i++){ st.textContent = 'A ler a imagem ' + (i + 1) + ' de ' + F.length + '…';
+        const url = URL.createObjectURL(F[i]), img = await imLoadImg(url);
+        // fundo escuro (ex.: Spotify, Sort Your Music): fica só o texto claro, a preto em fundo branco
+        const c0 = document.createElement('canvas'); c0.width = 40; c0.height = 40; const g0 = c0.getContext('2d'); g0.drawImage(img, 0, 0, 40, 40); const px = g0.getImageData(0, 0, 40, 40).data; let lum = 0; for(let k = 0; k < px.length; k += 4) lum += (px[k] + px[k + 1] + px[k + 2]) / 3; lum /= px.length / 4;
+        const txt = (await w.recognize(imCanvas(img, lum < 110, Math.max(1, Math.min(3, 2200 / img.naturalWidth))))).data.text; URL.revokeObjectURL(url);
+        out = out.concat(txt.split('\n').map(x=> x.trim()).filter(x=> x.length > 2 && /[a-zà-ÿ]{2}/i.test(x))); }
+      await w.terminate();
+      const ign = /^(title|t[ií]tulo|artist|artista|album|álbum|#|added|release|duration|dura[cç][aã]o|bpm|energy|sort your music|faq|logout)\b/i;
+      out = out.filter(x=> !ign.test(x) && !/^(#\s*)?title\s+artist/i.test(x));
+      CPL.txt = (CPL.txt.trim() ? CPL.txt.trim() + '\n' : '') + out.join('\n'); ta.value = CPL.txt; CPL.R = null; cplPintaRes(ov);
+      st.textContent = '✓ ' + out.length + ' linhas lidas. Revê a lista (o leitor de imagens às vezes troca letras) e carrega em 🔎 Procurar no Spotify.';
+    }catch(e){ st.textContent = '⚠ ' + (e.message || e); }
+  }
+  async function cplCria(ov){
+    const U = (CPL.R || []).filter(r=> r.st !== 'fora' && r.op.length && r.st !== 'nao' && r.st !== 'erro').map(r=> r.op[r.i].uri); if(!U.length) return;
+    const nome = String(CPL.nome || ov.querySelector('[data-c="nome"]').value || 'PlayRide').trim().slice(0, 100), go = ov.querySelector('[data-c="cria"]'); go.disabled = true; go.textContent = 'A criar…';
+    try{ const P = await spWeb('/me/playlists', { method: 'POST', body: { name: nome, public: !CPL.priv, description: 'Criada no PlayRide ' + new Date().toLocaleDateString('pt-PT') } });
+      for(let i = 0; i < U.length; i += 100) await spWeb('/playlists/' + encodeURIComponent(P.id) + '/items', { method: 'POST', body: { uris: U.slice(i, i + 100) } });
+      CPL.criada = { id: P.id, nome, n: U.length, url: (P.external_urls && P.external_urls.spotify) || ('https://open.spotify.com/playlist/' + P.id) }; spEu = null;
+      toast('🟢 Playlist "' + nome + '" criada no Spotify com ' + U.length + ' músicas'); cplPinta(ov); const g2 = ov.querySelector('[data-c="cria"]'); if(g2){ g2.disabled = true; g2.textContent = '✅ Criada'; }
+    }catch(e){ go.disabled = false; go.textContent = '🟢 Criar a playlist';
+      if(e.status === 403 || e.status === 401){ if(spTok) spTok.scope = 'playlist-read-private'; toast('⚠ O Spotify não deixou criar a playlist: autoriza outra vez o PlayRide.'); cplPinta(ov); }
+      else toast('⚠ Não consegui criar a playlist: ' + (e.message || e)); }
+  }
+  function cplAbre(){
+    $('cplOv') && $('cplOv').remove(); CPL.criada = null;
+    const ov = document.createElement('div'); ov.id = 'cplOv'; ov.className = 'qr-ov'; cplPinta(ov); document.body.appendChild(ov);
+    ov.addEventListener('click', e=>{
+      if(e.target === ov){ ov.remove(); return; }
+      const b = e.target.closest('[data-c]'); if(!b || b.tagName === 'INPUT' && b.type === 'file') return; const a = b.dataset.c;
+      if(a === 'x') ov.remove();
+      else if(a === 'liga') spLogin();
+      else if(a === 'aula'){ const L = cplDaAula(); CPL.txt = L.join('\n'); ov.querySelector('.cpl-tx').value = CPL.txt; CPL.R = null; cplPintaRes(ov); }
+      else if(a === 'procura'){ CPL.txt = ov.querySelector('.cpl-tx').value; cplProcura(ov); }
+      else if(a === 'cria') cplCria(ov);
+      else if(a === 'priv') CPL.priv = b.checked;
+      else if(a === 'usar' && CPL.criada){ ov.remove(); $('spModal').classList.add('active'); spUsarPlaylist(CPL.criada.id, CPL.criada.nome); } });
+    ov.addEventListener('change', e=>{ const s2 = e.target.closest('[data-ci]'); if(!s2) return; const r = CPL.R[+s2.dataset.ci], v = +s2.value; if(v < 0) r.st = 'fora'; else { r.i = v; r.st = 'ok'; } cplPintaRes(ov); });
+    ov.addEventListener('paste', e=>{ const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x=> /^image\//.test(x.type)); if(f.length){ e.preventDefault(); cplOcr(ov, f); } });
+  }
   async function qrAbre(){
     if($('qrOv')) return; let Q = {}; try{ Q = JSON.parse(localStorage.getItem('prQR') || '{}') || {}; }catch(e){}
     const hoje = new Date(), pt = (()=>{ try{ return paTipo(hoje); }catch(e){ return null; } })(), sugL = modSugL(pt), sug = sugL[0];
@@ -4136,7 +4383,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         + '<div class="qr-tipos">' + TP.map(T=>{ const c = T.c;
           return '<button type="button" class="qr-t' + (Q.g === T.g ? ' on' : '') + '" data-g="' + escA(T.g) + '" style="--c:' + c + '"><span class="qr-tn">' + (sugL.includes(T.g) ? '⭐ ' : '') + (T.tpl ? '🧩 ' : '') + escapeHtml(T.n) + '</span><span class="qr-tt">' + escapeHtml(T.t || '') + '<span class="qr-cf" data-cfg="' + escA(T.g) + '" title="' + (T.tpl ? 'Editar este template' : 'Editar as regras deste tipo') + '">⚙️</span></span><span class="qr-ts">' + escapeHtml(T.s || '') + (T.fixo ? ' · ' + T.fixo : '') + '</span><span class="qr-tf">' + (T.fc ? 'FC ' + escapeHtml(T.fc) + '%' : '') + '<i>' + '★'.repeat(T.e) + '<em>' + '★'.repeat(5 - T.e) + '</em></i></span></button>'; }).join('') + '</div>'
         + (sug ? '<p class="qr-d">⭐ = o que o plano anual tem para hoje (' + escapeHtml(pt.tipo.n) + (sugL.length > 1 ? ': escolhe um dos dois' : '') + ')</p>' : '')
-        + '<div class="qr-bt"><button type="button" data-q="rt" class="qr-rt" title="Editar as regras de cada tipo de treino e criar templates">📐 Regras e templates</button><button type="button" data-q="x">Cancelar</button><button type="button" class="qr-go" data-q="go">⚡ Gerar esta aula</button></div></div>';
+        + '<div class="qr-bt"><button type="button" data-q="rt" class="qr-rt" title="Editar as regras de cada tipo de treino e criar templates">📐 Regras e templates</button><button type="button" data-q="spl" class="qr-rt" title="Cola a tabela do Sort Your Music (BPM, energia…) de uma playlist: cada música passa a ser um bloco">🟢 A partir de uma playlist</button><button type="button" data-q="x">Cancelar</button><button type="button" class="qr-go" data-q="go">⚡ Gerar esta aula</button></div></div>';
       const bu = ov.querySelector('.qr-bu'); bu.oninput = ()=>{ busca = bu.value; const p = bu.selectionStart; pinta(); const b2 = ov.querySelector('.qr-bu'); b2.focus(); try{ b2.setSelectionRange(p, p); }catch(e){} };
       const di = ov.querySelector('[data-dur-in]'); di.onchange = ()=>{ const v = Math.round(+di.value); if(v >= 20 && v <= 180){ Q.dur = v; pinta(); } };
     };
@@ -4148,6 +4395,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       const cf = e.target.closest('[data-cfg]'); if(cf){ e.stopPropagation(); modCfgAbre(cf.dataset.cfg, ()=> pinta()); return; }
       const t = e.target.closest('[data-g]'); if(t){ Q.g = t.dataset.g; pinta(); return; }
       const q = e.target.closest('[data-q]'); if(!q) return; if(q.dataset.q === 'x'){ ov.remove(); return; } if(q.dataset.q === 'rt'){ rtAbre('regras', ()=> pinta()); return; }
+      if(q.dataset.q === 'spl'){ ov.remove(); splAbre(); return; }
       try{ localStorage.setItem('prQR', JSON.stringify(Q)); }catch(err){} ov.remove(); await qrGera(Q);
     });
   }
@@ -12113,7 +12361,7 @@ const SR3 = (()=>{
   // Liga a conta Spotify Premium do professor (PKCE, sem segredo) e comanda o Spotify aberto no PC da projeção:
   // começa a playlist na música e no segundo certos, salta com os blocos e pausa com a aula.
   var SP_CLIENT = '0b04ca629afb456fa2742e909ac43171';
-  var SP_SCOPES = 'user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
+  var SP_SCOPES = 'user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public';   // modify: 🟢 criar playlists (2026-11-29)
   var spTok = null, spEu = null, SP_ULT = null;   // SP_ULT: o que o PlayRide carregou por último no Spotify (música de bloco ou playlist)
   try{ spTok = JSON.parse(localStorage.getItem('prSpTok') || 'null'); }catch(e){}
   function spRedirect(){ return /(^|\.)playride-coach\.(web\.app|firebaseapp\.com)$/.test(location.hostname) ? 'https://playride-coach.web.app/' : location.origin + location.pathname; }
@@ -12129,7 +12377,7 @@ const SR3 = (()=>{
       code_challenge_method:'S256', code_challenge: ch, redirect_uri: spRedirect(), state: st }).toString();
   }
   function spGuardaTok(j){
-    spTok = { acc: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000, refresh: j.refresh_token || (spTok && spTok.refresh) };
+    spTok = { acc: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000, refresh: j.refresh_token || (spTok && spTok.refresh), scope: j.scope || (spTok && spTok.scope) || '' };
     try{ localStorage.setItem('prSpTok', JSON.stringify(spTok)); }catch(e){}
   }
   async function spTokenReq(body){
@@ -12227,10 +12475,11 @@ const SR3 = (()=>{
     }catch(e){ lst.innerHTML = '<p class="sp-load">⚠ ' + escapeHtml(e.message) + '</p>'; }
   }
   $('spModal').addEventListener('click', e=>{
-    if(e.target.id === 'spModal' || e.target.id === 'spFechar'){ $('spModal').classList.remove('active'); return; }
+    if(e.target.id === 'spModal' || e.target.id === 'spFechar'){ $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false; return; }
     if(e.target.id === 'spSair'){ spDesligar(); $('spModal').classList.remove('active'); toast('Spotify desligado deste PC'); renderAudBar(); return; }
     if(e.target.id === 'spLigar'){ spLogin(); return; }
-    const b = e.target.closest('.sp-pl'); if(b && !b.disabled) spUsarPlaylist(b.dataset.id, b.dataset.n);
+    if(e.target.id === 'spNova'){ $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false; cplAbre(); return; }
+    const b = e.target.closest('.sp-pl'); if(b && !b.disabled){ if(SPL_ESCOLHE) splPlaylist(b.dataset.id, b.dataset.n); else spUsarPlaylist(b.dataset.id, b.dataset.n); }
   });
 
   // ---- leitor: comanda o Spotify do PC pela Web API ----
@@ -12279,7 +12528,7 @@ const SR3 = (()=>{
       },
       vol(v){
         const pc = Math.round(v * 100);
-        if(this._vol === pc || performance.now() - this._volAt < 1000) return;
+        if(this._vol === pc || performance.now() - this._volAt < 850) return;   // ~1 pedido por segundo (os fades seguem o acerto de 0,9 s)
         if(this._vol != null && Math.abs(this._vol - pc) < 4 && pc > 0 && pc < 100) return;
         this._vol = pc; this._volAt = performance.now();
         this._cmd('/me/player/volume?volume_percent=' + pc).catch(()=>{});
@@ -12843,8 +13092,9 @@ const SR3 = (()=>{
     return tot > 0 ? Math.max(0, Math.min(1, feito / tot)) : 0; }
   // intensidade pedida pelo bloco (da % FTP): aquecimento ~2–3 · Z2 ~4 · limiar ~7 · VO2/sprint 9–10
   // ⚡ nos blocos duros (≥ 91% FTP) o alvo sobe com a fadiga: o mesmo Z4 pede ~6 no início e ~8 no fim (é a música que tem de "puxar")
+  const EST_EN_MEDIA = 4.5;   // energia pedida pela Z2 e pela Z3 (são iguais — decisão do Mário, 2026-11-29)
   function estAlvoEn(T){ let s = 0; for(const b of (current.blocos || [])){ const d = blockDurationSec(b); if(T < s + d){ const f = +b.ftp || 0; if(!f) return null;
-      let a = estZonaMus(b) >= 4 ? 8 + 1.6 * estFadiga(s + d / 2) : (f - 30) / 9.5;   // 💪 Z4–Z7: sem distinção entre zonas, música forte (8 no início → 9,6 no fim da aula)
+      const zm = estZonaMus(b); let a = zm >= 4 ? 8 + 1.6 * estFadiga(s + d / 2) : zm >= 2 ? EST_EN_MEDIA : (f - 30) / 9.5;   // 💪 Z4–Z7: música forte (8 no início → 9,6 no fim) · Z2 e Z3: a mesma energia média · Z1: calma
       return Math.max(1, Math.min(10, Math.round(a * 10) / 10)); } s += d; } return null; }
   const EST_ENC = ['', '#3b6fd9', '#3f8fe0', '#3fb4d9', '#3fd0a6', '#5fd068', '#a8d04a', '#e0c44a', '#f0954a', '#f0664a', '#e8384f'];
   function estEnTag(e, alvo){ if(e == null) return '<small style="color:#5c6470">—</small>'; const d = alvo != null ? e - alvo : 0; return '<b class="est-en" style="background:' + EST_ENC[e] + '" title="Energia ' + e + '/10' + (alvo != null ? ' · o bloco pede ' + String(alvo).replace('.', ',') : '') + '">⚡' + e + '</b>' + (alvo != null && Math.abs(d) >= 2 ? '<small class="mau"> ' + (d > 0 ? '▲' : '▼') + '</small>' : ''); }
@@ -13174,7 +13424,7 @@ const SR3 = (()=>{
   const EST_MOM_N = { aq: 'aquecimento', plano: 'plano', subida: 'subida', rec: 'recuperação', sprint: 'sprint', forte: 'intervalo forte', calma: 'retorno à calma' };
   function estMomentos(){ const BL = current.blocos || [], R = []; let s = 0, trab = false;
     BL.forEach(b=>{ const d = blockDurationSec(b), nome = String(b.nome || ''), tec = String(b.tecnica || ''), f = +b.ftp || 0, seg = b.tipo === 'seg';
-      const en = !f ? null : Math.max(1, Math.min(10, (f - 30) / 9.5)); let r = 'plano';
+      const zmb = estZonaMus(b), en = !f ? null : zmb >= 4 ? 8 : zmb >= 2 ? EST_EN_MEDIA : Math.max(1, Math.min(10, (f - 30) / 9.5)); let r = 'plano';
       if(seg || b.tipo === 'cool' || /retorno|calma|along/i.test(nome)) r = 'calma';   // divisão do bloco = recuperação ativa: música calma
       else if(/aquec/i.test(nome) || (!trab && f && f < 66)) r = 'aq';
       else if(estZonaMus(b) >= 4) r = 'forte';   // 💪 Z4, Z5, Z6 e Z7 são todos "forte" (sem distinção entre zonas)
@@ -14979,12 +15229,14 @@ const SR3 = (()=>{
     const ms = ()=> Math.max(0, Math.round(P.pos() * 1000));
     P.seek = function(s){ const tocava = this._tocar; this._pos = s; this._at = performance.now(); this._tocar = true;
       this._prepara().then(async ()=>{
-        if(SP_ULT !== m.uri){ SP_ULT = m.uri; await this._cmd('/me/player/play', { uris: [m.uri], position_ms: ms() });
+        if(SP_ULT !== m.uri){ SP_ULT = m.uri; this._carr = performance.now(); await this._cmd('/me/player/play', { uris: [m.uri], position_ms: ms() });
           setTimeout(()=>{ if(this._tocar && SP_ULT === m.uri) this._cmd('/me/player/seek?position_ms=' + ms()).catch(()=>{}); }, 1200); }   // garante o segundo certo
         else { await this._cmd('/me/player/seek?position_ms=' + ms()); if(!tocava) await this._cmd('/me/player/play'); }
       }).catch(()=>{ this._tocar = false; SP_ULT = null; }); };
     const acerta0 = P._acerta;
-    P._acerta = async function(){ try{ const st = await spWeb('/me/player'); if(st && st.item && st.item.uri !== m.uri) SP_ULT = st.item.uri; }catch(e){} return acerta0.call(this); };   // outra música no Spotify: volta a carregar esta
+    P._poll = performance.now();   // o 1.º acerto só 5 s depois de carregar (antes disso o Spotify ainda pode estar na música anterior)
+    P._acerta = async function(){ if(performance.now() - (this._carr || 0) < 4000) return;
+      try{ const st = await spWeb('/me/player'); if(st && st.item && st.item.uri !== m.uri && performance.now() - (this._carr || 0) > 4000) SP_ULT = st.item.uri; }catch(e){} return acerta0.call(this); };   // outra música no Spotify: volta a carregar esta
     return P;
   }
   async function bmCria(m){
@@ -15013,8 +15265,11 @@ const SR3 = (()=>{
     if(BM.key !== A.k){ if(BM.P){ try{ BM.P.pause(); }catch(e){} } bmEnsure(A.m).then(ok=>{ if(ok && playing) bmSync(typeof elapsedNow === 'function' && livePlaying ? elapsedNow() : T, playing, true); }); return true; }
     const P = BM.P; if(!P) return true;
     let vol = A.m.vol != null ? A.m.vol : (current.audio && current.audio.vol != null ? current.audio.vol : .8);
-    if(A.desde < 1.5 && P.tipo !== 'spapi') vol *= Math.max(.15, A.desde / 1.5);   // no Spotify o volume só muda 1×/s: sem fade de entrada (começava quase sem som)
-    if(A.fimEm < 1.2) vol *= Math.max(0, A.fimEm / 1.2);
+    // transição entre músicas de blocos: o Spotify só toca uma música de cada vez (não há crossfade) e o volume só muda 1×/s,
+    // por isso no Spotify a saída é de 4 s (80 → 60 → 40 → 20 %) e a entrada de 3 s (começa a ~25 % e sobe); nos ficheiros fica 1,5 s / 1,2 s
+    const sp = P.tipo === 'spapi', fIn = sp ? 3 : 1.5, fOut = sp ? 4 : 1.2;
+    if(A.desde < fIn) vol *= Math.max(sp ? .25 : .15, A.desde / fIn);
+    if(A.fimEm < fOut) vol *= Math.max(sp ? .2 : 0, A.fimEm / fOut);
     if(A.m.dur && A.m.dur - A.pos < 3) vol *= Math.max(0, (A.m.dur - A.pos) / 3);
     const tot = audTot(); if(tot - T < 6) vol *= Math.max(0, (tot - T) / 6);
     P.vol(Math.max(0, Math.min(1, vol)));
@@ -15206,6 +15461,7 @@ const SR3 = (()=>{
     if(!a || audEscolha){
       let h = '' + (mixAtivo() ? '<span class="aud-note">🎛️ A aula usa a mistura do Estúdio (' + current.mix.itens.length + ' músicas)</span>' : '') + '<button class="aud-add" id="audAdd">📁 Ficheiro do dispositivo</button>' +
         '<button class="aud-add sp-add" id="audSpBtn">🟢 Playlist da minha conta Spotify</button>' +
+        '<button class="aud-add sp-add" id="audSpNova" title="Procura no Spotify as músicas de uma lista (imagem ou texto) ou desta aula e cria a playlist na tua conta">🟢 Criar playlist no Spotify</button>' +
         '<button class="aud-add" id="audLinkBtn">🔗 Link: OneDrive · Dropbox · Google Drive · SoundCloud · Spotify</button>' +
         (a ? '<button class="ghost" id="audCancel">cancelar</button>' : '');
       if(audLinkAberto) h += '<span class="aud-link"><input type="url" id="audLinkIn" placeholder="Cola aqui o link de partilha (ficheiro de áudio ou playlist)"><button class="primary" id="audLinkOk">Usar</button></span>';
@@ -15324,6 +15580,7 @@ const SR3 = (()=>{
     if(b.id === 'audAdd'){ audEscolheFich().then(r=>{ if(r) audPick(r.f, r.h); else if(r === null) $('audFile').click(); }); return; }
     if(b.id === 'audPerm'){ (async ()=>{ const a = audInfo(), r = a && await audGet(a.key); if(r && r.h && await estPerm(r.h, true)){ audPKey = null; await audEnsure(); toast('🔓 Música autorizada'); } else toast('Sem autorização para ler a música.'); })(); return; }
     if(b.id === 'audSpBtn'){ spEscolherPlaylist(); return; }
+    if(b.id === 'audSpNova'){ cplAbre(); return; }
     if(b.id === 'audSpLig'){ spLogin(); return; }
     if(b.id === 'audLinkBtn'){ audLinkAberto = !audLinkAberto; renderAudBar(); return; }
     if(b.id === 'audLinkOk'){ const i = $('audLinkIn'); if(i && i.value.trim()) audUsarLink(i.value); return; }
