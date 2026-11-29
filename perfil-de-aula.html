@@ -12695,6 +12695,17 @@ const SR3 = (()=>{
   function audSpLista(a){ return audSrc(a) === 'spotify' && a.tipo !== 'track' && a.tipo !== 'episode'; }
   function audRate(){ const a = audInfo(), t = audTot(), d = audDurEf(a); return a && a.modo === 'esticar' && d && t > 0 ? d / t : 1; }
   // tempo do treino (s) → tempo da música (s), ou null se nesse momento não há música
+  // ⇆ cada bloco passa a durar uma música da playlist (pela ordem), menos a sobreposição da transição gradual
+  function audAlinha(){
+    const a = audInfo(), F = a && a.faixas; if(!F || !F.length) return; const B = current.blocos, n = Math.min(B.length, F.length), XF = spXf();
+    if(!confirm('Acertar os blocos às músicas da playlist?\n\nOs ' + n + ' primeiros blocos passam a durar uma música cada, pela ordem' + (XF ? ' (menos ' + XF + ' s da transição gradual)' : '') + '.'
+      + (B.length > F.length ? '\nOs últimos ' + (B.length - F.length) + ' blocos ficam como estão (a playlist acaba antes).' : B.length < F.length ? '\nAs últimas ' + (F.length - B.length) + ' músicas ficam de fora (a aula acaba antes).' : '')
+      + '\n\nA zona e a cadência de cada bloco não mudam. Dá para desfazer (Ctrl+Z).')) return;
+    pushUndo();
+    for(let i = 0; i < n; i++){ const d = Math.max(10, Math.round(F[i].d - (i < F.length - 1 ? Math.min(XF, F[i].d / 2) : 0))); B[i].min = Math.floor(d / 60); B[i].sec = d % 60; }
+    if(a.off) a.off = 0;   // a playlist começa com a aula
+    renderEditor(); toast('⇆ ' + n + ' blocos acertados às músicas · Ctrl+Z para desfazer');
+  }
   function audDurEf(a){ if(!a || !a.dur) return a && a.dur; const n = a.src === 'spapi' && a.faixas ? a.faixas.length : 0; return n > 1 ? Math.max(1, a.dur - (n - 1) * spXf()) : a.dur; }   // playlist do Spotify com crossfade: mais curta
   function audMap(T){
     const a0 = audInfo(); if(!a0) return null; const a = Object.assign({}, a0, { dur: audDurEf(a0) });
@@ -15626,6 +15637,7 @@ const SR3 = (()=>{
         h += '<span class="aud-off" title="Quando a música começa (podes arrastar a onda)">início <button class="ghost" data-off="-5">−5s</button><span>' + (o < 0 ? '−' : '') + fmtTime(Math.abs(Math.round(o))) + '</span><button class="ghost" data-off="5">+5s</button></span>';
       }
       if(src !== 'spotify') h += '<label title="Volume">🔊 <input type="range" id="audVol" min="0" max="1" step="0.05" value="' + (a.vol == null ? 0.8 : a.vol) + '"></label>';
+      if(audSrc(a) === 'spapi' && a.faixas && a.faixas.length > 1) h += '<button class="ghost" id="audAlinha" title="Cada bloco passa a durar uma música da playlist, pela ordem (menos a transição gradual): os blocos mudam quando muda a música">⇆ Acertar os blocos às músicas</button>';
       h += '<button class="ghost" id="audTrocar" title="Trocar a música">↺ Trocar</button><button class="ghost" id="audDel" title="Tirar a música">✕</button>';
     }
     if(mixAtivo()) h += '<span class="aud-note warn">🎛️ A mistura do Estúdio (' + current.mix.itens.length + ' músicas) toca em vez desta faixa</span>';
@@ -15676,12 +15688,14 @@ const SR3 = (()=>{
     g.globalAlpha = 1;
     if(audSrc(a) === 'spapi' && a.faixas && a.faixas.length){   // músicas da playlist encaixadas nos blocos
       g.font = '600 ' + Math.round(11 * dpr) + 'px Inter, sans-serif'; g.textBaseline = 'top';
-      const reps = a.modo === 'repetir' ? Math.ceil(Math.max(0, tot - (a.off || 0)) / (a.dur || 1)) : 1;
+      const dEf = audDurEf(a) || a.dur || 1, XF = spXf(), nF = a.faixas.length;   // 🔀 com a transição do Spotify, cada música começa N s antes do fim da anterior
+      const reps = a.modo === 'repetir' ? Math.ceil(Math.max(0, tot - (a.off || 0)) / dEf) : 1;
       for(let r = 0; r < reps; r++){
-        let c = (a.off || 0) + r * a.dur;
+        let c = (a.off || 0) + r * dEf;
         a.faixas.forEach((f, k)=>{
-          const x0 = Math.round(c * pps * dpr), x1 = Math.round((c + f.d) * pps * dpr);
-          c += f.d;
+          const passo = f.d - (k < nF - 1 ? Math.min(XF, f.d / 2) : 0);
+          const x0 = Math.round(c * pps * dpr), x1 = Math.round((c + passo) * pps * dpr);
+          c += passo;
           if(x0 > W) return;
           g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(x0, 0, Math.max(1, Math.round(dpr)), cv.height);
           const w = x1 - x0 - 8 * dpr; if(w < 30 * dpr) return;
@@ -15692,7 +15706,7 @@ const SR3 = (()=>{
         });
       }
     }
-    if(tot > 0 && a.modo === 'cortar' && a.dur && (a.off || 0) + a.dur > tot){   // linha do fim do treino
+    if(tot > 0 && a.modo === 'cortar' && a.dur && (a.off || 0) + (audDurEf(a) || a.dur) > tot){   // linha do fim do treino
       g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(Math.round(tot * pps * dpr) - 1, 0, 2, cv.height);
     }
   }
@@ -15722,6 +15736,7 @@ const SR3 = (()=>{
     if(b.id === 'audPerm'){ (async ()=>{ const a = audInfo(), r = a && await audGet(a.key); if(r && r.h && await estPerm(r.h, true)){ audPKey = null; await audEnsure(); toast('🔓 Música autorizada'); } else toast('Sem autorização para ler a música.'); })(); return; }
     if(b.id === 'audSpBtn'){ spEscolherPlaylist(); return; }
     if(b.id === 'audSpNova'){ cplAbre(); return; }
+    if(b.id === 'audAlinha'){ audAlinha(); return; }
     if(b.id === 'audSpLig'){ spLogin(); return; }
     if(b.id === 'audLinkBtn'){ audLinkAberto = !audLinkAberto; renderAudBar(); return; }
     if(b.id === 'audLinkOk'){ const i = $('audLinkIn'); if(i && i.value.trim()) audUsarLink(i.value); return; }
