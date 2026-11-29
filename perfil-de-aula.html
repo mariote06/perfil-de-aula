@@ -3556,8 +3556,11 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const mR = modoAtual() === 'fc' ? 'fc' : 'ftp';
     $('fRange').textContent = ZONE_RANGE[mR][zoneIdx(b.ftp, mR)] || '—';
     // ⏱ tempo da zona: avisa se o bloco passa do máximo ou fica abaixo do mínimo da sua zona
-    { const av = $('fZtAv'), zN = b.tipo ? 0 : (mR === 'fc' ? FTP_DE_FC[zoneIdx(b.ftp, 'fc')] : zoneIdx(b.ftp, 'ftp')) + 1, d = blockDurationSec(b), er = zN && zonaTempoErro(zN, d);
-      if(av){ av.hidden = !er; av.textContent = er ? '⏱ Na Z' + zN + ' cada bloco dura ' + zonaTempoTxt(zN) + ': este tem ' + fmtTime(d) + (er === 'max' ? ' (demasiado longo)' : ' (demasiado curto)') + '.' : ''; } }
+    { const zDe = x=> !x || x.tipo ? 0 : (mR === 'fc' ? FTP_DE_FC[zoneIdx(x.ftp, 'fc')] : zoneIdx(x.ftp, 'ftp')) + 1, BL = current.blocos, i0 = BL.indexOf(b), av = $('fZtAv'), zN = zDe(b), d = blockDurationSec(b);
+      // tempo seguido na zona: junta os blocos vizinhos da mesma zona
+      let a = i0, z2 = i0; while(a > 0 && zDe(BL[a - 1]) === zN) a--; while(z2 < BL.length - 1 && zDe(BL[z2 + 1]) === zN) z2++;
+      const seg = BL.slice(a, z2 + 1).reduce((s2, x)=> s2 + blockDurationSec(x), 0), er = zN && (zonaTempoErro(zN, seg) === 'max' ? 'max' : zonaTempoErro(zN, d) === 'min' ? 'min' : null);
+      if(av){ av.hidden = !er; av.textContent = !er ? '' : er === 'max' ? '⏱ Na Z' + zN + ' o máximo seguido é ' + zonaTempoTxt(zN).replace('até ', '').replace(/^.* a /, '') + ': ' + (z2 > a ? 'estes ' + (z2 - a + 1) + ' blocos seguidos têm ' : 'este bloco tem ') + fmtTime(seg) + ' (demasiado longo).' : '⏱ Na Z' + zN + ' cada bloco dura ' + zonaTempoTxt(zN) + ': este tem ' + fmtTime(d) + ' (demasiado curto).'; } }
     feelAlinha();
   }
   // o texto da zona sobe para a altura do seletor da zona (Z3 Tempo…), encostado à esquerda dele — só se essa faixa estiver livre
@@ -3959,13 +3962,21 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   function zonaTempoErro(z, s){ const L = ZONA_TEMPO[z]; if(!L || !(s > 0)) return null; if(L.max && s > L.max) return 'max'; if(L.min && s < L.min) return 'min'; return null; }
   function zonaTempoTxt(z){ const L = ZONA_TEMPO[z], f = v=> v < 60 ? v + ' s' : (v % 60 ? fmtTime(v) : v / 60 + ' min'); if(!L) return ''; return L.min ? f(L.min) + ' a ' + f(L.max) : 'até ' + f(L.max); }
   // aulas geradas: nenhum bloco passa dos limites da sua zona; o tempo a mais vai para o bloco calmo ao lado (ou para um bloco novo na zona baixa)
-  function zonaTempoAjusta(I, zBaixa){
+  function zonaTempoAjusta(I, zBaixa, zonasTipo){
     for(let i = 0; i < I.length; i++){ const x = I[i]; if(x.k === 'aq' || x.k === 'cool' || x.k === 'rec') continue; const L = ZONA_TEMPO[x.z]; if(!L) continue;
       if(L.min && x.s < L.min) x.s = L.min;
       if(L.max && x.s > L.max){ let mais = x.s - L.max; x.s = L.max; if(x.s < 60) x.curto = true;
         const livre = y=> y && y.k !== 'aq' && y.k !== 'cool' && !y.curto && !ZONA_TEMPO[y.z];
         const v = livre(I[i + 1]) ? I[i + 1] : livre(I[i - 1]) ? I[i - 1] : null;
         if(v) v.s += mais; else { if(mais < 60 && L.max >= 120){ x.s -= 60 - mais; mais = 60; } I.splice(i + 1, 0, { n: 'Z' + zBaixa + ' · rolar', s: mais, z: zBaixa, k: zBaixa === 1 ? 'rec' : 'trab', sub: .1, subida: x.subida, curto: mais < 60 }); i++; } } }
+    // tempo SEGUIDO na mesma zona (blocos de Z4 uns atrás dos outros contam juntos): o bloco que passa do máximo desce para a zona abaixo que o tipo usa
+    for(let volta = 0; volta < 4; volta++){ let mudou = false, zr = 0, tr = 0;
+      for(let i = 0; i < I.length; i++){ const x = I[i]; if(x.k === 'aq' || x.k === 'cool'){ zr = 0; tr = 0; continue; }
+        if(x.z !== zr){ zr = x.z; tr = 0; } const L = ZONA_TEMPO[x.z];
+        if(L && L.max && tr + x.s > L.max && tr > 0){ const nz = (zonasTipo || []).filter(z=> z < x.z && z >= 2).sort((a, b)=> b - a)[0] || Math.max(zBaixa, Math.min(3, x.z - 1));
+          x.n = String(x.n).replace('Z' + x.z, 'Z' + nz); x.z = nz; zr = nz; tr = x.s; mudou = true; continue; }
+        tr += x.s; }
+      if(!mudou) break; }
     return I;
   }
   const MOD_ZR = [[45,55],[58,72],[77,88],[92,103],[107,118],[122,145],[152,170]];   // %FTP que se usa dentro de cada zona (Z1..Z7)
@@ -4091,7 +4102,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         if(E > 3 ? alvo <= x.z : alvo >= x.z) return;   // o esforço só puxa para cima (4–5★) ou para baixo (1–2★)
         const n = Zp.reduce((b, z)=> Math.abs(z - alvo) < Math.abs(b - alvo) || (Math.abs(z - alvo) === Math.abs(b - alvo) && (E > 3 ? z > b : z < b)) ? z : b, Zp[0]);
         if(E > 3 ? n > x.z : n < x.z){ x.n = String(x.n).replace('Z' + x.z, 'Z' + n); x.z = n; } }); }
-    zonaTempoAjusta(I, ((R.z || []).filter(z=> z >= 1 && z <= 3).sort((a, b)=> a - b)[0]) || 1);   // ⏱ limites de tempo por zona (também depois das ★)
+    zonaTempoAjusta(I, ((R.z || []).filter(z=> z >= 1 && z <= 3).sort((a, b)=> a - b)[0]) || 1, R.z || []);   // ⏱ limites de tempo por zona (também depois das ★)
     const uma = (a, b, neutro)=>{ a = Math.round(a / 5) * 5; b = Math.round(b / 5) * 5; if(b <= a) return a; const n = (b - a) / 5; return a + 5 * Math.min(n, Math.floor((neutro ? Math.random() : vies(Math.random())) * (n + 1))); };   // uma só cadência por bloco (de 5 em 5), puxada pelo esforço
     return I.map(x=>{
       let p, tec = 'Plano Sentado', cad, nome = x.n;
@@ -4248,7 +4259,12 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       const tN = f ? f.n : r.t, aN = f ? f.a : r.a;   // com a playlist ligada mostra o nome verdadeiro (o da imagem pode vir com letras trocadas)
       if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (tN + (aN ? ' · ' + aN : '')).slice(0, 60), dur: f.d, ini: 0 };
       b._spl = { t: tN, a: aN, bpm: r.bpm, en: r.en, f: !!f };   // só para a pré-visualização (sai antes de criar a aula)
-      return b; });
+      return b; })
+      .reduce((A, b)=>{   // ⏱ tempo SEGUIDO na mesma zona: a música que passa do máximo (Z4 8 min, Z5 3 min) desce para a zona média do tipo (Z3)
+        const ant = A.run || { z: -1, t: 0 }, zi = b.tipo ? -1 : zoneIdx(b.ftp, 'ftp'), d = blockDurationSec(b), L = zi >= 0 ? ZONA_TEMPO[zi + 1] : null;
+        if(L && L.max && ant.z === zi && ant.t + d > L.max){ const nz = Math.max(0, Math.min(zi - 1, splZona(50, SPL.g))); b.ftp = ZONE_DEFAULTS.ftp[nz].ftp; A.run = { z: nz, t: d }; }
+        else A.run = ant.z === zi ? { z: zi, t: ant.t + d } : { z: zi, t: d };
+        A.L.push(b); return A; }, { L: [], run: null }).L;
   }
   function splAbre(){
     $('splOv') && $('splOv').remove();
