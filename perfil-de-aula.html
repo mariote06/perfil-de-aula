@@ -327,6 +327,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .bm{display:flex;justify-content:center;width:100%}
 /* 🎵 música do bloco: primeira coluna (à esquerda) da linha do bloco — título em cima, botões por baixo */
 .ed-info .bm-row{max-width:360px}.ed-info .bm-row .bm-off{flex-direction:column;align-items:stretch;gap:4px}.ed-info .bm-row .bm-b{white-space:nowrap;padding:4px 10px;font-size:12px}   /* um botão por cima do outro */.ed-info .bm-row .bm-on{max-width:360px}
+.bm-multi{align-items:center;gap:6px}.bm-b.bm-tiraS{color:#FFB4A8;border-color:#5a3434}.bm-b.bm-tiraS:hover{border-color:#FF6B5B;background:rgba(255,107,91,.1)}
 .bm-b.bm-sp{border-color:#1DB954;color:#1ED760}.bm-b.bm-sp:hover{background:rgba(29,185,84,.12);border-color:#1ED760}
 @media (min-width:901px) and (max-width:1500px){ .ed-info{gap:10px 16px} }.bm-on,.bm-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
 .bm-b,.bm-ini button{background:var(--surface-2,#1b2230);border:1px solid var(--border,#2a3240);color:var(--text,#E8ECF2);border-radius:8px;padding:6px 10px;font:600 13px Inter,sans-serif;cursor:pointer}
@@ -1103,7 +1104,7 @@ html.fs-on .live-head .fs-btn{display:none;}
   .cpl-q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9c3d8}.cpl-m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpl-m small{color:#8a93a3}
   .cpl-m select{width:100%;background:#0f1320;color:#e8ecf4;border:1px solid #2c3550;border-radius:7px;padding:3px 6px;font-size:12px}
   .cpl-nm{display:flex;gap:12px;align-items:center}.cpl-nm input[type=text]{flex:1;background:#0f1320;border:1px solid #2c3550;border-radius:9px;color:#fff;padding:8px 10px;font:600 14px Inter,sans-serif}.cpl-nm label{font-size:13px;color:#b9c3d8;white-space:nowrap}
-  .cpl-ok{margin-top:10px}.cpl-ok a{color:#1ED760}
+  .cpl-ok{margin-top:10px}.spl-tira{color:#FFB4A8}.spl-tira:hover{border-color:#FF6B5B}.cpl-ok a{color:#1ED760}
   .rt-ov{z-index:9750}.rt-ov .qr-box{width:min(920px,100%)}
   .ze{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ze-t{background:#141619;border:1px solid #2C3038;border-radius:12px;padding:10px 12px}.ze-t h4{margin:0 0 8px;font:700 13.5px Inter,sans-serif;color:#E6E7EA}
@@ -1834,6 +1835,17 @@ body.sr-full-on #liveOverlay #srBox,body.sr-full-on #liveOverlay #srBox *{visibi
 .aud-ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;display:none;pointer-events:none;}
 .ed-audio{margin:4px 0 6px 30px;}
 .aud-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
+.aud-trans{display:flex;align-items:center;gap:14px;margin-top:10px;padding:8px 12px;border:1px solid #23262d;border-radius:12px;background:#121417;max-width:760px}
+.aud-trans .tr-l{flex:0 0 auto;color:#E6E7EA;font-size:13px;font-weight:600;display:flex;flex-direction:column}.aud-trans .tr-l small{color:#8a93a3;font-weight:400;font-size:11px}
+.aud-trans input[type=range]{flex:1;min-width:120px;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,0%),#4d4d4d var(--p,0%));cursor:pointer}
+.aud-trans input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}.aud-trans input[type=range]:hover::-webkit-slider-thumb{opacity:1}
+.aud-trans input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+.aud-trans.off input[type=range]{opacity:.4;cursor:default}
+.aud-trans b{min-width:34px;color:#b3b3b3;font-weight:500;font-size:13px;text-align:right}
+.tr-sw{position:relative;width:40px;height:24px;flex:none;cursor:pointer}.tr-sw input{opacity:0;width:0;height:0;position:absolute}
+.tr-sw i{position:absolute;inset:0;border-radius:12px;background:#727272;transition:background .15s}.tr-sw i::after{content:'';position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:#000;transition:transform .15s}
+.tr-sw input:checked + i{background:#1ED760}.tr-sw input:checked + i::after{transform:translateX(16px)}
+@media (max-width:700px){ .aud-trans{flex-wrap:wrap} .aud-trans .tr-l{flex:1 1 100%} }
 .aud-bar button{padding:6px 10px;font-size:12.5px;}
 .aud-bar .aud-add{background:transparent;border:1px dashed #3A4353;color:var(--muted);}
 .aud-bar .aud-add:hover{border-color:var(--accent);color:#fff;}
@@ -2430,6 +2442,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     <div class="ed-audio" id="edAudio">
       <input type="file" id="audFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg" hidden>
       <div class="aud-bar" id="audBar"></div>
+      <div class="aud-trans" id="audTrans"></div>
     </div>
     </div>
     <div class="ed-empty" id="edEmpty">Ainda não há intervalos. Carrega numa cor em "adicionar intervalo" para começar, por exemplo pelo azul para o aquecimento.</div>
@@ -4280,7 +4293,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       if(go) go.disabled = !B.length; };
     const pinta = ()=>{
       ov.innerHTML = '<div class="qr-box spl-box"><div class="qr-h"><div><b>🟢 Aula a partir de uma playlist</b><small>Cada música passa a ser um bloco: zona pela energia, cadência pelo BPM (pedalar no tempo da música)</small></div><button type="button" class="qr-x" data-s="x">✕</button></div>'
-        + '<section><div class="qr-st"><span>1 · PLAYLIST DO SPOTIFY <small class="spl-op">opcional — liga a música de cada bloco</small></span>' + (SPL.pl ? '<button type="button" class="qr-rt" data-s="pl">trocar</button>' : '') + '</div>'
+        + '<section><div class="qr-st"><span>1 · PLAYLIST DO SPOTIFY <small class="spl-op">opcional — liga a música de cada bloco</small></span>' + (SPL.pl ? '<span class="cpl-bt"><button type="button" class="qr-rt" data-s="pl">trocar</button><button type="button" class="qr-rt spl-tira" data-s="tira" title="Tirar esta playlist (os blocos ficam sem música do Spotify; a playlist continua no Spotify)">✕ tirar</button></span>' : '') + '</div>'
         + (SPL.pl ? '<p class="spl-pl">🟢 <b>' + escapeHtml(SPL.pl.nome) + '</b> · ' + SPL.pl.faixas.length + ' músicas</p>' : '<button type="button" class="qr-rt" data-s="pl">' + (spLigado() ? '🟢 Escolher a playlist' : '🟢 Ligar o Spotify e escolher a playlist') + '</button>' + (spLigado() ? '' : '<p class="qr-d">Liga o Spotify antes de colar a tabela (a página vai ao Spotify e volta).</p>')) + '</section>'
         + '<section><div class="qr-st"><span>2 · TIPO DE AULA <small class="spl-op">a energia diz o nível (calma · média · forte); o tipo escolhe a zona</small></span></div><div class="qr-chips">'
         + QR_TIPOS.map(T=> '<button type="button" class="qr-ch' + (SPL.g === T.g ? ' on' : '') + '" data-spg="' + escA(T.g) + '">' + escapeHtml(T.n) + ' <small>' + splZonasTipo(T.g).filter(z=> z > 1 || !SPL_PF[T.g]).map(z=> 'Z' + z).join(' ') + '</small></button>').join('') + '</div></section>'
@@ -4305,6 +4318,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       const b = e.target.closest('[data-s]'); if(!b) return; const a = b.dataset.s;
       if(a === 'x'){ ov.remove(); return; }
       if(a === 'sym'){ window.open('https://sortyourmusic.playlistmachinery.com/', '_blank', 'noopener'); return; }
+      if(a === 'tira'){ SPL.pl = null; pinta(); return; }   // tira a playlist escolhida (a tabela colada fica)
       if(a === 'pl'){ if(!spLigado()){ spLogin(); return; } SPL_ESCOLHE = true; $('spModal').style.zIndex = 9800; spEscolherPlaylist(); return; }
       if(a === 'go') splCria(); });
   }
@@ -15362,11 +15376,11 @@ const SR3 = (()=>{
     if(BM.key !== A.k){ if(BM.P){ try{ BM.P.pause(); }catch(e){} } bmEnsure(A.m).then(ok=>{ if(ok && playing) bmSync(typeof elapsedNow === 'function' && livePlaying ? elapsedNow() : T, playing, true); }); return true; }
     const P = BM.P; if(!P) return true;
     let vol = A.m.vol != null ? A.m.vol : (current.audio && current.audio.vol != null ? current.audio.vol : .8);
-    // transição entre músicas de blocos: o Spotify só toca uma música de cada vez (não há crossfade) e o volume só muda 1×/s,
-    // por isso no Spotify a saída é de 4 s (80 → 60 → 40 → 20 %) e a entrada de 3 s (começa a ~25 % e sobe); nos ficheiros fica 1,5 s / 1,2 s
-    const sp = P.tipo === 'spapi', fIn = sp ? 3 : 1.5, fOut = sp ? 4 : 1.2;
-    if(A.desde < fIn) vol *= Math.max(sp ? .25 : .15, A.desde / fIn);
-    if(A.fimEm < fOut) vol *= Math.max(sp ? .2 : 0, A.fimEm / fOut);
+    // 🔀 "Transição gradual entre músicas" (como no Spotify: ligada/desligada e 0–12 s): a música que sai desce nos últimos N s e a seguinte sobe nos primeiros N s.
+    // O Spotify só toca uma música de cada vez (não sobrepõe) e o volume só muda ~1×/s; desligada = troca seca.
+    const sp = P.tipo === 'spapi', TS = TRANS.on ? TRANS.s : 0;
+    if(TS > 0 && A.desde < TS) vol *= Math.max(sp ? .25 : .15, A.desde / TS);
+    if(TS > 0 && A.fimEm < TS) vol *= Math.max(sp ? .2 : 0, A.fimEm / TS);
     if(A.m.dur && A.m.dur - A.pos < 3) vol *= Math.max(0, (A.m.dur - A.pos) / 3);
     const tot = audTot(); if(tot - T < 6) vol *= Math.max(0, (tot - T) / 6);
     P.vol(Math.max(0, Math.min(1, vol)));
@@ -15386,9 +15400,25 @@ const SR3 = (()=>{
       (current.blocos || []).forEach(x=>{ const q = bmMusDe(x); if(q && q.src === 'sptrack' && q.uri === m.uri){ q.nome = (j.name || 'Música') + (j.artists && j.artists[0] ? ' · ' + j.artists[0].name : ''); q.dur = Math.round((j.duration_ms || 0) / 100) / 10; } });
       persist(); if(selected() === b) bmPinta(b); }).catch(()=>{ delete BM_INFO[m.uri]; });
   }
+  // 🔀 Transição gradual entre músicas (igual à do Spotify; guardada na conta: profiles/<uid>/trans). O Spotify não deixa ler nem mudar a dele.
+  let TRANS = { on: true, s: 4 }; try{ const t = JSON.parse(localStorage.getItem('prTrans') || 'null'); if(t && typeof t.s === 'number') TRANS = { on: t.on !== false, s: Math.max(0, Math.min(12, Math.round(t.s))) }; }catch(e){}
+  function transGuarda(){ try{ localStorage.setItem('prTrans', JSON.stringify(TRANS)); }catch(e){} if(fbDb && userUid) fbDb.ref('profiles/' + userUid + '/trans').set(TRANS).catch(()=>{}); }
+  function transPinta(){ const el = $('audTrans'); if(!el) return;
+    el.innerHTML = '<span class="tr-l">Transição gradual entre músicas<small>a música que sai desce e a seguinte entra a subir (blocos com música)</small></span>'
+      + '<input type="range" min="0" max="12" step="1" id="audTrS" value="' + TRANS.s + '" style="--p:' + (TRANS.s / 12 * 100) + '%"' + (TRANS.on ? '' : ' disabled') + '><b id="audTrV">' + TRANS.s + ' s</b>'
+      + '<label class="tr-sw" title="Ligar/desligar"><input type="checkbox" id="audTrOn"' + (TRANS.on ? ' checked' : '') + '><i></i></label>';
+    el.classList.toggle('off', !TRANS.on); }
+  (function transLiga(){ const el = $('audTrans'); if(!el) return; transPinta();
+    el.addEventListener('input', e=>{ if(e.target.id !== 'audTrS') return; TRANS.s = +e.target.value; e.target.style.setProperty('--p', (TRANS.s / 12 * 100) + '%'); $('audTrV').textContent = TRANS.s + ' s'; });
+    el.addEventListener('change', e=>{ if(e.target.id === 'audTrOn'){ TRANS.on = e.target.checked; transPinta(); } transGuarda(); }); })();
   function bmPinta(b){
     const box = $('fMus'); if(!box) return;
     if(!b){ box.innerHTML = '<span class="bm-dica">—</span>'; return; }   // a divisão do bloco (recuperação ativa) também leva música
+    if(multi()){   // vários blocos selecionados: tirar a música de todos de uma vez
+      const I = selIdxs(), n = I.filter(k=> bmMusDe(current.blocos[k])).length;
+      box.innerHTML = '<div class="bm-off bm-multi"><span class="bm-dica">' + I.length + ' blocos selecionados · ' + (n ? n + ' com música' : 'nenhum tem música') + '</span>'
+        + (n ? '<button type="button" class="bm-b bm-tiraS" data-bm="tiraSel" title="Tira a música de todos os blocos selecionados (dá para desfazer com Ctrl+Z)">🗑 tirar a música ' + (n === 1 ? 'do bloco' : 'dos ' + n + ' blocos') + '</button>' : '') + '</div>';
+      return; }
     const m = bmMusDe(b), ico = m ? ({ file: '💾', url: '🔗', sptrack: '🟢' }[m.src || 'file'] || '🎵') : ''; bmSpCompleta(b, m);
     box.innerHTML = m
       ? '<div class="bm-on"><span class="bm-n" title="' + escapeHtml(m.nome || '') + '">' + ico + ' ' + escapeHtml(m.nome || 'Música') + (m.dur ? ' <small>' + bmFmt(m.dur) + '</small>' : '') + '</span>' +
@@ -15433,6 +15463,9 @@ const SR3 = (()=>{
     const fi = document.createElement('input'); fi.id = 'fMusFich'; fi.type = 'file'; fi.accept = 'audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac'; fi.hidden = true; document.body.appendChild(fi);
     fi.onchange = ()=>{ const f = fi.files[0]; fi.value = ''; bmPoeFicheiro(selected(), f); };
     box.addEventListener('click', e=>{ const t = e.target.closest('[data-bm]'); if(!t) return; const b = selected(); if(!b) return; const k = t.dataset.bm;
+      if(k === 'tiraSel'){ const I = selIdxs().filter(i=> bmMusDe(current.blocos[i])); if(!I.length) return;
+        if(!confirm('Tirar a música de ' + I.length + (I.length === 1 ? ' bloco?' : ' blocos?'))) return;
+        pushUndo(); I.forEach(i=> delete current.blocos[i].mus); renderEditor(); toast('🗑 Música tirada de ' + I.length + (I.length === 1 ? ' bloco' : ' blocos') + ' · Ctrl+Z para desfazer'); return; }
       const esc = ()=> audEscolheFich().then(r=>{ if(r) bmPoeFicheiro(selected(), r.f, r.h); else if(r === null) fi.click(); });
       if(k === 'fich') esc();
       else if(k === 'link') bmPoeLink(b);
@@ -16735,6 +16768,7 @@ const SR3 = (()=>{
       userNome = prof.nome || user.email;
       if(prof.god) JG.godCfg = Object.assign({ on: false, uid: null, rid: null, n: '' }, prof.god);   // God Mode na app PlayRide
       zonasOuve();
+      if(prof.trans && typeof prof.trans.s === 'number'){ TRANS = { on: prof.trans.on !== false, s: Math.max(0, Math.min(12, Math.round(prof.trans.s))) }; try{ localStorage.setItem('prTrans', JSON.stringify(TRANS)); }catch(e){} transPinta(); }   // 🔀 transição gradual
       if(prof.modRegras && typeof prof.modRegras === 'object'){ modRegrasMeus = prof.modRegras; try{ localStorage.setItem('prModRegras', JSON.stringify(modRegrasMeus)); }catch(e){} }   // regras dos modelos de aula
       if(prof.modTpls && typeof prof.modTpls === 'object'){ modTpls = {}; Object.values(prof.modTpls).forEach(T=>{ if(T && T.id) modTpls[T.id] = tplNorm(T); }); tplGuardaTodos(); }   // 🧩 templates
       gruposMeus = Array.isArray(prof.grupos) ? prof.grupos.filter(Boolean) : Object.values(prof.grupos || {});
