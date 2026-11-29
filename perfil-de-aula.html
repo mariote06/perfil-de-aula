@@ -4160,20 +4160,49 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   let SPL_ESCOLHE = false;
   function splNorm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function splMs(x){ const m = String(x || '').trim().match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : 0; }
+  // sem cabeçalho: cada música reconhece-se pelas duas datas seguidas (RELEASE e ADDED) — antes vêm nº, título e artista; depois BPM, ENERGY… e a duração
+  function splParseSemCab(txt){
+    const isD = x=> /^\d{4}[-–.]\d{1,2}[-–.]\d{1,2}$/.test(x), isL = x=> /^\d{1,2}:\d{2}$/.test(x), num = x=> /^\d{1,3}[.)]?$/.test(x), out = [];
+    const lerLinha = (c, tab)=>{ for(let i = 1; i < c.length - 2; i++){ if(!isD(c[i]) || !isD(c[i + 1])) continue;
+        const antes = c.slice(0, i); let idx = null; if(antes.length > 1 && num(antes[0])) idx = parseInt(antes.shift(), 10);
+        let t, a = ''; if(tab && antes.length >= 2){ a = antes.pop(); t = antes.join(' '); } else t = antes.join(' ');   // de uma imagem: título e artista juntos (a ligação à playlist acerta)
+        const lim = x=> String(x || '').replace(/[^\d.:-]/g, ''), d = c.slice(i + 2), bpm = Math.round(parseFloat(lim(d[0]))), en = parseFloat(lim(d[1])), L = d.slice(0, 10).map(lim).find(isL);
+        if(bpm >= 40 && bpm <= 250 && t) out.push({ t: t.trim(), a: a.trim(), bpm, en: isNaN(en) || en > 100 ? null : en, dur: L ? splMs(L) : 0, idx }); return; } };
+    const L = String(txt || '').replace(/\r/g, '').split('\n');
+    // linha lida de uma imagem (o leitor às vezes estraga as datas): âncora na duração m:ss — antes dela vêm sempre BPM, ENERGY, DANCE, LOUD, VALENCE
+    const lerImg = c=>{ const iL = c.findIndex((x, i)=> i >= 6 && isL(x)); if(iL < 0) return false; const bpm = parseInt(c[iL - 5], 10), en = parseFloat(String(c[iL - 4]).replace(/[^\d.]/g, ''));
+      if(!(bpm >= 40 && bpm <= 250)) return false; let tx = c.slice(0, iL - 5); let idx = null; if(tx.length > 1 && num(tx[0])) idx = parseInt(tx.shift(), 10);
+      while(tx.length > 1 && /\d/.test(tx[tx.length - 1]) && !/[a-z]{2}/i.test(tx[tx.length - 1])) tx.pop();   // tira as datas (mesmo mal lidas)
+      while(tx.length > 1 && /^[^a-z0-9]{1,3}$/i.test(tx[tx.length - 1])) tx.pop();
+      const t = tx.join(' ').trim(); if(!t || !/[a-z]{2}/i.test(t)) return false;
+      out.push({ t, a: '', bpm, en: isNaN(en) || en > 100 ? null : en, dur: splMs(c[iL]), idx }); return true; };
+    L.forEach(l=>{ if(l.includes('\t')){ lerLinha(l.split('\t').map(x=> x.trim()).filter(x=> x !== ''), true); return; } const c = l.trim().split(/\s+/), n0 = out.length; lerLinha(c, false); if(out.length === n0) lerImg(c); });
+    if(!out.length){   // uma célula por linha
+      const tk = L.map(x=> x.trim()).filter(Boolean);
+      for(let i = 2; i < tk.length - 3; i++) if(isD(tk[i]) && isD(tk[i + 1])){ const d = tk.slice(i + 2, i + 12), L2 = d.find(isL), bpm = Math.round(parseFloat(d[0])), en = parseFloat(d[1]);
+        if(bpm > 0) out.push({ t: tk[i - 2], a: tk[i - 1], bpm, en: isNaN(en) ? null : en, dur: L2 ? splMs(L2) : 0, idx: i >= 3 && num(tk[i - 3]) ? parseInt(tk[i - 3], 10) : null }); } }
+    // nº mal lido numa imagem: deduz-se pelas linhas ao lado (entre a 5 e a 7 está a 6)
+    out.forEach((r, i)=>{ if(r.idx != null) return; const p = out[i - 1], q = out[i + 1]; if(p && q && p.idx != null && q.idx === p.idx + 2) r.idx = p.idx + 1; else if(p && p.idx != null && !q) r.idx = p.idx + 1; else if(q && q.idx > 1 && !p) r.idx = q.idx - 1; });
+    // várias capturas: sem repetidos e pela ordem do nº
+    const vistos = new Set(), R = out.filter(r=>{ const k = r.idx != null ? 'n' + r.idx : splNorm(r.t + ' ' + r.a); if(vistos.has(k)) return false; vistos.add(k); return true; });
+    if(R.length && R.every(r=> r.idx != null)) R.sort((x, y)=> x.idx - y.idx);
+    return R;
+  }
   function splParse(txt){
     const L = String(txt || '').replace(/\r/g, '').split('\n'); let H = null, rows = [];
+    if(!/\bTITLE\b/i.test(txt) || !/\bBPM\b/i.test(txt)) return splParseSemCab(txt);   // sem cabeçalho (o Sort Your Music nem sempre o copia) ou texto lido de uma imagem
     const hi = L.findIndex(l=> /\bBPM\b/i.test(l) && /ENERGY/i.test(l) && /TITLE/i.test(l) && l.includes('\t'));
     if(hi >= 0){ H = L[hi].split('\t').map(x=> x.trim().toUpperCase());
       L.slice(hi + 1).forEach(l=>{ const c = l.split('\t').map(x=> x.trim()); if(c.length >= H.length - 2) rows.push(c); }); }
     else {   // cada célula na sua linha (alguns navegadores copiam assim)
       const I = L.map(x=> x.trim()).filter(Boolean), k = I.findIndex((x, i)=> x.toUpperCase() === 'TITLE' && I.slice(i, i + 20).some(y=> y.toUpperCase() === 'BPM'));
-      if(k < 0) return [];
+      if(k < 0) return splParseSemCab(txt);
       let a = k > 0 && /^#/.test(I[k - 1]) ? k - 1 : k, e = k; while(e < I.length && /^[#A-Z.\s▲▼↑↓]{1,12}$/.test(I[e])) e++;
       H = I.slice(a, e).map(x=> x.toUpperCase()); const n = H.length; for(let i = e; i + n <= I.length; i += n) rows.push(I.slice(i, i + n));
     }
     const col = k=> H.findIndex(h=> h.replace(/[^A-Z]/g, '') === k);
     const iT = col('TITLE'), iA = col('ARTIST'), iB = col('BPM'), iE = col('ENERGY'), iL = col('LENGTH');
-    if(iT < 0 || iB < 0) return [];
+    if(iT < 0 || iB < 0) return splParseSemCab(txt);
     return rows.map(c=> ({ t: c[iT] || '', a: iA >= 0 ? c[iA] || '' : '', bpm: Math.round(+c[iB] || 0), en: iE >= 0 && c[iE] !== '' && !isNaN(+c[iE]) ? +c[iE] : null, dur: iL >= 0 ? splMs(c[iL]) : 0 }))
       .filter(r=> r.t && r.bpm > 0);
   }
@@ -4181,8 +4210,11 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   function splFaixa(r, i){
     const F = SPL.pl && SPL.pl.faixas; if(!F || !F.length) return null;
     const t = splNorm(r.t), a = splNorm(r.a); let best = null, bs = 0;
-    F.forEach(f=>{ const ft = splNorm(f.n), fa = splNorm(f.a); let sc = ft === t ? 3 : (ft && t && (ft.includes(t) || t.includes(ft)) ? 2 : 0); if(!sc) return; if(a && fa && (fa.includes(a) || a.includes(fa))) sc += 1; if(sc > bs){ bs = sc; best = f; } });
-    return best || (F.length === SPL.rows.length ? F[i] : null);
+    F.forEach(f=>{ const ft = splNorm(f.n), fa = splNorm(f.a); let sc = ft === t ? 3 : (ft && t && (ft.includes(t) || t.includes(ft)) ? 2 : 0);
+      if(!sc){ const w = (t + ' ' + a).split(' ').filter(x=> x.length > 1), alvo = ' ' + ft + ' ' + fa + ' '; const pt = w.length ? w.filter(x=> alvo.includes(' ' + x + ' ')).length / w.length : 0; if(pt >= .6) sc = 1 + pt; }   // título e artista juntos (imagem) ou com letras trocadas
+      if(!sc) return; if(a && fa && (fa.includes(a) || a.includes(fa))) sc += 1; if(sc > bs){ bs = sc; best = f; } });
+    // o "#" do Sort Your Music é a posição na playlist: se o título veio estragado (imagem), liga pelo nº
+    return best || (r.idx > 0 && F[r.idx - 1] ? F[r.idx - 1] : null) || (F.length === SPL.rows.length ? F[i] : null);
   }
   // energia 0–100 → nível, com a regra das aulas ao contrário (estAlvoEn): Z1 calma (até ~2,6) · Z2 = Z3 média (4,5) · Z4–Z7 forte (8–9,6)
   // limites a meio caminho entre os alvos: < 35 calma · 35–62 média · ≥ 63 forte. A zona exata dentro do nível vem do tipo de aula escolhido.
@@ -4213,8 +4245,9 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       while(zi >= 3 && zonaTempoErro(zi + 1, d) === 'max') zi--;   // ⏱ música mais longa do que o máximo da zona (Z5 3 min, Z4 8 min): desce de zona
       const b = newBlock({ nome: aq ? 'Aquecimento' : '', min: Math.floor(d / 60), sec: d % 60, ftp: ZONE_DEFAULTS.ftp[zi].ftp, rpm: cad, rpm2: cad, tecnica: rc || aq ? 'Plano Sentado' : tec });
       if(rc){ b.tipo = 'cool'; b.nome = 'Retorno à calma'; b.ftp = ZONE_MID[0]; }
-      if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (r.t + (r.a ? ' · ' + r.a : '')).slice(0, 60), dur: f.d, ini: 0 };
-      b._spl = { t: r.t, a: r.a, bpm: r.bpm, en: r.en, f: !!f };   // só para a pré-visualização (sai antes de criar a aula)
+      const tN = f ? f.n : r.t, aN = f ? f.a : r.a;   // com a playlist ligada mostra o nome verdadeiro (o da imagem pode vir com letras trocadas)
+      if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (tN + (aN ? ' · ' + aN : '')).slice(0, 60), dur: f.d, ini: 0 };
+      b._spl = { t: tN, a: aN, bpm: r.bpm, en: r.en, f: !!f };   // só para a pré-visualização (sai antes de criar a aula)
       return b; });
   }
   function splAbre(){
@@ -4223,7 +4256,8 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const res = ()=>{
       const box = ov.querySelector('.spl-res'), go = ov.querySelector('[data-s="go"]'); if(!box) return;
       const R = SPL.rows, B = R.length ? splBlocos() : [], tot = B.reduce((s, x)=> s + blockDurationSec(x), 0), lig = B.filter(x=> x._spl.f).length;
-      let st = !SPL.txt.trim() ? 'Cola a tabela para ver a aula.' : !R.length ? '⚠ Não encontrei a tabela das músicas: no Sort Your Music abre a playlist (a lista com BPM, ENERGY…) e copia a página toda.' : '✓ ' + R.length + ' músicas lidas' + (SPL.pl ? ' · ' + lig + ' ligadas à playlist do Spotify' + (lig < R.length ? ' (as outras ficam sem música do bloco)' : '') : '');
+      const nI = R.filter(x=> x.idx > 0).map(x=> x.idx), mxI = Math.max(SPL.pl ? SPL.pl.faixas.length : 0, ...nI, 0), falta = nI.length ? Array.from({ length: mxI }, (_, k)=> k + 1).filter(k=> !nI.includes(k)) : [];
+      let st = !SPL.txt.trim() ? 'Cola a tabela (texto ou imagem) para ver a aula.' : !R.length ? '⚠ Não encontrei a tabela das músicas: no Sort Your Music abre a playlist (a lista com BPM, ENERGY…) e copia a página toda.' : '✓ ' + R.length + ' músicas lidas' + (SPL.pl ? ' · ' + lig + ' ligadas à playlist do Spotify' + (lig < R.length ? ' (as outras ficam sem música do bloco)' : '') : '') + (falta.length ? ' · ⚠ faltam as músicas nº ' + falta.slice(0, 12).join(', ') + (falta.length > 12 ? '…' : '') + ' (tira outra captura delas ou cola o texto)' : '');
       box.innerHTML = '<p class="qr-d spl-st">' + st + '</p>' + (B.length ? '<div class="spl-bar">' + B.map(x=>{ const z = blkZone(x, 'ftp'); return '<i style="flex:' + blockDurationSec(x) + ';height:' + (x.tipo ? 20 : Math.max(18, Math.min(100, x.ftp / 1.3))) + '%;background:' + zoneColor(z.css) + '" title="' + escA(x._spl.t) + '"></i>'; }).join('') + '</div>'
         + '<div class="spl-sum">⏱ ' + fmtTime(tot) + ' · ' + B.length + ' blocos</div><div class="spl-l"><div class="spl-r spl-hd"><span>#</span><span>Música</span><span>BPM</span><span>Energia</span><span>Bloco</span><span>Tempo</span></div>'
         + B.map((x, i)=>{ const z = blkZone(x, 'ftp'); return '<div class="spl-r"><span>' + (i + 1) + '</span><span title="' + escA(x._spl.t + ' · ' + x._spl.a) + '">' + (x._spl.f ? '🟢 ' : '') + escapeHtml(x._spl.t) + '<small>' + escapeHtml(x._spl.a) + '</small></span><span>' + x._spl.bpm + '</span><span>' + (x._spl.en == null ? '—' : x._spl.en) + '</span><span><b style="background:' + zoneColor(z.css) + '">' + escapeHtml(x.tipo ? 'RC' : 'Z' + (zoneIdx(x.ftp, 'ftp') + 1)) + '</b> ' + x.rpm + ' rpm · ' + escapeHtml(x.tecnica) + '</span><span>' + fmtTime(blockDurationSec(x)) + '</span></div>'; }).join('') + '</div>' : '');
@@ -4234,16 +4268,23 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         + (SPL.pl ? '<p class="spl-pl">🟢 <b>' + escapeHtml(SPL.pl.nome) + '</b> · ' + SPL.pl.faixas.length + ' músicas</p>' : '<button type="button" class="qr-rt" data-s="pl">' + (spLigado() ? '🟢 Escolher a playlist' : '🟢 Ligar o Spotify e escolher a playlist') + '</button>' + (spLigado() ? '' : '<p class="qr-d">Liga o Spotify antes de colar a tabela (a página vai ao Spotify e volta).</p>')) + '</section>'
         + '<section><div class="qr-st"><span>2 · TIPO DE AULA <small class="spl-op">a energia diz o nível (calma · média · forte); o tipo escolhe a zona</small></span></div><div class="qr-chips">'
         + QR_TIPOS.map(T=> '<button type="button" class="qr-ch' + (SPL.g === T.g ? ' on' : '') + '" data-spg="' + escA(T.g) + '">' + escapeHtml(T.n) + ' <small>' + splZonasTipo(T.g).filter(z=> z > 1 || !SPL_PF[T.g]).map(z=> 'Z' + z).join(' ') + '</small></button>').join('') + '</div></section>'
-        + '<section><div class="qr-st"><span>3 · TABELA DO SORT YOUR MUSIC</span><button type="button" class="qr-rt" data-s="sym">Abrir o Sort Your Music ↗</button></div>'
-        + '<textarea class="spl-tx" rows="4" spellcheck="false" placeholder="No Sort Your Music abre a playlist, carrega em Ctrl+A e depois Ctrl+C, e cola aqui com Ctrl+V">' + escapeHtml(SPL.txt) + '</textarea>'
+        + '<section><div class="qr-st"><span>3 · TABELA DO SORT YOUR MUSIC <small class="spl-op">texto copiado ou imagem</small></span><span class="cpl-bt"><label class="cpl-img">🖼 Ler de uma imagem<input type="file" accept="image/*" multiple hidden data-simg></label><button type="button" class="qr-rt" data-s="sym">Abrir o Sort Your Music ↗</button></span></div>'
+        + '<textarea class="spl-tx" rows="4" spellcheck="false" placeholder="No Sort Your Music abre a playlist e: copia a página (Ctrl+A, Ctrl+C) e cola aqui (Ctrl+V) — ou tira uma captura de ecrã da tabela e cola-a aqui (Ctrl+V) ou usa 🖼 Ler de uma imagem (podes juntar várias capturas)">' + escapeHtml(SPL.txt) + '</textarea><p class="qr-d spl-ocr"></p>'
         + '<div class="spl-res"></div></section>'
         + '<p class="qr-d">Os números (BPM, energia) servem só para montar os blocos e não ficam guardados. Podes afinar tudo no editor depois.</p>'
         + '<div class="qr-bt"><button type="button" data-s="x">Cancelar</button><button type="button" class="qr-go" data-s="go" disabled>🟢 Criar a aula</button></div></div>';
       const ta = ov.querySelector('.spl-tx'); let tm = 0; ta.addEventListener('input', ()=>{ clearTimeout(tm); tm = setTimeout(()=>{ SPL.txt = ta.value; SPL.rows = splParse(SPL.txt); res(); }, 150); });
+      const fi = ov.querySelector('[data-simg]'); fi.addEventListener('change', ()=>{ if(fi.files.length) img([...fi.files]); fi.value = ''; });
       res(); };
+    // 🖼 tabela numa imagem: o texto lido junta-se ao que já está na caixa (várias capturas = a playlist toda)
+    const img = async F=>{ const st = ov.querySelector('.spl-ocr'), ta = ov.querySelector('.spl-tx');
+      try{ const L = await ocrLinhas(F, t=> st.textContent = t); SPL.txt = (SPL.txt.trim() ? SPL.txt.trim() + '\n' : '') + L.join('\n'); ta.value = SPL.txt; SPL.rows = splParse(SPL.txt); res();
+        st.textContent = SPL.rows.length ? '✓ Imagem lida. Confirma as músicas na lista (o leitor de imagens às vezes troca letras ou números).' : '⚠ Não encontrei músicas na imagem: tira a captura só da tabela, com as colunas das datas, BPM e ENERGY visíveis.'; }
+      catch(e){ st.textContent = '⚠ ' + (e.message || e); } };
+    ov.addEventListener('paste', e=>{ const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x=> /^image\//.test(x.type)); if(f.length){ e.preventDefault(); img(f); } });
     ov.__pinta = pinta; pinta(); document.body.appendChild(ov);
     ov.addEventListener('click', e=>{
-      if(e.target === ov){ ov.remove(); return; }
+      if(e.target === ov) return;   /* clicar fora não fecha a janela */
       const tg = e.target.closest('[data-spg]'); if(tg){ SPL.g = tg.dataset.spg; ov.querySelectorAll('[data-spg]').forEach(x=> x.classList.toggle('on', x === tg)); res(); return; }
       const b = e.target.closest('[data-s]'); if(!b) return; const a = b.dataset.s;
       if(a === 'x'){ ov.remove(); return; }
@@ -4342,6 +4383,19 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const fi = ov.querySelector('[data-c="img"]'); fi.addEventListener('change', ()=>{ if(fi.files.length) cplOcr(ov, [...fi.files]); fi.value = ''; });
     cplPintaRes(ov);
   }
+  // 🖼 lê o texto de imagens (Tesseract, o mesmo do Importar aula); fundo escuro → só o texto claro, a preto em branco
+  async function ocrLinhas(files, st){
+    const F = files.filter(f=> f && /^image\//.test(f.type)); if(!F.length) return [];
+    st('A preparar o leitor de imagens… (a primeira vez demora uns segundos)'); await loadTess();
+    const w = await Tesseract.createWorker('eng'); let out = [];
+    try{ for(let i = 0; i < F.length; i++){ st('A ler a imagem ' + (i + 1) + ' de ' + F.length + '…');
+        const url = URL.createObjectURL(F[i]), img = await imLoadImg(url);
+        const c0 = document.createElement('canvas'); c0.width = 40; c0.height = 40; const g0 = c0.getContext('2d'); g0.drawImage(img, 0, 0, 40, 40); const px = g0.getImageData(0, 0, 40, 40).data; let lum = 0; for(let k = 0; k < px.length; k += 4) lum += (px[k] + px[k + 1] + px[k + 2]) / 3; lum /= px.length / 4;
+        const txt = (await w.recognize(imCanvas(img, lum < 110, Math.max(2, Math.min(4, 3200 / img.naturalWidth))))).data.text; URL.revokeObjectURL(url);   // ampliada: letra pequena lê-se melhor
+        out = out.concat(txt.split('\n').map(x=> x.trim().replace(/\s{2,}/g, ' ')).filter(x=> x.length > 2)); } }
+    finally{ await w.terminate(); }
+    return out;
+  }
   async function cplOcr(ov, files){
     const st = ov.querySelector('.cpl-ocr'), ta = ov.querySelector('.cpl-tx'), F = files.filter(f=> f && /^image\//.test(f.type)); if(!F.length) return;
     try{ st.textContent = 'A preparar o leitor de imagens… (a primeira vez demora uns segundos)'; await loadTess();
@@ -4374,7 +4428,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     $('cplOv') && $('cplOv').remove(); CPL.criada = null;
     const ov = document.createElement('div'); ov.id = 'cplOv'; ov.className = 'qr-ov'; cplPinta(ov); document.body.appendChild(ov);
     ov.addEventListener('click', e=>{
-      if(e.target === ov){ ov.remove(); return; }
+      if(e.target === ov) return;   /* clicar fora não fecha a janela */
       const b = e.target.closest('[data-c]'); if(!b || b.tagName === 'INPUT' && b.type === 'file') return; const a = b.dataset.c;
       if(a === 'x') ov.remove();
       else if(a === 'liga') spLogin();
@@ -4386,6 +4440,9 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     ov.addEventListener('change', e=>{ const s2 = e.target.closest('[data-ci]'); if(!s2) return; const r = CPL.R[+s2.dataset.ci], v = +s2.value; if(v < 0) r.st = 'fora'; else { r.i = v; r.st = 'ok'; } cplPintaRes(ov); });
     ov.addEventListener('paste', e=>{ const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x=> /^image\//.test(x.type)); if(f.length){ e.preventDefault(); cplOcr(ov, f); } });
   }
+  // ⎋ Esc fecha a janela que está por cima (clicar fora já não fecha)
+  addEventListener('keydown', e=>{ if(e.key !== 'Escape') return; const ovs = [...document.querySelectorAll('.qr-ov, .modal.active')].filter(o=> getComputedStyle(o).display !== 'none'); const o = ovs[ovs.length - 1]; if(!o) return;
+    const x = o.querySelector('.qr-x, [data-x], #spFechar') || [...o.querySelectorAll('button')].find(b=> /^(✕|×|fechar|cancelar)$/i.test(b.textContent.trim())); if(x){ e.preventDefault(); x.click(); } });   // só botões de fechar/cancelar (nunca "Guardar")
   async function qrAbre(){
     if($('qrOv')) return; let Q = {}; try{ Q = JSON.parse(localStorage.getItem('prQR') || '{}') || {}; }catch(e){}
     const hoje = new Date(), pt = (()=>{ try{ return paTipo(hoje); }catch(e){ return null; } })(), sugL = modSugL(pt), sug = sugL[0];
@@ -4414,7 +4471,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     };
     pinta(); document.body.appendChild(ov);
     ov.addEventListener('click', async e=>{
-      if(e.target === ov){ ov.remove(); return; }
+      if(e.target === ov) return;   /* clicar fora não fecha a janela */
       const c = e.target.closest('[data-col]'); if(c){ Q.col = c.dataset.col; pinta(); return; }
       const d = e.target.closest('[data-dur]'); if(d){ Q.dur = +d.dataset.dur; pinta(); return; }
       const cf = e.target.closest('[data-cfg]'); if(cf){ e.stopPropagation(); modCfgAbre(cf.dataset.cfg, ()=> pinta()); return; }
@@ -4685,7 +4742,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     pinta(); document.body.appendChild(ov);
     ov.addEventListener('input', e=>{ const t = e.target; if(!t.matches || !t.matches('[data-zl]')) return; ov.__sujo = true; zedLe(ov, ZE); zedVerifica(ov, ZE); });
     const fim = ()=>{ ov.remove(); if(depois) depois(); }, repinta = g=>{ if(g) delete AM[g]; pinta(); };
-    ov.addEventListener('click', e=>{ if(e.target === ov){ fim(); return; }
+    ov.addEventListener('click', e=>{ if(e.target === ov) return; /* clicar fora não fecha a janela */
       const tb = e.target.closest('[data-tab]'); if(tb){ if(aba === 'zonas' && ov.__sujo && !confirm('Há alterações às zonas por guardar. Sair do separador sem guardar?')) return; if(aba === 'zonas'){ ov.__sujo = false; ZE.v = zonasLim(); } aba = tb.dataset.tab; pinta(); return; }
       const b = e.target.closest('[data-a]'); if(!b) return; const a = b.dataset.a, it = b.closest('[data-g]'), g = it && it.dataset.g, T = g && tplDe(g);
       if(a === 'x'){ if(aba === 'zonas' && ov.__sujo && !confirm('Há alterações às zonas por guardar. Fechar sem guardar?')) return; fim(); return; } if(a === 'exp'){ rtExporta(); return; }
@@ -5762,7 +5819,6 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         JG.gcFeito = new Set(Object.keys(r.gc || {}));   // pedidos antigos não contam
         godCfgGuarda(); desenha(); toast('⚡ God Mode dado a ' + (r.n || 'Aluno')); });
       m.querySelector('.god-fecha').onclick = ()=> m.remove(); };
-    m.onclick = e=>{ if(e.target === m) m.remove(); };
     const iv = setInterval(desenha, 2000); desenha();
   }
   function jgPedala(r){ return r && r.online && ((r.w || 0) > 0 || (r.hr || 0) > 0); }
@@ -6288,7 +6344,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       m.querySelectorAll('[data-mv]').forEach(b=> b.onclick = ()=>{ const k = b.dataset.k, o = CF.ordem, i = o.indexOf(k), j = i + Number(b.dataset.mv); if(j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k); DR.guarda(); desenha(); });
       m.querySelectorAll('[data-ir]').forEach(b=> b.onclick = ()=>{ const k = b.dataset.ir, TR = DR.trajeto(), i = TR.indexOf(k); if(i < 0){ toast('Ativa primeiro este plano'); return; } if(SR.dr){ SR.dr.p = i - 1; DR.salta = true; } if(SR.drone === false) $('srDr').click(); toast('▶ ' + DR.PLANOS[k][1]); });
     };
-    m.onclick = e=>{ if(e.target === m) m.remove(); }; desenha();
+    desenha();
     clearInterval(DR.iv); DR.iv = setInterval(()=>{ if(!m.isConnected){ clearInterval(DR.iv); return; } const a = $('drAt'); if(a && SR.drone !== false) a.textContent = DR.atual ? 'Agora: ' + DR.PLANOS[DR.atual][1] : ''; }, 500);
   }
   SR.m3 = (()=>{ try{ return localStorage.getItem('prSr3D') !== '0'; }catch(e){ return true; } })();   // projeção em 3D (Three.js) — o professor escolhe
@@ -12500,7 +12556,7 @@ const SR3 = (()=>{
     }catch(e){ lst.innerHTML = '<p class="sp-load">⚠ ' + escapeHtml(e.message) + '</p>'; }
   }
   $('spModal').addEventListener('click', e=>{
-    if(e.target.id === 'spModal' || e.target.id === 'spFechar'){ $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false; return; }
+    if(e.target.id === 'spFechar'){ $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false; return; }
     if(e.target.id === 'spSair'){ spDesligar(); $('spModal').classList.remove('active'); toast('Spotify desligado deste PC'); renderAudBar(); return; }
     if(e.target.id === 'spLigar'){ spLogin(); return; }
     if(e.target.id === 'spNova'){ $('spModal').classList.remove('active'); $('spModal').style.zIndex = ''; SPL_ESCOLHE = false; cplAbre(); return; }
@@ -14263,7 +14319,7 @@ const SR3 = (()=>{
       C.map((c, n)=> '<tr><td><button type="button" data-ouv2="' + c.t.id + '" title="Ouvir 15 s">▶</button></td><td title="' + escapeHtml(c.t.nome) + '">' + (n === 0 ? '⭐ ' : '') + (moT && estApNota(c.t, moT.r) <= -.07 ? '<i title="Parecida com as que costumas escolher para ' + EST_MOM_N[moT.r] + '">🧠</i> ' : '') + escapeHtml(c.t.nome) + (us[c.t.id] ? ' <small>(já usada ×' + us[c.t.id] + ')</small>' : '') + '</td><td>' + c.t.bpm + '</td><td class="' + (c.dev > .08 ? 'mau' : '') + '">' + (c.rate >= 1 ? '+' : '') + f1((c.rate - 1) * 100) + '%</td><td>' + estCamTag(c.t.cam) + '</td><td>' + simb(ant ? estCamDist((L[ant.id] || {}).cam, c.t.cam) : -1) + ' ' + simb(camS ? estCamDist(c.t.cam, camS) : -1) + '</td><td>' + estEnTag(c.en, alvo) + '</td><td><button type="button" class="est-pri" data-usa="' + n + '">usar</button></td></tr>').join('') + '</table>' +
       '<p class="est-dica">⭐ = a que melhor combina (cadência, chave, energia e momento' + (moT ? ': ' + EST_MOM_N[moT.r] : '') + '). 🧠 = parecida com as que tu costumas escolher para este momento. Ordenadas da melhor para a pior.</p></div>';
     EST.ov.appendChild(ov); let ouve = null; const para = ()=>{ if(ouve){ ouve.pause(); ouve = null; } };
-    ov.onclick = async e=>{ const b = e.target.closest('button'); if(e.target === ov || (b && b.hasAttribute('data-x'))){ para(); ov.remove(); return; } if(!b) return;
+    ov.onclick = async e=>{ const b = e.target.closest('button'); if(b && b.hasAttribute('data-x')){ para(); ov.remove(); return; }   /* clicar fora não fecha */ if(!b) return;
       if(b.dataset.ouv2){ const id = b.dataset.ouv2, era = ouve && ouve._id; para(); ov.querySelectorAll('[data-ouv2]').forEach(x=> x.textContent = '▶'); if(era === id) return; const u = await estUrl(id); if(!u) return; const t = L[id], el = new Audio(u); el._id = id; el.currentTime = Math.min(60, (t ? t.dur : 60) * .3); el.volume = .8; el.play().catch(()=>{}); ouve = el; b.textContent = '⏸'; setTimeout(()=>{ if(ouve === el){ para(); b.textContent = '▶'; } }, 15000); return; }
       if(b.dataset.usa != null){ const c = C[+b.dataset.usa]; para(); const ate = it.t1, Tm = it.c != null ? it.c : it.t0; if(it.au) estApJunta(it.id, Tm, -.5, 't'); estApJunta(c.t.id, Tm, 1, 'a'); delete it.au; Object.assign(it, { id: c.t.id, rate: Math.round(c.rate * 10000) / 10000, mu: c.mu, ini: c.t.beat0 }); delete it.dp; it.t1 = Math.min(ate, it.t0 + (c.t.dur - it.ini - 1) / c.rate);
         const n = ate - it.t1 > 4 ? estPreencheVazio(M, it, ate) : 0;   // a música nova é mais curta: o espaço que fica é preenchido com outra(s) música(s)
@@ -14332,7 +14388,7 @@ const SR3 = (()=>{
     EST.ov.appendChild(ov);
     let ouve = null; const para = ()=>{ if(ouve){ ouve.els.forEach(e=>{ try{ e.pause(); }catch(x){} }); try{ ouve.ctx.close(); }catch(x){} clearTimeout(ouve.tm); ouve = null; } ov.querySelectorAll('[data-ouv]').forEach(x=> x.textContent = '▶'); };
     const opc = ()=>{ const g = k=> ov.querySelector('[data-o="' + k + '"]').value; return { de: +g('de'), comp: +g('comp') || 0, salta: +g('salta') || 0, graves: g('graves') }; };
-    ov.onclick = async e=>{ const b = e.target.closest('button'); if(e.target === ov || (b && b.hasAttribute('data-x'))){ para(); ov.remove(); return; } if(!b) return;
+    ov.onclick = async e=>{ const b = e.target.closest('button'); if(b && b.hasAttribute('data-x')){ para(); ov.remove(); return; }   /* clicar fora não fecha */ if(!b) return;
       if(b.dataset.ouv != null){ const era = ouve && ouve.n, n = +b.dataset.ouv; para(); if(era === n) return; const c = P[n], o = opc(), T0 = estMashCompasso(A, tA, o.de); if(T0 == null) return;
         const [uA, uB] = await Promise.all([estUrl(A.id), estUrl(c.t.id)]); if(!uA || !uB){ toast('Não consegui abrir uma das músicas.'); return; }
         const C = window.AudioContext || window.webkitAudioContext, ctx = new C(), mk = (u, pos, rt, cortaGraves, vol)=>{ const el = new Audio(u); el.preservesPitch = el.mozPreservesPitch = el.webkitPreservesPitch = true; el.currentTime = Math.max(0, pos); el.playbackRate = rt;
@@ -14964,7 +15020,7 @@ const SR3 = (()=>{
       const b = ov.querySelector('[data-pl-b]'); if(b) b.oninput = ()=>{ const q = b.value.toLowerCase(); ov.querySelectorAll('.pl-i').forEach(el=> el.style.display = !q || el.dataset.n.includes(q) ? '' : 'none'); };
     };
     pinta(); document.body.appendChild(ov);
-    ov.addEventListener('click', e=>{ if(e.target === ov){ ov.remove(); return; } const g = e.target.closest('[data-pl]'); if(g){ if(g.dataset.pl === 'x'){ ov.remove(); return; } estPlGuarda(); pinta(); return; }
+    ov.addEventListener('click', e=>{ if(e.target === ov) return;   /* clicar fora não fecha a janela */ const g = e.target.closest('[data-pl]'); if(g){ if(g.dataset.pl === 'x'){ ov.remove(); return; } estPlGuarda(); pinta(); return; }
       const a = e.target.closest('[data-a]'); if(!a) return; const P = EST_PL[a.closest('.pl-i').dataset.id]; if(!P) return;
       if(a.dataset.a === 'del'){ if(!confirm('Apagar a playlist "' + P.nome + '"?')) return; delete EST_PL[P.id]; estPlGravaLocal(); if(fbDb && userUid) fbDb.ref('profiles/' + userUid + '/playlists/' + P.id).remove().catch(()=>{}); estPlBtn(); pinta(); return; }
       if(a.dataset.a === 'tudo'){ if(!confirm('Abrir "' + P.nome + '"?\n\nA aula aberta é substituída por esta (blocos e mistura) como aula nova. Podes desfazer.')) return; ov.remove(); estPlUsa(P, true); return; }
@@ -16895,7 +16951,6 @@ const SR3 = (()=>{
   $('pendingLogout').addEventListener('click', doLogout);
   $('adminBtn').addEventListener('click', ()=>{ renderAdmin(); $('adminModal').classList.add('active'); });
   $('jpOk').addEventListener('click', jpFechar); $('jpX').addEventListener('click', jpFechar);
-  $('jpModal').addEventListener('click', e=>{ if(e.target.id === 'jpModal') jpFechar(); });
   $('jgModalOk').addEventListener('click', ()=>{ $('jgModal').classList.remove('active'); JG.st[JG.tipo] = {}; renderRiders(); });
   $('adminClose').addEventListener('click', ()=> $('adminModal').classList.remove('active'));
   $('adminModal').addEventListener('click', (e)=>{ if(e.target.id==='adminModal') $('adminModal').classList.remove('active'); });
