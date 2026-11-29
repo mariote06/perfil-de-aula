@@ -327,6 +327,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 .bm{display:flex;justify-content:center;width:100%}
 /* 🎵 música do bloco: primeira coluna (à esquerda) da linha do bloco — título em cima, botões por baixo */
 .ed-info .bm-row{max-width:360px}.ed-info .bm-row .bm-off{flex-direction:column;align-items:stretch;gap:4px}.ed-info .bm-row .bm-b{white-space:nowrap;padding:4px 10px;font-size:12px}   /* um botão por cima do outro */.ed-info .bm-row .bm-on{max-width:360px}
+.aud-bar .aud-des{border-color:#E0A800 !important;color:#FFD34D !important;background:rgba(224,168,0,.1) !important}
 .bm-multi{align-items:center;gap:6px}.bm-b.bm-tiraS{color:#FFB4A8;border-color:#5a3434}.bm-b.bm-tiraS:hover{border-color:#FF6B5B;background:rgba(255,107,91,.1)}
 .bm-b.bm-sp{border-color:#1DB954;color:#1ED760}.bm-b.bm-sp:hover{background:rgba(29,185,84,.12);border-color:#1ED760}
 @media (min-width:901px) and (max-width:1500px){ .ed-info{gap:10px 16px} }.bm-on,.bm-off{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
@@ -4347,7 +4348,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     pushUndo(); if(modoAtual() !== 'ftp'){ current.modo = 'ftp'; renderModeUi(); }
     const bpm = SPL.rows.map(r=> r.bpm), nome = SPL.pl ? SPL.pl.nome : 'Playlist';
     B.forEach(x=> delete x._spl); current.blocos = B;
-    if(SPL.pl){ const F = SPL.pl.faixas.map(f=> ({ u: f.u, n: f.n, a: f.a, d: f.d })); audNovo({ src: 'spapi', playlist: SPL.pl.id, uri: 'spotify:playlist:' + SPL.pl.id, nome: SPL.pl.nome, faixas: F, dur: F.reduce((s2, f)=> s2 + f.d, 0) }); }   // 🟢 o Spotify toca a playlist seguida (crossfade dele)
+    if(SPL.pl){ const F = SPL.pl.faixas.map(f=> ({ u: f.u, n: f.n, a: f.a, d: f.d })); audNovo({ src: 'spapi', playlist: SPL.pl.id, uri: 'spotify:playlist:' + SPL.pl.id, nome: SPL.pl.nome, faixas: F, dur: F.reduce((s2, f)=> s2 + f.d, 0), alinha: true }); }   // 🟢 o Spotify toca a playlist seguida (crossfade dele)
     if(!current.nome) current.nome = (nome + ' ' + new Date().toLocaleDateString('pt-PT').replace(/\//g, '-')).slice(0, 80);
     const TP = QR_TIPOS.find(T=> T.g === SPL.g); if(TP) current.grupo = TP.g;
     if(!current.descricao) current.descricao = 'Aula montada a partir da playlist "' + nome + '"' + (TP ? ' (' + TP.n + ')' : '') + ': ' + B.length + ' músicas, ' + Math.min(...bpm) + '–' + Math.max(...bpm) + ' BPM.';
@@ -4478,7 +4479,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     ov.addEventListener('paste', e=>{ const f = [...((e.clipboardData && e.clipboardData.files) || [])].filter(x=> /^image\//.test(x.type)); if(f.length){ e.preventDefault(); cplOcr(ov, f); } });
   }
   // ⎋ Esc fecha a janela que está por cima (clicar fora já não fecha)
-  addEventListener('keydown', e=>{ if(e.key !== 'Escape') return; const ovs = [...document.querySelectorAll('.qr-ov, .modal.active')].filter(o=> getComputedStyle(o).display !== 'none'); const o = ovs[ovs.length - 1]; if(!o) return;
+  addEventListener('keydown', e=>{ if(e.key !== 'Escape') return; if(typeof EST !== 'undefined' && EST.grelAlvo != null){ EST.grelAlvo = null; const c0 = $('estCv'); if(c0) c0.style.cursor = ''; try{ estPintaInsp(); }catch(err){} e.preventDefault(); return; } const ovs = [...document.querySelectorAll('.qr-ov, .modal.active')].filter(o=> getComputedStyle(o).display !== 'none'); const o = ovs[ovs.length - 1]; if(!o) return;
     const x = o.querySelector('.qr-x, [data-x], #spFechar') || [...o.querySelectorAll('button')].find(b=> /^(✕|×|fechar|cancelar)$/i.test(b.textContent.trim())); if(x){ e.preventDefault(); x.click(); } });   // só botões de fechar/cancelar (nunca "Guardar")
   async function qrAbre(){
     if($('qrOv')) return; let Q = {}; try{ Q = JSON.parse(localStorage.getItem('prQR') || '{}') || {}; }catch(e){}
@@ -12696,14 +12697,18 @@ const SR3 = (()=>{
   function audRate(){ const a = audInfo(), t = audTot(), d = audDurEf(a); return a && a.modo === 'esticar' && d && t > 0 ? d / t : 1; }
   // tempo do treino (s) → tempo da música (s), ou null se nesse momento não há música
   // ⇆ cada bloco passa a durar uma música da playlist (pela ordem), menos a sobreposição da transição gradual
+  function audAlinhaFaz(){ const a = audInfo(), F = a && a.faixas; if(!F || !F.length) return 0; const B = current.blocos, n = Math.min(B.length, F.length), XF = spXf();
+    for(let i = 0; i < n; i++){ const d = Math.max(10, Math.round(F[i].d - (i < F.length - 1 ? Math.min(XF, F[i].d / 2) : 0))); B[i].min = Math.floor(d / 60); B[i].sec = d % 60; }
+    if(a.off) a.off = 0; a.alinha = true; return n; }
+  // os blocos batem com as músicas? (início de cada bloco = início de cada música, com a transição)
+  function audDesalinhado(){ const a = audInfo(), F = a && a.faixas; if(!F || F.length < 2 || !current.blocos.length) return false; const XF = spXf(), n = Math.min(current.blocos.length, F.length);
+    let tb = 0, tm = a.off || 0; for(let i = 0; i < n - 1; i++){ tb += blockDurationSec(current.blocos[i]); tm += F[i].d - Math.min(XF, F[i].d / 2); if(Math.abs(tb - tm) > 2) return true; } return false; }
   function audAlinha(){
     const a = audInfo(), F = a && a.faixas; if(!F || !F.length) return; const B = current.blocos, n = Math.min(B.length, F.length), XF = spXf();
     if(!confirm('Acertar os blocos às músicas da playlist?\n\nOs ' + n + ' primeiros blocos passam a durar uma música cada, pela ordem' + (XF ? ' (menos ' + XF + ' s da transição gradual)' : '') + '.'
       + (B.length > F.length ? '\nOs últimos ' + (B.length - F.length) + ' blocos ficam como estão (a playlist acaba antes).' : B.length < F.length ? '\nAs últimas ' + (F.length - B.length) + ' músicas ficam de fora (a aula acaba antes).' : '')
       + '\n\nA zona e a cadência de cada bloco não mudam. Dá para desfazer (Ctrl+Z).')) return;
-    pushUndo();
-    for(let i = 0; i < n; i++){ const d = Math.max(10, Math.round(F[i].d - (i < F.length - 1 ? Math.min(XF, F[i].d / 2) : 0))); B[i].min = Math.floor(d / 60); B[i].sec = d % 60; }
-    if(a.off) a.off = 0;   // a playlist começa com a aula
+    pushUndo(); audAlinhaFaz();   // a playlist começa com a aula
     renderEditor(); toast('⇆ ' + n + ' blocos acertados às músicas · Ctrl+Z para desfazer');
   }
   function audDurEf(a){ if(!a || !a.dur) return a && a.dur; const n = a.src === 'spapi' && a.faixas ? a.faixas.length : 0; return n > 1 ? Math.max(1, a.dur - (n - 1) * spXf()) : a.dur; }   // playlist do Spotify com crossfade: mais curta
@@ -14471,7 +14476,7 @@ const SR3 = (()=>{
       '<label title="Como esta música entra a partir da anterior">entrada <select data-k="trans"><option value="">— escolher —</option>' + Object.keys(EST_TRANS).map(k=> '<option value="' + k + '"' + (it.trans === k ? ' selected' : '') + '>' + EST_TRANS[k].n + '</option>').join('') + '</select></label>' +
       (it.env && Object.keys(it.env).length ? '<label title="Pontos das linhas desta música">pontos ' + Object.keys(it.env).map(k=> '<span style="color:' + EST_LIN[k].cor + '">' + EST_LIN[k].n + ' ' + it.env[k].length + '</span>').join(' ') + '<button data-a="envx">limpar</button></label>' : '') +
       '<label title="BPM no início e no fim desta música (muda-se na faixa de BPM no fundo das pistas)">BPM ' + String(Math.round(estBpmEm(it, it.t0) * 10) / 10).replace('.', ',') + ' → ' + String(Math.round(estBpmEm(it, it.t1) * 10) / 10).replace('.', ',') + (it.env && it.env.bpm && !estTempo() ? ' <button data-a="bpmx">limpar rampa</button>' : '') + (estTempo() ? ' <button data-a="tmpx" title="Apaga a faixa de BPM da mistura: cada música volta ao seu BPM">↺ BPM automático</button>' : '') + '</label>' +
-      '<label title="Acerta a grelha das batidas desta música (linhas laranja com zoom) se não cair em cima dos golpes">grelha <button data-a="grel" data-d="-0.01">◀</button><button data-a="grel" data-d="0.01">▶</button></label>' +
+      '<label title="Acerta a grelha das batidas desta música (linhas laranja com zoom) se não cair em cima dos golpes">grelha <button data-a="grel" data-d="-0.01">◀</button><button data-a="grel" data-d="0.01">▶</button><button data-a="grelAlvo" class="' + (EST.grelAlvo === EST.sel ? 'on' : '') + '" title="Põe a grelha em cima de uma batida: carrega aqui e depois clica num golpe forte desta música (a linha laranja passa a cair aí). Esc cancela.">🎯 na batida</button></label>' +
       '<button data-a="toda" title="Estica a janela até à música inteira (do início ao fim)">⇤ música toda ⇥</button>' +
       (it.mash ? '<small class="est-dica">🎭 mashup com “' + escapeHtml(estNomeDe(it.mash)) + '”</small>' : '') + '<button data-a="mash" title="Pôr outra música a tocar por cima desta (mesmo BPM, alinhada ao compasso, graves só de uma)">🎭 Mashup</button><button data-a="ouve">▶ daqui</button><button data-a="dup">⧉ duplicar</button><button data-a="tira">🗑</button>';
     const muda = ()=>{ estTempoSync(); mixRefaz(); persist(); estPintaLista(); estPintaInsp(); estDesenha(); };
@@ -14482,6 +14487,7 @@ const SR3 = (()=>{
       else if(a === 'mash') estMashAbre(EST.sel);
       else if(a === 'bpmx'){ delete it.env.bpm; muda(); }
       else if(a === 'tmpx'){ if(confirm('Apagar os pontos da faixa de BPM da mistura? Cada música volta a tocar ao seu BPM.')){ delete M.tempo; EST.tSel = -1; muda(); } }
+      else if(a === 'grelAlvo'){ EST.grelAlvo = EST.grelAlvo === EST.sel ? null : EST.sel; const cv0 = $('estCv'); if(cv0) cv0.style.cursor = EST.grelAlvo != null ? 'crosshair' : ''; estPintaInsp(); if(EST.grelAlvo != null) toast('🎯 Clica em cima de um golpe forte desta música (o pico escuro da onda) · Esc cancela'); }
       else if(a === 'grel'){ const L2 = estLib(), q = L2.find(x=> x.id === it.id); if(q){ const per = 60 / q.bpm; q.beat0 = Math.round((((q.beat0 + d) % per) + per) % per * 1000) / 1000; estGravaLib(L2); estDesenha(); } }
       else if(a === 'toda'){ const r0 = estRateEm(it, it.t0), n0 = Math.max(0, it.t0 - it.ini / r0); it.ini = Math.max(0, it.ini - (it.t0 - n0) * r0); it.t0 = n0; if(it.env && it.env.bpm) delete it.env.bpm;
         it.t1 = Math.min(audTot() || 1e9, it.t0 + (T.dur - it.ini - .05) / it.rate); it.fIn = Math.min(it.fIn, 3); muda(); }
@@ -14629,7 +14635,15 @@ const SR3 = (()=>{
       else { EST.pT = T; if(EST.cue == null) EST.cue = T; estPrevComeca(); } });
     cv.addEventListener('contextmenu', e=>{ const th = estTempoHit(e); if(th && th.q >= 0){ e.preventDefault(); estTempoApaga(th.q); } });
     cv.addEventListener('wheel', e=>{ const th = estTempoHit(e); if(!th || th.q < 0) return; e.preventDefault(); e.stopPropagation(); const P = estTempo(); P[th.q][1] = Math.round(Math.max(40, Math.min(240, P[th.q][1] + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : .1))) * 100) / 100; EST.tSel = th.q; estTempoMuda(); }, { passive: false });
-    cv.addEventListener('pointerdown', e=>{ const th = estTempoHit(e);
+    cv.addEventListener('pointerdown', e=>{
+      // 🎯 grelha na batida: o clique diz onde está um golpe → a grelha (linhas laranja) passa a cair aí
+      if(EST.grelAlvo != null && e.button === 0){ const M0 = mixAtivo(), it0 = M0 && M0.itens[EST.grelAlvo], r0 = cv.getBoundingClientRect(), T0 = EST.x0 + (e.clientX - r0.left) / EST.pps;
+        if(it0 && T0 >= it0.t0 && T0 <= it0.t1){ const L2 = estLib(), q = L2.find(x=> x.id === it0.id);
+          if(q && q.bpm > 0){ const per = 60 / q.bpm, pos = estPosMus(it0, T0), ant = q.beat0 || 0; q.beat0 = Math.round((((pos % per) + per) % per) * 1000) / 1000; estGravaLib(L2);
+            const dif = Math.round(((((q.beat0 - ant) % per) + per * 1.5) % per - per / 2) * 1000); toast('🎯 Grelha acertada nesta batida (' + (dif >= 0 ? '+' : '') + dif + ' ms) · afina com ◀ ▶ se precisar'); } }
+        else toast('Clica dentro da música selecionada.');
+        EST.grelAlvo = null; cv.style.cursor = ''; estPintaInsp(); estDesenha(); e.preventDefault(); return; }
+      const th = estTempoHit(e);
       if(th){ if(e.button !== 0) return; if(th.q >= 0){ EST.tSel = th.q; const P = estTempo(); drag = { tempo: true, q: th.q, x: e.clientX, t: P[th.q][0] }; cv.setPointerCapture(e.pointerId); estDesenha(); return; }
         if(e.detail > 1 || !mixAtivo()) return; const novo = !estTempo(); const P = estTempoCria(); if(!P) return; const v = estTempoPede(estTempoEm(P, th.T), 'BPM da mistura neste ponto:');
         if(v === undefined || v === null){ if(novo){ estTempoMuda(); toast('Criei a faixa de BPM da mistura a partir das músicas (podes mudar os pontos).'); } else estDesenha(); return; }
@@ -15432,7 +15446,9 @@ const SR3 = (()=>{
     el.classList.toggle('off', !TRANS.on); }
   (function transLiga(){ const el = $('audTrans'); if(!el) return; transPinta();
     el.addEventListener('input', e=>{ if(e.target.id !== 'audTrS') return; TRANS.s = +e.target.value; e.target.style.setProperty('--p', (TRANS.s / 12 * 100) + '%'); $('audTrV').textContent = TRANS.s + ' s'; });
-    el.addEventListener('change', e=>{ if(e.target.id === 'audTrOn'){ TRANS.on = e.target.checked; transPinta(); } transGuarda(); }); })();
+    el.addEventListener('change', e=>{ if(e.target.id === 'audTrOn'){ TRANS.on = e.target.checked; transPinta(); } transGuarda();
+      // aula acertada à playlist: os blocos acompanham a nova transição
+      try{ const a = audInfo(); if(a && a.alinha && audSrc(a) === 'spapi' && audDesalinhado()){ pushUndo(); const n = audAlinhaFaz(); renderEditor(); toast('⇆ ' + n + ' blocos acertados à transição de ' + (TRANS.on ? TRANS.s : 0) + ' s'); } else renderEditor(); }catch(err){} }); })();
   function bmPinta(b){
     const box = $('fMus'); if(!box) return;
     if(!b){ box.innerHTML = '<span class="bm-dica">—</span>'; return; }   // a divisão do bloco (recuperação ativa) também leva música
@@ -15637,7 +15653,7 @@ const SR3 = (()=>{
         h += '<span class="aud-off" title="Quando a música começa (podes arrastar a onda)">início <button class="ghost" data-off="-5">−5s</button><span>' + (o < 0 ? '−' : '') + fmtTime(Math.abs(Math.round(o))) + '</span><button class="ghost" data-off="5">+5s</button></span>';
       }
       if(src !== 'spotify') h += '<label title="Volume">🔊 <input type="range" id="audVol" min="0" max="1" step="0.05" value="' + (a.vol == null ? 0.8 : a.vol) + '"></label>';
-      if(audSrc(a) === 'spapi' && a.faixas && a.faixas.length > 1) h += '<button class="ghost" id="audAlinha" title="Cada bloco passa a durar uma música da playlist, pela ordem (menos a transição gradual): os blocos mudam quando muda a música">⇆ Acertar os blocos às músicas</button>';
+      if(audSrc(a) === 'spapi' && a.faixas && a.faixas.length > 1){ const des = audDesalinhado(); h += '<button class="ghost' + (des ? ' aud-des' : '') + '" id="audAlinha" title="Cada bloco passa a durar uma música da playlist, pela ordem (menos a transição gradual): os blocos mudam quando muda a música">' + (des ? '⚠ Acertar os blocos às músicas' : '⇆ Blocos acertados às músicas') + '</button>'; }
       h += '<button class="ghost" id="audTrocar" title="Trocar a música">↺ Trocar</button><button class="ghost" id="audDel" title="Tirar a música">✕</button>';
     }
     if(mixAtivo()) h += '<span class="aud-note warn">🎛️ A mistura do Estúdio (' + current.mix.itens.length + ' músicas) toca em vez desta faixa</span>';
