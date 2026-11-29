@@ -12594,11 +12594,14 @@ const SR3 = (()=>{
   });
 
   // ---- leitor: comanda o Spotify do PC pela Web API ----
+  // 🔀 crossfade do Spotify na playlist da aula: o Spotify começa cada música N s antes do fim da anterior (N = a "Transição gradual" do PlayRide, que deve ser igual à do Spotify)
+  function spXf(){ return typeof TRANS !== 'undefined' && TRANS.on ? TRANS.s : 0; }
   function audSpApiPlayer(a){
-    const fx = a.faixas || [], cum = [0];
-    fx.forEach(f=> cum.push(cum[cum.length - 1] + f.d));
+    const fx = a.faixas || [], cum = [0]; let cumN = -1;
+    const refaz = ()=>{ const N = spXf(); if(N === cumN) return; cumN = N; cum.length = 1; fx.forEach((f, k)=> cum.push(cum[cum.length - 1] + f.d - (k < fx.length - 1 ? Math.min(N, f.d / 2) : 0))); };   // início de cada música no tempo da playlist, já com a sobreposição
+    refaz();
     const P = { tipo:'spapi', ok: true, _tocar:false, _pos:0, _at: performance.now(), _volAt:0, _vol:null, _poll:0, _prep:false, _dev:null, _ocupado:false,
-      _onde(s){ let i = 0; while(i < fx.length - 1 && s >= cum[i + 1]) i++; return { i, ms: Math.max(0, Math.round((s - cum[i]) * 1000)) }; },
+      _onde(s){ refaz(); let i = 0; while(i < fx.length - 1 && s >= cum[i + 1]) i++; return { i, ms: Math.max(0, Math.round((s - cum[i]) * 1000)) }; },
       async _cmd(path, body){
         try{ return await spWeb(path + (this._dev ? (path.includes('?') ? '&' : '?') + 'device_id=' + this._dev : ''), { method:'PUT', body }); }
         catch(e){
@@ -12632,7 +12635,7 @@ const SR3 = (()=>{
           const esp = this._onde(this.pos()).i;
           let i = -1, best = 1e9;
           fx.forEach((f, k)=>{ if(f.u === st.item.uri && Math.abs(k - esp) < best){ best = Math.abs(k - esp); i = k; } });
-          if(i < 0) return;
+          if(i < 0) return; refaz();
           this._pos = cum[i] + (st.progress_ms || 0) / 1000; this._at = performance.now();
           if(st.is_playing === false) this._tocar = false;
         }catch(e){}
@@ -12683,10 +12686,11 @@ const SR3 = (()=>{
   function audTot(){ return totalDuration(current.blocos) || 0; }
   function audPodeEsticar(a){ const s = audSrc(a); return s === 'file' || s === 'url'; }
   function audSpLista(a){ return audSrc(a) === 'spotify' && a.tipo !== 'track' && a.tipo !== 'episode'; }
-  function audRate(){ const a = audInfo(), t = audTot(); return a && a.modo === 'esticar' && a.dur && t > 0 ? a.dur / t : 1; }
+  function audRate(){ const a = audInfo(), t = audTot(), d = audDurEf(a); return a && a.modo === 'esticar' && d && t > 0 ? d / t : 1; }
   // tempo do treino (s) → tempo da música (s), ou null se nesse momento não há música
+  function audDurEf(a){ if(!a || !a.dur) return a && a.dur; const n = a.src === 'spapi' && a.faixas ? a.faixas.length : 0; return n > 1 ? Math.max(1, a.dur - (n - 1) * spXf()) : a.dur; }   // playlist do Spotify com crossfade: mais curta
   function audMap(T){
-    const a = audInfo(); if(!a) return null;
+    const a0 = audInfo(); if(!a0) return null; const a = Object.assign({}, a0, { dur: audDurEf(a0) });
     if(a.modo === 'esticar' && a.dur) return T >= 0 && T < audTot() ? Math.min(a.dur - 0.05, T * audRate()) : null;
     const A = T - (a.off || 0);
     if(A < 0) return null;
@@ -15404,7 +15408,7 @@ const SR3 = (()=>{
   let TRANS = { on: true, s: 4 }; try{ const t = JSON.parse(localStorage.getItem('prTrans') || 'null'); if(t && typeof t.s === 'number') TRANS = { on: t.on !== false, s: Math.max(0, Math.min(12, Math.round(t.s))) }; }catch(e){}
   function transGuarda(){ try{ localStorage.setItem('prTrans', JSON.stringify(TRANS)); }catch(e){} if(fbDb && userUid) fbDb.ref('profiles/' + userUid + '/trans').set(TRANS).catch(()=>{}); }
   function transPinta(){ const el = $('audTrans'); if(!el) return;
-    el.innerHTML = '<span class="tr-l">Transição gradual entre músicas<small>a música que sai desce e a seguinte entra a subir (blocos com música)</small></span>'
+    el.innerHTML = '<span class="tr-l">Transição gradual entre músicas<small>põe o mesmo valor que tens no Spotify · playlist da aula: o Spotify sobrepõe as músicas · músicas dos blocos: fade out / fade in</small></span>'
       + '<input type="range" min="0" max="12" step="1" id="audTrS" value="' + TRANS.s + '" style="--p:' + (TRANS.s / 12 * 100) + '%"' + (TRANS.on ? '' : ' disabled') + '><b id="audTrV">' + TRANS.s + ' s</b>'
       + '<label class="tr-sw" title="Ligar/desligar"><input type="checkbox" id="audTrOn"' + (TRANS.on ? ' checked' : '') + '><i></i></label>';
     el.classList.toggle('off', !TRANS.on); }
