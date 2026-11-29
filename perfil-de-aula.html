@@ -408,6 +408,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 
 /* seletor de modo */
 .zfeel{text-align:center;color:var(--muted);font-size:13px;font-style:italic;min-height:18px;margin:-2px 0 10px;}
+.zt-av{text-align:center;color:#FFB4A8;font-size:13px;font-weight:600;margin:-4px 0 10px}   /* ⏱ bloco fora do tempo da zona */
 .live-feel{color:rgba(255,255,255,.6);font-size:clamp(13px,1.6vw,17px);font-style:italic;margin:-14px 0 20px;max-width:640px;}
 .live-feel:empty{display:none;}
 .zsel{background:var(--surface-2);border:1px solid var(--border);color:#fff;border-radius:8px;padding:7px 8px;font-size:15px;font-weight:600;}
@@ -2376,6 +2377,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     </div>
 
     <div class="zfeel" id="fFeel"></div>
+    <div class="zt-av" id="fZtAv" hidden></div>
     <div class="ed-multi" id="edMulti"></div>
 
     <div class="ed-graf">
@@ -3553,6 +3555,9 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     $('fFeel').textContent = z.feel || '';
     const mR = modoAtual() === 'fc' ? 'fc' : 'ftp';
     $('fRange').textContent = ZONE_RANGE[mR][zoneIdx(b.ftp, mR)] || '—';
+    // ⏱ tempo da zona: avisa se o bloco passa do máximo ou fica abaixo do mínimo da sua zona
+    { const av = $('fZtAv'), zN = b.tipo ? 0 : (mR === 'fc' ? FTP_DE_FC[zoneIdx(b.ftp, 'fc')] : zoneIdx(b.ftp, 'ftp')) + 1, d = blockDurationSec(b), er = zN && zonaTempoErro(zN, d);
+      if(av){ av.hidden = !er; av.textContent = er ? '⏱ Na Z' + zN + ' cada bloco dura ' + zonaTempoTxt(zN) + ': este tem ' + fmtTime(d) + (er === 'max' ? ' (demasiado longo)' : ' (demasiado curto)') + '.' : ''; } }
     feelAlinha();
   }
   // o texto da zona sobe para a altura do seletor da zona (Z3 Tempo…), encostado à esquerda dele — só se essa faixa estiver livre
@@ -3901,7 +3906,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // o retorno à calma é um pouco mais longo (8–9 min) · os blocos de trabalho ajustam-se ao bloco do ano
   // =====================================================================
   const MOD_AULAS = {
-    'ALTO ENDURANCE': { obj:'resist', d:'Ritmo estável em Z2–Z3: capacidade aeróbia, eficiência e oxidação de gordura.' },
+    'ALTO ENDURANCE': { obj:'resist', d:'Ritmo estável em Z2–Z4: capacidade aeróbia, eficiência e oxidação de gordura.' },
     'MONTANHA': { obj:'forca', d:'Subidas com carga elevada: força muscular e tolerância ao lactato.' },
     'INTERVALADO EXTENSIVO': { obj:'limiar', d:'Intervalos longos no limiar (Z4) com pausas em Z1: sobe o limiar anaeróbio.' },
     'BAIXO ENDURANCE': { obj:'resist', d:'Aeróbio leve em Z1–Z2: base, técnica de pedalada e recuperação ativa com volume.' },
@@ -3912,20 +3917,22 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   };
   // regras de cada modelo (editáveis em ⚙️): duração, aquecimento, retorno à calma (min), cadências (plano / subida), zonas permitidas e rácios dos intervalados
   const MOD_REGRAS_BASE = {
-    'ALTO ENDURANCE':        { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:30, z:[1,2,3] },
-    'MONTANHA':              { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:70, z:[1,2,3,4], atq:{ on:true, a:60, b:120 }, recS:{ on:true, a:60, b:180 } },   // atq: ataque no fim de cada subida (ligado/desligado, de a a b segundos)   // Z5–Z7 só no Intervalado Intensivo e na Competição (a não ser que as ligues nas regras)
+    'ALTO ENDURANCE':        { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:30, z:[2,3,4] },   // parte fundamental Z2–Z4; Z1 só no aquecimento e no retorno à calma (Mário, 2026-11-29)
+    'MONTANHA':              { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:100, z:[2,3,4] },   // REGRA (Mário, 2026-11-29): Z1 só no aquecimento e no retorno à calma; a parte fundamental é sempre a subir em Z2, Z3 e Z4 — sem descidas nem ataques
     'INTERVALADO EXTENSIVO': { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:30, z:[1,4], ext:{ a:180, b:480, rr:.5 } },   // Z4 de 3 a 8 min, recupera metade (2:1)
     'BAIXO ENDURANCE':       { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:20, z:[1,2] },
     'FARTLEK':               { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:40, z:[1,2,3,4], fart:{ n:6, r:90 } },   // sem sprints: Z1 a Z4
     'INTERVALADO INTENSIVO': { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:20, z:[1,5,6,7], int:{ a:60, b:180, rr:2 } },   // Z5–Z7 de 1 a 3 min, recupera o dobro (1:2)
-    'COMPETIÇÃO':            { dur:50, aq:12, rc:9, cadP:[80,115], cadS:[60,80], pctS:35, z:[1,3,4,7], spr:{ nA:2, nB:3, a:10, b:15 } },   // aquecimento longo, Z3–Z4 e 2 a 3 sprints curtos
+    'COMPETIÇÃO':            { dur:50, aq:12, rc:9, cadP:[80,115], cadS:[60,80], pctS:35, z:[3,4,5,7], spr:{ nA:2, nB:3, a:10, b:15 } },   // aquecimento longo (Z1), prova em Z3–Z5 e 2 a 3 sprints curtos em Z7
     'RECUPERAÇÃO':           { dur:50, aq:8, rc:8, cadP:[80,115], cadS:[60,80], pctS:10, z:[1,2] }
   };
   let modRegrasMeus = {}; try{ modRegrasMeus = JSON.parse(localStorage.getItem('prModRegras') || '{}') || {}; }catch(e){}
   let modTpls = {}; try{ modTpls = JSON.parse(localStorage.getItem('prModTpl') || '{}') || {}; }catch(e){}   // 🧩 templates teus (profiles/<uid>/modTpls)
   const eTpl = g=> typeof g === 'string' && g.slice(0, 4) === 'tpl:', tplDe = g=> !eTpl(g) ? null : g === 'tpl:__ed' ? TPL_ED : (modTpls[g.slice(4)] || null);
   function modRegras(g){ if(eTpl(g)){ const T = tplDe(g) || {}; return { dur: T.dur || 50, aq: T.aq != null ? +T.aq : 8, rc: T.rc != null ? +T.rc : 8, cadP: (T.cadP || [80, 115]).slice(), cadS: (T.cadS || [60, 80]).slice(), pctS: T.pctS != null ? +T.pctS : 30, z: [1, 2, 3, 4, 5, 6, 7], card: T.card ? Object.assign({}, T.card) : undefined }; }
-    const R = JSON.parse(JSON.stringify(Object.assign({}, MOD_REGRAS_BASE[g], modRegrasMeus[g] || {}))); if(g === 'FARTLEK' && !R.fart) R.fart = { n:6, r:90 }; if(g === 'MONTANHA'){ const A = R.atq || {}; R.atq = { on: A.on !== false, a: Math.max(60, +A.a || 60), b: Math.max(60, +A.b || 120) }; if(R.atq.b < R.atq.a) R.atq.b = R.atq.a; const Q = R.recS || {}; R.recS = { on: Q.on !== false, a: Math.max(60, +Q.a || 60), b: Math.max(60, +Q.b || 180) }; if(R.recS.b < R.recS.a) R.recS.b = R.recS.a; }
+    const R = JSON.parse(JSON.stringify(Object.assign({}, MOD_REGRAS_BASE[g], modRegrasMeus[g] || {})));
+    const Z_ANT = { 'ALTO ENDURANCE': '1,2,3', 'MONTANHA': '1,2,3,4', 'COMPETIÇÃO': '1,3,4,7' };   // zonas de origem antes de 2026-11-29
+    if(Z_ANT[g] && Array.isArray(R.z) && R.z.join(',') === Z_ANT[g]) R.z = MOD_REGRAS_BASE[g].z.slice(); if(g === 'FARTLEK' && !R.fart) R.fart = { n:6, r:90 }; if(g === 'MONTANHA'){ delete R.atq; delete R.recS; R.pctS = 100; R.z = (R.z || []).filter(z=> z >= 2 && z <= 4); if(!R.z.length) R.z = [2, 3, 4]; }   // Montanha: sempre a subir em Z2–Z4 (sem descidas, sem ataques), mesmo com regras guardadas antes
     // nenhum bloco com menos de 1 minuto: os tempos das regras (mesmo os guardados antes) sobem para 60 s
     const B = MOD_REGRAS_BASE[g] || {}, m60 = v=> v > 0 ? Math.max(60, v) : v; if(R.fart) R.fart.r = m60(R.fart.r);
     // regras antigas (trabalho/pausa fixos) passam às novas (intervalo de tempos + rácio)
@@ -3947,6 +3954,20 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // bloco do ano para a data: ajusta a intensidade dos blocos de trabalho (Z3 para cima)
   function modBlocoAno(d){ const ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); const i = PA_BLOCOS.findIndex(b=> ym >= b.de && ym <= b.ate); return i < 0 ? null : { i, b: PA_BLOCOS[i], f: [.97, 1.03, 1][i], t: ['base: −3% nos blocos fortes', 'intensificação: +3% nos blocos fortes', 'manutenção'][i] }; }
   // ---- 🎲 gerador aleatório: cada vez que é usado cria uma aula diferente, sempre dentro das regras do modelo ----
+  // ⏱ tempo mínimo e máximo de cada bloco por zona (Mário, 2026-11-29): Z1–Z3 sem limites · Z4 até 8 min · Z5 até 3 min · Z6 30 s a 2 min · Z7 10 a 20 s
+  const ZONA_TEMPO = { 4: { max: 480 }, 5: { max: 180 }, 6: { min: 30, max: 120 }, 7: { min: 10, max: 20 } };
+  function zonaTempoErro(z, s){ const L = ZONA_TEMPO[z]; if(!L || !(s > 0)) return null; if(L.max && s > L.max) return 'max'; if(L.min && s < L.min) return 'min'; return null; }
+  function zonaTempoTxt(z){ const L = ZONA_TEMPO[z], f = v=> v < 60 ? v + ' s' : (v % 60 ? fmtTime(v) : v / 60 + ' min'); if(!L) return ''; return L.min ? f(L.min) + ' a ' + f(L.max) : 'até ' + f(L.max); }
+  // aulas geradas: nenhum bloco passa dos limites da sua zona; o tempo a mais vai para o bloco calmo ao lado (ou para um bloco novo na zona baixa)
+  function zonaTempoAjusta(I, zBaixa){
+    for(let i = 0; i < I.length; i++){ const x = I[i]; if(x.k === 'aq' || x.k === 'cool' || x.k === 'rec') continue; const L = ZONA_TEMPO[x.z]; if(!L) continue;
+      if(L.min && x.s < L.min) x.s = L.min;
+      if(L.max && x.s > L.max){ let mais = x.s - L.max; x.s = L.max; if(x.s < 60) x.curto = true;
+        const livre = y=> y && y.k !== 'aq' && y.k !== 'cool' && !y.curto && !ZONA_TEMPO[y.z];
+        const v = livre(I[i + 1]) ? I[i + 1] : livre(I[i - 1]) ? I[i - 1] : null;
+        if(v) v.s += mais; else { if(mais < 60 && L.max >= 120){ x.s -= 60 - mais; mais = 60; } I.splice(i + 1, 0, { n: 'Z' + zBaixa + ' · rolar', s: mais, z: zBaixa, k: zBaixa === 1 ? 'rec' : 'trab', sub: .1, subida: x.subida, curto: mais < 60 }); i++; } } }
+    return I;
+  }
   const MOD_ZR = [[45,55],[58,72],[77,88],[92,103],[107,118],[122,145],[152,170]];   // %FTP que se usa dentro de cada zona (Z1..Z7)
   const rnd = (a, b)=> a + Math.random() * (b - a), rndI = (a, b)=> Math.round(rnd(a, b)), pick = A=> A[Math.floor(Math.random() * A.length)], rnd30 = (a, b)=> Math.round(rnd(a, b) / 30) * 30;
   // itens: {n nome, s segundos, z zona, k 'aq'|'rec'|'trab'|'sprint'|'cool', sub: preferência por subida (0..1)}
@@ -3955,16 +3976,19 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   const MOD_AQ = [480, 720], MOD_RC = [360, 480];
   function modIntervalos(g, R, Z, desc){
     const ext = g === 'INTERVALADO EXTENSIVO', P = ext ? (R.ext || { a:180, b:480, rr:.5 }) : (R.int || { a:60, b:180, rr:2 }), rr = P.rr > 0 ? P.rr : 0;
-    const passo = ext ? 60 : 30, a = Math.ceil(P.a / passo) * passo, b = Math.max(a, Math.floor(P.b / passo) * passo), rec = t=> Math.round(t * rr);   // recuperação exata
+    const passo = ext ? 60 : 30, a = Math.ceil(P.a / passo) * passo, b = Math.max(a, Math.floor(P.b / passo) * passo), rec = t=> t < 60 ? Math.max(60, Math.round(t * rr / 15) * 15) : Math.round(t * rr);   // recuperação exata (no mínimo 1 min depois dos esforços curtos de Z6/Z7)
     const D = Math.round(R.dur * 60), mn = D - MOD_AQ[1] - MOD_RC[1], mx = D - MOD_AQ[0] - MOD_RC[0];   // a parte principal tem de caber entre estes dois tempos
     const zs = ext ? [Z.includes(4) ? 4 : (Z.find(z=> z > 1) || 4)] : [5, 6, 7].filter(z=> Z.includes(z)), zz = zs.length ? zs : [ext ? 4 : 5];
     let best = null;
     for(let tent = 0; tent < 400 && !best; tent++){
       const L = []; let feito = 0; const ord = zz.slice().sort(()=> Math.random() - .5);
       for(let k = 0; k < 60; k++){
-        let t = a + passo * Math.floor(Math.random() * ((b - a) / passo + 1));
-        if(feito + t > mx){ t = Math.floor((mx - feito) / passo) * passo; if(t < a) break; }
-        const z = ord[k % ord.length]; L.push({ n: 'Intervalo ' + (k + 1) + ' · Z' + z, s: t, z, k: 'trab', sub: ext ? .5 : (z >= 6 ? .1 : .4) });
+        const z = ord[k % ord.length], ZT = ZONA_TEMPO[z] || {};
+        // ⏱ a duração respeita os limites da zona: Z4 até 8 min · Z5 até 3 min · Z6 30 s a 2 min · Z7 10 a 20 s
+        const pz = z >= 6 ? (z === 7 ? 5 : 15) : passo, az = z >= 6 ? ZT.min : a, bz = z >= 6 ? ZT.max : Math.max(a, Math.min(b, ZT.max || b));
+        let t = az + pz * Math.floor(Math.random() * ((bz - az) / pz + 1));
+        if(feito + t > mx){ t = Math.floor((mx - feito) / pz) * pz; if(t < az) break; }
+        L.push({ n: 'Intervalo ' + (k + 1) + ' · Z' + z, s: t, z, k: 'trab', sub: ext ? .5 : (z >= 6 ? .1 : .4), curto: t < 60 });
         const fim = feito + t; if(fim >= mn && (fim + rec(t) + a > mx || Math.random() < .35)){ feito = fim; best = { L, main: feito }; break; }
         if(!rr){ feito = fim; continue; } L.push({ n: 'Recupera Z' + desc, s: rec(t), z: desc, k: 'rec', sub: 0 }); feito = fim + rec(t);
       }
@@ -3988,10 +4012,9 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     if(g === 'ALTO ENDURANCE'){ const tz = fortes(3).filter(z=> z <= 4); add('Z' + zona(2) + ' · base aeróbia', rB(300, 540), zona(2), 'trab', .1);
       for(let k = 0; k < 40; k++){ const z = tz.length ? pick(tz) : zona(3), s = rB(240, 480), r = rnd30(120, 240); if(!cabe(s + r)) break; add('Z' + z + ' · tempo', s, z, 'trab', .6); add('Z' + zona(2) + ' · rolar', r, zona(2), 'trab', .1); } }
     else if(g === 'BAIXO ENDURANCE'){ for(let k = 0; k < 40; k++){ const s = rB(360, 600), r = rnd30(60, 180); if(!cabe(s + r)) break; add(pick(['Z' + zona(2) + ' · constante', 'Z' + zona(2) + ' · cadência alta', 'Z' + zona(2) + ' · base']), s, zona(2), 'trab', .3); add('Z' + desc + ' · solta', r, desc, 'rec'); } }
-    else if(g === 'MONTANHA'){ fimForte = true; let n = 1; const AT = R.atq || { on: true, a: 60, b: 120 }, aA = Math.max(60, Math.min(AT.a, AT.b)), aB = Math.max(aA, AT.b), RS = R.recS || { on: true, a: 60, b: 180 }, rA = Math.max(60, Math.min(RS.a, RS.b)), rBx = Math.max(rA, RS.b), p15 = (a, b)=> a + 15 * Math.floor(Math.random() * (Math.floor((b - a) / 15) + 1));
-      // ⚔️ ataque no fim de cada subida (uma zona acima), se estiver ligado nas regras, com a duração escolhida (de 15 em 15 s)
-      for(let k = 0; k < 40; k++){ const z1 = pick(fortes(3).filter(z=> z <= 4).concat([zona(3)])), z2 = pick(fortes(4).filter(z=> z <= 5).concat([zona(4)])), s1 = rB(180, 420), s2 = AT.on ? p15(aA, aB) : 0, r = RS.on ? p15(rA, rBx) : 0;   // 🔄 recuperação entre subidas: opcional, com a duração das regras
-      if(!cabe(s1 + s2 + r)) break; add('Subida ' + n, s1, z1, 'trab', .95); if(s2) add('Subida ' + n + ' · ataque', s2, z2, 'trab', .9); if(r) add(Math.random() < .5 ? 'Descida' : 'Recupera', r, desc, 'rec'); n++; } }
+    else if(g === 'MONTANHA'){ fimForte = true; const zs = Z.filter(z=> z >= 2 && z <= 4), zz = zs.length ? zs : [2, 3, 4]; let ult = 0;
+      // ⛰ sempre a subir: subidas de 3 a 7 min em Z2, Z3 ou Z4 (a zona muda de uma subida para a outra), sem descidas nem ataques
+      for(let k = 0; k < 40; k++){ let z; do z = pick(zz); while(z === ult && zz.length > 1); const s1 = rB(180, 420); if(!cabe(s1)) break; add('Subida ' + (k + 1) + ' · Z' + z, s1, z, 'trab', 1); ult = z; } }
     else if(g === 'INTERVALADO EXTENSIVO'){ fimForte = true; const e = R.ext || { a:180, b:480, rr:.5 }, zT = zona(4), rr = e.rr > 0 ? e.rr : 0, rec = t=> rr ? Math.max(60, Math.round(t * rr / 30) * 30) : 0;
       // intervalos Z4 de 3 a 8 min (ao acaso) e recuperação Z1 com metade do tempo (2:1); o último encolhe para caber
       for(let k = 0; k < 60; k++){ let t = rnd30(e.a, e.b); while(t > e.a && !cabe(t + rec(t))) t -= 30; if(t < e.a || !cabe(t + rec(t))) break; add('Intervalo ' + (k + 1) + ' · Z' + zT, t, zT, 'trab', .5); if(rr) add('Recupera Z' + desc, rec(t), desc, 'rec'); } }
@@ -4014,10 +4037,10 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
       for(let k = 0; k < 60; k++){ const z = ord[k % ord.length]; let t = rnd30(I.a, I.b); while(t > I.a && !cabe(t + rec(t))) t -= 30; if(t < I.a || !cabe(t + rec(t))){ if(cabe(t)) add('Intervalo ' + (k + 1) + ' · Z' + z, t, z, 'trab', z >= 6 ? .1 : .4); break; }
         add('Intervalo ' + (k + 1) + ' · Z' + z, t, z, 'trab', z >= 6 ? .1 : .4); if(rr) add('Recupera Z' + desc, rec(t), desc, 'rec'); } }
     else if(g === 'COMPETIÇÃO'){ fimForte = true; const sp = R.spr || { nA:2, nB:3, a:10, b:15 }, nS = Math.max(0, rndI(Math.min(sp.nA, sp.nB), Math.max(sp.nA, sp.nB))), z3 = zona(3), z4 = zona(4), zS = zona(7);
-      // depois do aquecimento: prova entre Z3 e Z4 (pelotão, ritmo, subida, contra-relógio) e 2 a 3 sprints de 10 a 15 s
+      // depois do aquecimento: prova entre Z3 e Z5 (pelotão, ritmo, subida, ataque, contra-relógio, fuga) e 2 a 3 sprints de 10 a 15 s em Z7
       const SPR = Array.from({ length: nS }, ()=> rndI(Math.min(sp.a, sp.b), Math.max(sp.a, sp.b))), Ms = M - SPR.reduce((a, b)=> a + b, 0);
-      const tip = [['Pelotão', z3, .3], ['Ritmo de prova', z4, .3], ['Pelotão', z3, .3], ['Subida da prova', z4, 1], ['Contra-relógio', z4, .2], ['Fuga', z4, .4]];
-      let k = 0; while(T() < Ms - 60 && k < 40){ const [n, z, sub] = tip[k % tip.length]; let s2 = rB(120, 360); if(T() + s2 > Ms) s2 = Ms - T(); if(BL && Ms - T() - s2 < BL.a) s2 = Ms - T();   // com a duração escolhida: o que ficasse abaixo do mínimo junta-se a este bloco (depois divide-se, se passar do máximo)
+      const z5 = tem(5) ? 5 : z4, tip = [['Pelotão', z3, .3], ['Ritmo de prova', z4, .3], ['Pelotão', z3, .3], ['Subida da prova', z4, 1], ['Ataque', z5, .5], ['Contra-relógio', z4, .2], ['Fuga', z5, .4]];
+      let k = 0; while(T() < Ms - 60 && k < 40){ const [n, z, sub] = tip[k % tip.length]; let s2 = z >= 5 ? rB(60, 180) : rB(120, 360);   // Z5: esforços de 1 a 3 min if(T() + s2 > Ms) s2 = Ms - T(); if(BL && Ms - T() - s2 < BL.a) s2 = Ms - T();   // com a duração escolhida: o que ficasse abaixo do mínimo junta-se a este bloco (depois divide-se, se passar do máximo)
         if(s2 < 60) break; add(n, s2, z, 'trab', sub); k++; }
       if(T() < Ms && L.length) L[L.length - 1].s += Ms - T();
       // sprints: o último no fim (sprint final); os outros a meio, a seguir a um bloco
@@ -4034,11 +4057,11 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     // ⏱ com a duração dos blocos escolhida: o tempo que sobra espalha-se pelos blocos de trabalho (de 30 em 30 s, sem passar o máximo), em vez de virar um bloco curto
     if(BL && sobra > 0){ for(let volta = 0; volta < 200 && sobra > 0; volta++){ const x = L.filter(y=> y.k === 'trab' && !y.curto && y.s < BL.b).sort((a, b)=> a.s - b.s)[0]; if(!x) break; const d = Math.min(sobra, 30, BL.b - x.s); x.s += d; sobra -= d; }
       // ainda sobra: blocos de preparação dentro dos limites; o resto (menos do que o mínimo) vai para uma recuperação
-      const z = tem(2) ? 2 : desc; while(sobra >= BL.a){ const c = sobra <= BL.b ? sobra : (sobra - BL.b >= BL.a ? BL.b : sobra - BL.a); L.unshift({ n: 'Z' + z + ' · preparação', s: c, z, k: z === 1 ? 'rec' : 'trab', sub: .2 }); sobra -= c; }
+      const z = tem(2) ? 2 : desc; while(sobra >= BL.a){ const c = sobra <= BL.b ? sobra : (sobra - BL.b >= BL.a ? BL.b : sobra - BL.a); L.unshift({ n: g === 'MONTANHA' ? 'Subida de entrada · Z' + z : 'Z' + z + ' · preparação', s: c, z, k: z === 1 ? 'rec' : 'trab', sub: g === 'MONTANHA' ? 1 : .2 }); sobra -= c; }
       const capR = R.recS && R.recS.on ? Math.max(R.recS.a, R.recS.b) : 1e9; for(let volta = 0; volta < 200 && sobra > 0; volta++){ const x = L.filter(y=> y.k === 'rec' && y.s < capR).sort((a, b)=> a.s - b.s)[0]; if(!x) break; const d = Math.min(sobra, 15, capR - x.s); x.s += d; sobra -= d; }
       if(sobra > 0){ const rc2 = L.filter(x=> x.k === 'rec').sort((a, b)=> a.s - b.s)[0]; if(rc2){ rc2.s += sobra; sobra = 0; } } }
     if(sobra > 0 && sobra < (BL ? BL.a : 60) && L.length){ const tr = L.filter(x=> !x.curto && (!BL || x.k === 'trab')); (tr.length ? tr : L).sort((a, b)=> b.s - a.s)[0].s += sobra; sobra = 0; }
-    if(sobra >= 60){ const z = tem(2) ? 2 : desc; L.unshift({ n: 'Z' + z + ' · preparação', s: sobra, z, k: z === 1 ? 'rec' : 'trab', sub: .2 }); }
+    if(sobra >= 60){ const z = tem(2) ? 2 : desc; L.unshift({ n: g === 'MONTANHA' ? 'Subida de entrada · Z' + z : 'Z' + z + ' · preparação', s: sobra, z, k: z === 1 ? 'rec' : 'trab', sub: g === 'MONTANHA' ? 1 : .2 }); }   // Montanha: o tempo que sobra é mais uma subida
     // blocos maiores do que o máximo escolhido dividem-se em partes iguais (mesma zona)
     if(BL) for(let i = 0; i < L.length; i++){ const x = L[i]; if(x.curto || x.k === 'rec' || x.s <= BL.b) continue; const n = Math.ceil(x.s / BL.b), bs = Math.floor(x.s / n / 15) * 15, P = []; let rest = x.s; if(bs < BL.a || x.s - bs * (n - 1) > BL.b + 29) continue;   // só divide se as partes ficarem dentro dos limites
       for(let q = 0; q < n; q++){ const d = q === n - 1 ? rest : bs; rest -= d; P.push(Object.assign({}, x, { s: d, n: x.n + ' ' + (q + 1) + '/' + n })); } L.splice(i, 1, ...P); i += n - 1; }
@@ -4064,10 +4087,11 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     // ★ esforço (estrelas do cartão da ⚡ Aula rápida): 1★ = mais Z2 e cadências lentas · 3★ = como as regras · 5★ = mais Z4–Z5 e cadências rápidas
     const E = modEsforco(g, R), vies = r=> E === 3 ? r : E < 3 ? Math.pow(r, 1 + (3 - E) * .9) : 1 - Math.pow(1 - r, 1 + (E - 3) * .9);
     if(!eTpl(g) && E !== 3){ const Zp = (R.z || []).filter(z=> z >= 2), prob = E === 1 || E === 5 ? .8 : .5;
-      if(Zp.length) I.forEach(x=>{ if(x.k !== 'trab' || !(x.z >= 2) || Math.random() >= prob) return; const alvo = E < 3 ? 2 : (Math.random() < .5 ? 4 : 5);
+      if(Zp.length) I.forEach(x=>{ if(x.k !== 'trab' || x.curto || !(x.z >= 2) || Math.random() >= prob) return; /* os esforços curtos (Z6/Z7 de segundos) não mudam de zona */ const alvo = E < 3 ? 2 : (Math.random() < .5 ? 4 : 5);
         if(E > 3 ? alvo <= x.z : alvo >= x.z) return;   // o esforço só puxa para cima (4–5★) ou para baixo (1–2★)
         const n = Zp.reduce((b, z)=> Math.abs(z - alvo) < Math.abs(b - alvo) || (Math.abs(z - alvo) === Math.abs(b - alvo) && (E > 3 ? z > b : z < b)) ? z : b, Zp[0]);
         if(E > 3 ? n > x.z : n < x.z){ x.n = String(x.n).replace('Z' + x.z, 'Z' + n); x.z = n; } }); }
+    zonaTempoAjusta(I, ((R.z || []).filter(z=> z >= 1 && z <= 3).sort((a, b)=> a - b)[0]) || 1);   // ⏱ limites de tempo por zona (também depois das ★)
     const uma = (a, b, neutro)=>{ a = Math.round(a / 5) * 5; b = Math.round(b / 5) * 5; if(b <= a) return a; const n = (b - a) / 5; return a + 5 * Math.min(n, Math.floor((neutro ? Math.random() : vies(Math.random())) * (n + 1))); };   // uma só cadência por bloco (de 5 em 5), puxada pelo esforço
     return I.map(x=>{
       let p, tec = 'Plano Sentado', cad, nome = x.n;
@@ -4164,11 +4188,11 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
   // limites a meio caminho entre os alvos: < 35 calma · 35–62 média · ≥ 63 forte. A zona exata dentro do nível vem do tipo de aula escolhido.
   function splNivel(e){ return e < 35 ? 0 : e < 63 ? 1 : 2; }
   // zonas da parte fundamental por tipo de aula (indicadas pelo Mário, 2026-11-29); Z1 é aquecimento e retorno à calma (e recuperação no Fartlek)
-  const SPL_PF = { 'ALTO ENDURANCE': { z: [2, 3, 4] }, 'MONTANHA': { z: [2, 3, 4] }, 'FARTLEK': { z: [2, 3, 4], rec: true }, 'COMPETIÇÃO': { z: [3, 4, 5] } };
+  const SPL_PF = { 'ALTO ENDURANCE': { z: [2, 3, 4] }, 'MONTANHA': { z: [2, 3, 4] }, 'FARTLEK': { z: [2, 3, 4], rec: true }, 'COMPETIÇÃO': { z: [3, 4, 5, 7] } };
   function splZonasTipo(g){ const P = SPL_PF[g]; return P ? P.z : ((g && modRegras(g).z) || [1, 2, 3, 4, 5]).filter(z=> z >= 1 && z <= 7); }
   function splZona(e, g){
     const nv = splNivel(e), P = SPL_PF[g];
-    if(P){ const Z = P.z, fortes = Z.filter(z=> z >= 4), medias = Z.filter(z=> z === 2 || z === 3);
+    if(P){ const Z = P.z, fortes = Z.filter(z=> z >= 4 && z <= 5), medias = Z.filter(z=> z === 2 || z === 3);   // Z6/Z7 nunca numa música inteira
       if(nv === 0) return P.rec ? 0 : Math.min(...Z) - 1;   // música calma: recuperação Z1 (Fartlek) ou a zona mais baixa da parte fundamental
       if(nv === 1) return (medias.length ? Math.max(...medias) : Math.min(...Z)) - 1;   // média: Z2 = Z3 → a mais alta das duas
       return (fortes.length > 1 && e >= 92 ? Math.max(...fortes) : Math.min(...fortes.length ? fortes : Z)) - 1; }   // forte: Z4; a mais forte de todas (≥ 92) na zona forte mais alta (Competição: Z5)
@@ -4183,9 +4207,10 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     return R.map((r, i)=>{
       let cad = r.bpm; while(cad > 115) cad /= 2; while(cad < 55) cad *= 2; cad = Math.round(cad);   // pedalar no tempo da música (160 BPM → 80 rpm)
       const e = r.en == null ? 50 : r.en; let zi = splZona(e, SPL.g);
-      const sub = cad <= 72, f = splFaixa(r, i), d = Math.round((f ? f.d : r.dur) || 180);
+      const sub = SPL.g === 'MONTANHA' || cad <= 72, f = splFaixa(r, i), d = Math.round((f ? f.d : r.dur) || 180);
       const tec = sub ? (e >= 80 ? 'Combinado na Subida' : 'Subida Sentada') : (e >= 88 ? 'Combinado no Plano' : 'Plano Sentado');
       const aq = i === 0, rc = i === n - 1 && n > 2 && e <= 60; if(aq) zi = 0;   // aquecimento: Z1
+      while(zi >= 3 && zonaTempoErro(zi + 1, d) === 'max') zi--;   // ⏱ música mais longa do que o máximo da zona (Z5 3 min, Z4 8 min): desce de zona
       const b = newBlock({ nome: aq ? 'Aquecimento' : '', min: Math.floor(d / 60), sec: d % 60, ftp: ZONE_DEFAULTS.ftp[zi].ftp, rpm: cad, rpm2: cad, tecnica: rc || aq ? 'Plano Sentado' : tec });
       if(rc){ b.tipo = 'cool'; b.nome = 'Retorno à calma'; b.ftp = ZONE_MID[0]; }
       if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (r.t + (r.a ? ' · ' + r.a : '')).slice(0, 60), dur: f.d, ini: 0 };
@@ -4431,7 +4456,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
         (R.fart ? '<div class="mc-r"><b>Recuperações em Z1</b><label>Número de recuperações<span>' + num('fN', R.fart.n, 0, 30) + '</span></label><label>Duração de cada<span>' + num('fR', R.fart.r, 60, 600, 15) + ' s (' + ms(R.fart.r) + ')</span></label><em>' + R.fart.n + ' × ' + ms(R.fart.r) + ' = ' + ms(R.fart.n * R.fart.r) + ' em Z1</em></div>' : '') +
         (R.atq ? '<div class="mc-r mc-atq"><b>⚔️ Ataque no fim de cada subida</b><label class="mc-ck"><input type="checkbox" data-atq="on"' + (R.atq.on ? ' checked' : '') + '> com ataque</label><label' + (R.atq.on ? '' : ' style="opacity:.4"') + '>Duração<span>' + num('atA', R.atq.a, 60, 600, 15) + ' a ' + num('atB', R.atq.b, 60, 600, 15) + ' s</span></label><em class="mc-atqT">' + (R.atq.on ? ms(R.atq.a) + ' a ' + ms(R.atq.b) + ' min, uma zona acima da subida (em subida com ≥50 % de subida)' : 'sem ataque: cada subida passa logo à descida / recuperação') + '</em></div>' : '') +
         (R.recS ? '<div class="mc-r mc-rec"><b>🔄 Recuperação entre subidas</b><label class="mc-ck"><input type="checkbox" data-sw="recS"' + (R.recS.on ? ' checked' : '') + '> com recuperação</label><label' + (R.recS.on ? '' : ' style="opacity:.4"') + '>Duração<span>' + num('rsA', R.recS.a, 60, 600, 15) + ' a ' + num('rsB', R.recS.b, 60, 600, 15) + ' s</span></label><em class="mc-recT">' + (R.recS.on ? ms(R.recS.a) + ' a ' + ms(R.recS.b) + ' min na zona mais baixa escolhida' + (R.z.includes(1) ? ' (Z1)' : ' (Z' + Math.min.apply(null, R.z) + ', porque o Z1 está desligado)') : 'sem recuperação: as subidas seguem umas atrás das outras') + '</em></div>' : '') +
-        (R.int ? '<div class="mc-r"><b>Intervalos Z5 · Z6 · Z7 : Z1</b><label>Trabalho de<span>' + num('intA', R.int.a / 60, 1, 10, .5) + ' a ' + num('intB', R.int.b / 60, 1, 10, .5) + ' min</span></label><label>Recuperação Z1<span>' + num('intRR', R.int.rr, 0, 4, .25) + ' × o trabalho</span></label><em>rácio ' + rac(1, R.int.rr) + '</em></div>' : '') +
+        (R.int ? '<div class="mc-r"><b>Intervalos Z5 · Z6 · Z7 : Z1</b><label>Trabalho na Z5 de<span>' + num('intA', R.int.a / 60, 1, 3, .5) + ' a ' + num('intB', R.int.b / 60, 1, 3, .5) + ' min</span></label><em class="mc-zt">⏱ Z6: 30 s a 2 min · Z7: 10 a 20 s (tempos fixos das zonas)</em><label>Recuperação Z1<span>' + num('intRR', R.int.rr, 0, 4, .25) + ' × o trabalho</span></label><em>rácio ' + rac(1, R.int.rr) + '</em></div>' : '') +
         '<div class="mc-r"><b>Cartão na ⚡ Aula rápida</b><label>Subtítulo<span><input data-c="s" maxlength="40" value="' + escA(cd().s || '') + '"></span></label><label>Tipo<span><input data-c="t" maxlength="20" value="' + escA(cd().t || '') + '"></span></label><label>FC<span><input data-c="fc" maxlength="9" style="width:70px" value="' + escA(cd().fc || '') + '"> %</span></label><label>Esforço<span><select data-c="e" class="mc-sel">' + [1, 2, 3, 4, 5].map(n=> '<option value="' + n + '"' + (+cd().e === n ? ' selected' : '') + '>' + '★'.repeat(n) + '</option>').join('') + '</select></span></label><em class="mc-esf">★ esforço: 1★ = mais Z2 e cadências lentas · 3★ = as regras como estão · 5★ = mais Z4–Z5 e cadências rápidas (dentro das zonas e cadências escolhidas acima)</em></div>' +
         '<div class="mc-pv">' + modBarra(g, R) + '<button type="button" class="mod-cfg" data-a="pv" title="Ver outra versão aleatória">🎲</button></div><div class="mc-bt"><button type="button" data-a="repor">Repor predefinições</button><button type="button" data-a="cancel">Cancelar</button><button type="button" class="pri" data-a="ok">Guardar regras</button></div></div>';
     };
