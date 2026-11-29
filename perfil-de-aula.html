@@ -4259,19 +4259,25 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const f = Z.filter(z=> z >= 4); if(f.length) return Math.min(...f) - 1;   // forte: a mais baixa de Z4–Z7 que o tipo usa
     return Math.max(...Z.filter(z=> z <= 3), 1) - 1; }   // o tipo não vai além de Z3: fica na mais alta dele
   function splBlocos(){
-    const R = SPL.rows, n = R.length;
+    // com a playlist do Spotify escolhida, a aula segue a playlist inteira, pela ordem dela: o Spotify toca-a seguida como música da aula
+    // (e faz o crossfade dele entre as músicas); cada bloco dura a música menos a sobreposição da "Transição gradual"
+    let R = SPL.rows; const PL = SPL.pl && SPL.pl.faixas && SPL.pl.faixas.length ? SPL.pl.faixas : null, XF = spXf();
+    if(PL){ const usa = new Map(); SPL.rows.forEach((r, i)=>{ const f = splFaixa(r, i); if(f && !usa.has(f.u)) usa.set(f.u, r); });
+      R = PL.map(f=> Object.assign({}, usa.get(f.u) || { t: f.n, a: f.a, bpm: 0, en: null, dur: f.d, semDados: true }, { _f: f })); }
+    const n = R.length;
     return R.map((r, i)=>{
-      let cad = r.bpm; while(cad > 115) cad /= 2; while(cad < 55) cad *= 2; cad = Math.round(cad);   // pedalar no tempo da música (160 BPM → 80 rpm)
+      let cad = r.bpm > 0 ? r.bpm : 85; while(cad > 115) cad /= 2; while(cad < 55) cad *= 2; cad = Math.round(cad);   // pedalar no tempo da música (160 BPM → 80 rpm)
       const e = r.en == null ? 50 : r.en; let zi = splZona(e, SPL.g);
-      const sub = SPL.g === 'MONTANHA' || cad <= 72, f = splFaixa(r, i), d = Math.round((f ? f.d : r.dur) || 180);
+      const f = PL ? r._f : splFaixa(r, i), sub = SPL.g === 'MONTANHA' || cad <= 72;
+      let d = Math.round((f ? f.d : r.dur) || 180); if(PL && XF > 0 && i < n - 1) d = Math.max(10, d - Math.round(Math.min(XF, d / 2)));   // a próxima música começa N s antes
       const tec = sub ? (e >= 80 ? 'Combinado na Subida' : 'Subida Sentada') : (e >= 88 ? 'Combinado no Plano' : 'Plano Sentado');
       const aq = i === 0, rc = i === n - 1 && n > 2 && e <= 60; if(aq) zi = 0;   // aquecimento: Z1
       while(zi >= 3 && zonaTempoErro(zi + 1, d) === 'max') zi--;   // ⏱ música mais longa do que o máximo da zona (Z5 3 min, Z4 8 min): desce de zona
       const b = newBlock({ nome: aq ? 'Aquecimento' : '', min: Math.floor(d / 60), sec: d % 60, ftp: ZONE_DEFAULTS.ftp[zi].ftp, rpm: cad, rpm2: cad, tecnica: rc || aq ? 'Plano Sentado' : tec });
       if(rc){ b.tipo = 'cool'; b.nome = 'Retorno à calma'; b.ftp = ZONE_MID[0]; }
       const tN = f ? f.n : r.t, aN = f ? f.a : r.a;   // com a playlist ligada mostra o nome verdadeiro (o da imagem pode vir com letras trocadas)
-      if(f) b.mus = { src: 'sptrack', uri: f.u, nome: (tN + (aN ? ' · ' + aN : '')).slice(0, 60), dur: f.d, ini: 0 };
-      b._spl = { t: tN, a: aN, bpm: r.bpm, en: r.en, f: !!f };   // só para a pré-visualização (sai antes de criar a aula)
+      if(f && !PL) b.mus = { src: 'sptrack', uri: f.u, nome: (tN + (aN ? ' · ' + aN : '')).slice(0, 60), dur: f.d, ini: 0 };   // sem playlist inteira: música em cada bloco
+      b._spl = { t: tN, a: aN, bpm: r.bpm || '—', en: r.en, f: !!f, sem: !!r.semDados };   // só para a pré-visualização (sai antes de criar a aula)
       return b; })
       .reduce((A, b)=>{   // ⏱ tempo SEGUIDO na mesma zona: a música que passa do máximo (Z4 8 min, Z5 3 min) desce para a zona média do tipo (Z3)
         const ant = A.run || { z: -1, t: 0 }, zi = b.tipo ? -1 : zoneIdx(b.ftp, 'ftp'), d = blockDurationSec(b), L = zi >= 0 ? ZONA_TEMPO[zi + 1] : null;
@@ -4284,12 +4290,12 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     const ov = document.createElement('div'); ov.id = 'splOv'; ov.className = 'qr-ov';
     const res = ()=>{
       const box = ov.querySelector('.spl-res'), go = ov.querySelector('[data-s="go"]'); if(!box) return;
-      const R = SPL.rows, B = R.length ? splBlocos() : [], tot = B.reduce((s, x)=> s + blockDurationSec(x), 0), lig = B.filter(x=> x._spl.f).length;
+      const R = SPL.rows, B = R.length ? splBlocos() : [], tot = B.reduce((s, x)=> s + blockDurationSec(x), 0), lig = B.filter(x=> x._spl.f && !x._spl.sem).length, semD = B.filter(x=> x._spl.sem).length;
       const nI = R.filter(x=> x.idx > 0).map(x=> x.idx), mxI = Math.max(SPL.pl ? SPL.pl.faixas.length : 0, ...nI, 0), falta = nI.length ? Array.from({ length: mxI }, (_, k)=> k + 1).filter(k=> !nI.includes(k)) : [];
-      let st = !SPL.txt.trim() ? 'Cola a tabela (texto ou imagem) para ver a aula.' : !R.length ? '⚠ Não encontrei a tabela das músicas: no Sort Your Music abre a playlist (a lista com BPM, ENERGY…) e copia a página toda.' : '✓ ' + R.length + ' músicas lidas' + (SPL.pl ? ' · ' + lig + ' ligadas à playlist do Spotify' + (lig < R.length ? ' (as outras ficam sem música do bloco)' : '') : '') + (falta.length ? ' · ⚠ faltam as músicas nº ' + falta.slice(0, 12).join(', ') + (falta.length > 12 ? '…' : '') + ' (tira outra captura delas ou cola o texto)' : '');
+      let st = !SPL.txt.trim() ? 'Cola a tabela (texto ou imagem) para ver a aula.' : !R.length ? '⚠ Não encontrei a tabela das músicas: no Sort Your Music abre a playlist (a lista com BPM, ENERGY…) e copia a página toda.' : '✓ ' + R.length + ' músicas lidas' + (SPL.pl ? ' · a aula segue a playlist inteira (' + SPL.pl.faixas.length + ' músicas, tocadas seguidas pelo Spotify' + (spXf() ? ', com ' + spXf() + ' s de transição' : '') + ')' + (semD ? ' · ⚠ ' + semD + ' sem dados na tabela (zona média)' : '') : '') + (falta.length ? ' · ⚠ faltam as músicas nº ' + falta.slice(0, 12).join(', ') + (falta.length > 12 ? '…' : '') + ' (tira outra captura delas ou cola o texto)' : '');
       box.innerHTML = '<p class="qr-d spl-st">' + st + '</p>' + (B.length ? '<div class="spl-bar">' + B.map(x=>{ const z = blkZone(x, 'ftp'); return '<i style="flex:' + blockDurationSec(x) + ';height:' + (x.tipo ? 20 : Math.max(18, Math.min(100, x.ftp / 1.3))) + '%;background:' + zoneColor(z.css) + '" title="' + escA(x._spl.t) + '"></i>'; }).join('') + '</div>'
         + '<div class="spl-sum">⏱ ' + fmtTime(tot) + ' · ' + B.length + ' blocos</div><div class="spl-l"><div class="spl-r spl-hd"><span>#</span><span>Música</span><span>BPM</span><span>Energia</span><span>Bloco</span><span>Tempo</span></div>'
-        + B.map((x, i)=>{ const z = blkZone(x, 'ftp'); return '<div class="spl-r"><span>' + (i + 1) + '</span><span title="' + escA(x._spl.t + ' · ' + x._spl.a) + '">' + (x._spl.f ? '🟢 ' : '') + escapeHtml(x._spl.t) + '<small>' + escapeHtml(x._spl.a) + '</small></span><span>' + x._spl.bpm + '</span><span>' + (x._spl.en == null ? '—' : x._spl.en) + '</span><span><b style="background:' + zoneColor(z.css) + '">' + escapeHtml(x.tipo ? 'RC' : 'Z' + (zoneIdx(x.ftp, 'ftp') + 1)) + '</b> ' + x.rpm + ' rpm · ' + escapeHtml(x.tecnica) + '</span><span>' + fmtTime(blockDurationSec(x)) + '</span></div>'; }).join('') + '</div>' : '');
+        + B.map((x, i)=>{ const z = blkZone(x, 'ftp'); return '<div class="spl-r"><span>' + (i + 1) + '</span><span title="' + escA(x._spl.t + ' · ' + x._spl.a) + '">' + (x._spl.sem ? '⚠ ' : x._spl.f ? '🟢 ' : '') + escapeHtml(x._spl.t) + '<small>' + escapeHtml(x._spl.a) + '</small></span><span>' + x._spl.bpm + '</span><span>' + (x._spl.en == null ? '—' : x._spl.en) + '</span><span><b style="background:' + zoneColor(z.css) + '">' + escapeHtml(x.tipo ? 'RC' : 'Z' + (zoneIdx(x.ftp, 'ftp') + 1)) + '</b> ' + x.rpm + ' rpm · ' + escapeHtml(x.tecnica) + '</span><span>' + fmtTime(blockDurationSec(x)) + '</span></div>'; }).join('') + '</div>' : '');
       if(go) go.disabled = !B.length; };
     const pinta = ()=>{
       ov.innerHTML = '<div class="qr-box spl-box"><div class="qr-h"><div><b>🟢 Aula a partir de uma playlist</b><small>Cada música passa a ser um bloco: zona pela energia, cadência pelo BPM (pedalar no tempo da música)</small></div><button type="button" class="qr-x" data-s="x">✕</button></div>'
@@ -4341,6 +4347,7 @@ body.god-tel-on{overflow:auto;background:#0A0C14;}
     pushUndo(); if(modoAtual() !== 'ftp'){ current.modo = 'ftp'; renderModeUi(); }
     const bpm = SPL.rows.map(r=> r.bpm), nome = SPL.pl ? SPL.pl.nome : 'Playlist';
     B.forEach(x=> delete x._spl); current.blocos = B;
+    if(SPL.pl){ const F = SPL.pl.faixas.map(f=> ({ u: f.u, n: f.n, a: f.a, d: f.d })); audNovo({ src: 'spapi', playlist: SPL.pl.id, uri: 'spotify:playlist:' + SPL.pl.id, nome: SPL.pl.nome, faixas: F, dur: F.reduce((s2, f)=> s2 + f.d, 0) }); }   // 🟢 o Spotify toca a playlist seguida (crossfade dele)
     if(!current.nome) current.nome = (nome + ' ' + new Date().toLocaleDateString('pt-PT').replace(/\//g, '-')).slice(0, 80);
     const TP = QR_TIPOS.find(T=> T.g === SPL.g); if(TP) current.grupo = TP.g;
     if(!current.descricao) current.descricao = 'Aula montada a partir da playlist "' + nome + '"' + (TP ? ' (' + TP.n + ')' : '') + ': ' + B.length + ' músicas, ' + Math.min(...bpm) + '–' + Math.max(...bpm) + ' BPM.';
