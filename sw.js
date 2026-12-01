@@ -1,7 +1,12 @@
-const CACHE_NAME = 'perfil-de-aula-v9';   // v9: apaga cópias do Firebase que possam ter ficado estragadas
+const CACHE_NAME = 'perfil-de-aula-v11';   // v11: guarda também o 3D da projeção e o gerador do código QR (abrir sem internet)
 const SHELL = ['./', 'index.html', 'aula-ao-vivo.html', 'perfil-de-aula.html', 'manifest.json', 'manifest-prof.json', 'instalar.js', 'icon-192.png', 'icon-512.png', 'icon-prof-192.png', 'icon-prof-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png', 'ciclista_m.glb', 'ciclista_f.glb'];
 // bibliotecas do Firebase: ficam guardadas para a app abrir mesmo sem internet (o endereço tem a versão, por isso não mudam)
 const FB = ['app', 'database', 'auth', 'app-check'].map((m) => 'https://www.gstatic.com/firebasejs/10.13.0/firebase-' + m + '-compat.js');
+// codificador de MP3 do Estúdio (🎧 Exportar MP3): fica guardado para exportar a aula sem internet (o endereço tem a versão)
+const LAME = 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';
+// 3D da projeção (three.js) e código QR para os alunos entrarem: também ficam guardados
+const EXTRA = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'];
+const LIBS = FB.concat([LAME], EXTRA);
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -9,7 +14,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => Promise.all([
     ...SHELL.map((u) => c.add(u).catch(() => {})),
     // só se guarda uma cópia boa (pedido CORS com resposta 200): uma resposta opaca podia ser um erro escondido
-    ...FB.map((u) => fetch(u, { mode: 'cors' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => {}))
+    ...LIBS.map((u) => fetch(u, { mode: 'cors' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => {}))
   ])));
 });
 
@@ -23,8 +28,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  // Firebase (gstatic): primeiro o que está guardado
-  if (url.origin === 'https://www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) {
+  // Firebase (gstatic) e codificador de MP3: primeiro o que está guardado
+  if ((url.origin === 'https://www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) || e.request.url === LAME || EXTRA.includes(e.request.url)) {
     e.respondWith(caches.open(CACHE_NAME).then((c) => c.match(e.request.url).then((hit) => {
       if (hit && hit.type !== 'opaque') return hit;
       return fetch(e.request.url, { mode: 'cors' }).then((res) => {
