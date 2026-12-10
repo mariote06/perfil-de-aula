@@ -1,0 +1,71 @@
+# PlayRide Professor: gera os instaladores da app do professor (Windows e Mac).
+# Corre quando carregas em "Run workflow" (Actions → App do professor) ou quando mudas alguma coisa na pasta desktop/.
+# Os instaladores ficam em Actions → (a execução) → Artifacts.
+name: App do professor
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/app-professor.yml'
+
+jobs:
+  instaladores:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - so: windows-latest
+            nome: windows
+            alvos: x86_64-pc-windows-msvc
+            builder: --win --x64
+          - so: macos-latest
+            nome: mac
+            alvos: aarch64-apple-darwin x86_64-apple-darwin
+            builder: --mac --arm64 --x64
+    runs-on: ${{ matrix.so }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.nome == 'mac' && 'aarch64-apple-darwin,x86_64-apple-darwin' || 'x86_64-pc-windows-msvc' }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/native
+
+      - name: Dependências
+        run: npm ci
+
+      - name: Módulo nativo (Rust)
+        shell: bash
+        run: |
+          for alvo in ${{ matrix.alvos }}; do
+            npx napi build --platform --release --target "$alvo" --cargo-cwd native native
+          done
+          ls -l native/*.node
+
+      - name: Instalador
+        run: npx electron-builder ${{ matrix.builder }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlayRide-Professor-${{ matrix.nome }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+          if-no-files-found: error
