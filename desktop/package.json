@@ -1,0 +1,87 @@
+{
+  "name": "playride-professor",
+  "productName": "PlayRide Professor",
+  "version": "1.0.0",
+  "description": "PlayRide: app do professor (Planeamento, Estúdio e projeção) instalada no PC, com a análise de áudio em Rust",
+  "author": "Mário Teixeira",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "nativo": "napi build --platform --release --cargo-cwd native native",
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "2.18.4",
+    "electron": "45.7.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "pt.playlife.playride.professor",
+    "productName": "PlayRide Professor",
+    "artifactName": "PlayRide-Professor-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "escolha-bluetooth.html",
+      "native/*.node",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "native/*.node"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "PlayRide Professor"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.healthcare-fitness",
+      "identity": null,
+      "extendInfo": {
+        "NSBluetoothAlwaysUsageDescription": "O PlayRide usa o Bluetooth para identificar as bikes da sala.",
+        "NSMicrophoneUsageDescription": "O PlayRide usa o microfone para a contagem da música na aula."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  },
+  "napi": {
+    "name": "playride-nativo",
+    "triples": {
+      "defaults": false,
+      "additional": [
+        "x86_64-pc-windows-msvc",
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+        "x86_64-unknown-linux-gnu"
+      ]
+    }
+  }
+}

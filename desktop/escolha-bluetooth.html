@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Escolher bike</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>body{margin:0;background:#0f141b;color:#e8ecf2;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+h1{font-size:16px;margin:14px 16px 4px}p{margin:0 16px 10px;color:#9aa4b2}ul{list-style:none;margin:0;padding:0 10px;flex:1;overflow:auto}
+li button{width:100%;text-align:left;padding:10px 12px;margin:3px 0;border-radius:10px;border:1px solid #2a313d;background:#161c25;color:#e8ecf2;font:600 14px system-ui;cursor:pointer}
+li button:hover{border-color:#FF8A1F}.vazio{padding:20px;color:#9aa4b2;text-align:center}footer{padding:10px 16px;text-align:right}
+footer button{padding:8px 14px;border-radius:10px;border:1px solid #2a313d;background:transparent;color:#e8ecf2;cursor:pointer}</style></head>
+<body><h1>📡 Escolhe a bike</h1><p>Pedala na bike para a consola acordar. A lista vai-se atualizando.</p>
+<ul id="l"><li class="vazio">À procura…</li></ul><footer><button id="x">Cancelar</button></footer>
+<script>
+const l = document.getElementById('l');
+window.playrideNativo.btLista(lista=>{ l.innerHTML = ''; if(!lista.length){ l.innerHTML = '<li class="vazio">À procura…</li>'; return; }
+  lista.forEach(d=>{ const li = document.createElement('li'), b = document.createElement('button'); b.textContent = d.nome; b.onclick = ()=> window.playrideNativo.btEscolhe(d.id); li.appendChild(b); l.appendChild(li); }); });
+document.getElementById('x').onclick = ()=> window.playrideNativo.btEscolhe('');
+</script></body></html>
