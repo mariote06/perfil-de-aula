@@ -61,6 +61,21 @@ function cria(){
 
 ipcMain.on('bt:escolhe', (e, id)=>{ if(btCb){ btCb(id || ''); btCb = null; } if(escolhaBt) escolhaBt.close(); });
 
+// ✏️ pergunta com caixa de texto (o window.prompt do site): janela pequena por cima; a página fica à espera da resposta
+let pergunta = null;
+ipcMain.on('nativo:pergunta', (ev, msg, def)=>{
+  if(!daApp(ev.senderFrame && ev.senderFrame.url) || pergunta || !janela){ ev.returnValue = null; return; }
+  const w = new BrowserWindow({ parent: janela, modal: true, width: 480, height: 230, resizable: false, minimizable: false, maximizable: false, title: 'PlayRide', backgroundColor: '#0f141b', show: false,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
+  pergunta = { ev, msg: String(msg || ''), def: String(def || ''), w, feito: false };
+  const fim = v=>{ if(!pergunta || pergunta.feito) return; pergunta.feito = true; pergunta.ev.returnValue = v; const ww = pergunta.w; pergunta = null; if(!ww.isDestroyed()) ww.close(); };
+  pergunta.fim = fim;
+  w.setMenu(null); w.once('ready-to-show', ()=> w.show()); w.on('closed', ()=> fim(null));
+  w.loadFile(path.join(__dirname, 'pergunta.html'));
+});
+ipcMain.handle('pg:dados', e=> pergunta && e.sender === pergunta.w.webContents ? { msg: pergunta.msg, def: pergunta.def } : null);
+ipcMain.on('pg:resposta', (e, v)=>{ if(pergunta && e.sender === pergunta.w.webContents) pergunta.fim(v == null ? null : String(v)); });
+
 // 🌊 onda detalhada pelo Rust. Só a página do PlayRide pode pedir.
 ipcMain.handle('nativo:onda', async (e, dados, ext)=>{
   if(!daApp(e.senderFrame && e.senderFrame.url)) throw new Error('origem não autorizada');

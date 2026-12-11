@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>PlayRide</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>html,body{height:100%}body{margin:0;background:#0f141b;color:#e8ecf2;font:14px 'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column}
+#m{margin:16px 18px 10px;white-space:pre-wrap;line-height:1.4;flex:1;overflow:auto}
+input{margin:0 18px;padding:9px 11px;border-radius:8px;border:1px solid #3a4352;background:#161c25;color:#fff;font:15px 'Segoe UI',system-ui,sans-serif;outline:none}input:focus{border-color:#FF8A1F}
+footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px}button{padding:8px 16px;border-radius:8px;border:1px solid #2a313d;background:transparent;color:#e8ecf2;font:600 13px 'Segoe UI',system-ui;cursor:pointer}
+#ok{background:#FF8A1F;border-color:#FF8A1F;color:#111}</style></head>
+<body><div id="m"></div><input id="v" autocomplete="off" spellcheck="false"><footer><button id="x">Cancelar</button><button id="ok">OK</button></footer>
+<script>
+const N = window.playrideNativo, v = document.getElementById('v');
+N.pgDados().then(d=>{ if(!d) return; document.getElementById('m').textContent = d.msg; v.value = d.def; v.focus(); v.select(); });
+const ok = ()=> N.pgResponde(v.value), x = ()=> N.pgResponde(null);
+document.getElementById('ok').onclick = ok; document.getElementById('x').onclick = x;
+addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); ok(); } else if(e.key === 'Escape'){ e.preventDefault(); x(); } });
+</script></body></html>
