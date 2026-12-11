@@ -11,6 +11,9 @@ contextBridge.exposeInMainWorld('playrideNativo', {
   btEscolhe: id=> ipcRenderer.send('bt:escolhe', id),
   // ✏️ o Electron não tem window.prompt(): esta pergunta é síncrona como o prompt do Chrome (o site troca window.prompt por ela)
   pergunta: (msg, def)=> ipcRenderer.sendSync('nativo:pergunta', String(msg == null ? '' : msg), def == null ? '' : String(def)),
+  // ⛶ ecrã inteiro da janela da app (sem argumento alterna); ecraEsta() diz se está em ecrã inteiro
+  ecraInteiro: quer=> ipcRenderer.invoke('nativo:ecra', quer),
+  ecraEsta: ()=> ipcRenderer.invoke('nativo:ecraEsta'),
   // usados só pela janela da pergunta (pergunta.html)
   pgDados: ()=> ipcRenderer.invoke('pg:dados'),
   pgResponde: v=> ipcRenderer.send('pg:resposta', v == null ? null : String(v))

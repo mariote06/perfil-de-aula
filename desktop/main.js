@@ -3,7 +3,7 @@
 // Depois da 1.ª abertura funciona sem internet (o service worker do site guarda tudo, como no Chrome).
 // O que a app acrescenta: a análise de áudio em Rust (native/), fora da janela, para o Estúdio não prender.
 'use strict';
-const { app, BrowserWindow, ipcMain, session, shell, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell, Menu, powerSaveBlocker } = require('electron');
 const path = require('path');
 
 const SITE = process.env.PLAYRIDE_URL || 'https://playride-coach.web.app/';
@@ -43,7 +43,12 @@ function cria(){
     return { action: 'deny' };
   });
   janela.webContents.on('will-navigate', (e, url)=>{ if(!daApp(url) && !url.startsWith('data:')){ e.preventDefault(); if(/^https?:/.test(url)) shell.openExternal(url); } });
-  janela.on('closed', ()=>{ janela = null; });
+  // 💡 com a app à vista o ecrã não se apaga (projetor na aula, Estúdio a preparar a aula); minimizada, o Windows volta a poder poupar energia
+  let acordado = null; const acorda = on=>{ if(on && acordado == null) acordado = powerSaveBlocker.start('prevent-display-sleep'); else if(!on && acordado != null){ powerSaveBlocker.stop(acordado); acordado = null; } };
+  janela.on('show', ()=> acorda(true)); janela.on('restore', ()=> acorda(true)); janela.on('minimize', ()=> acorda(false)); janela.on('hide', ()=> acorda(false)); acorda(true);
+  // ⛶ F11 (ou Alt+Enter) alterna entre ecrã inteiro e janela: no Windows a app não tem menu, por isso a tecla é tratada aqui
+  janela.webContents.on('before-input-event', (e, inp)=>{ if(inp.type !== 'keyDown') return; if(inp.key === 'F11' || (inp.alt && inp.key === 'Enter')){ e.preventDefault(); janela.setFullScreen(!janela.isFullScreen()); } });
+  janela.on('closed', ()=>{ acorda(false); janela = null; });
 
   // 📡 Bluetooth (Sala → identificar as bikes): o Chrome mostra uma lista; aqui mostramos a nossa
   janela.webContents.on('select-bluetooth-device', (ev, lista, cb)=>{
@@ -60,6 +65,10 @@ function cria(){
 }
 
 ipcMain.on('bt:escolhe', (e, id)=>{ if(btCb){ btCb(id || ''); btCb = null; } if(escolhaBt) escolhaBt.close(); });
+
+// ⛶ o site pede para alternar ecrã inteiro / janela (menu Ver do Estúdio)
+ipcMain.handle('nativo:ecra', (e, quer)=>{ if(!janela || !daApp(e.senderFrame && e.senderFrame.url)) return null; const v = typeof quer === 'boolean' ? quer : !janela.isFullScreen(); janela.setFullScreen(v); return v; });
+ipcMain.handle('nativo:ecraEsta', ()=> !!(janela && janela.isFullScreen()));
 
 // ✏️ pergunta com caixa de texto (o window.prompt do site): janela pequena por cima; a página fica à espera da resposta
 let pergunta = null;
@@ -88,8 +97,8 @@ ipcMain.handle('nativo:info', ()=> ({ nativo: !!nativo, versao: nativo ? nativo.
 app.whenReady().then(()=>{
   const ses = session.defaultSession;
   // pastas de música (Estúdio), microfone, Bluetooth, ecrã inteiro e notificações: só para o PlayRide
-  const OK = new Set(['fileSystem', 'media', 'bluetooth', 'fullscreen', 'notifications', 'clipboard-sanitized-write', 'clipboard-read', 'window-management', 'speaker-selection']);
-  ses.setPermissionRequestHandler((wc, perm, cb, det)=> cb(OK.has(perm) && daApp(det && det.requestingUrl || wc.getURL())));
+  const OK = new Set(['screen-wake-lock', 'fileSystem', 'media', 'bluetooth', 'fullscreen', 'notifications', 'clipboard-sanitized-write', 'clipboard-read', 'window-management', 'speaker-selection']);
+  ses.setPermissionRequestHandler((wc, perm, cb, det)=>{ return cb(OK.has(perm) && daApp(det && det.requestingUrl || wc.getURL())); });
   ses.setPermissionCheckHandler((wc, perm, origem)=> OK.has(perm) && (daApp(origem) || (wc && daApp(wc.getURL()))));
   ses.setDevicePermissionHandler(det=> daApp(det.origin));
   ses.setBluetoothPairingHandler && ses.setBluetoothPairingHandler((det, cb)=> cb({ confirmed: true }));
