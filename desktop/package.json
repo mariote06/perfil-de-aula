@@ -1,7 +1,7 @@
 {
   "name": "playride-professor",
   "productName": "PlayRide Professor",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "PlayRide: app do professor (Planeamento, Estúdio e projeção) instalada no PC, com a análise de áudio em Rust",
   "author": "Mário Teixeira",
   "license": "UNLICENSED",

@@ -47,7 +47,12 @@ function cria(){
   let acordado = null; const acorda = on=>{ if(on && acordado == null) acordado = powerSaveBlocker.start('prevent-display-sleep'); else if(!on && acordado != null){ powerSaveBlocker.stop(acordado); acordado = null; } };
   janela.on('show', ()=> acorda(true)); janela.on('restore', ()=> acorda(true)); janela.on('minimize', ()=> acorda(false)); janela.on('hide', ()=> acorda(false)); acorda(true);
   // ⛶ F11 (ou Alt+Enter) alterna entre ecrã inteiro e janela: no Windows a app não tem menu, por isso a tecla é tratada aqui
-  janela.webContents.on('before-input-event', (e, inp)=>{ if(inp.type !== 'keyDown') return; if(inp.key === 'F11' || (inp.alt && inp.key === 'Enter')){ e.preventDefault(); janela.setFullScreen(!janela.isFullScreen()); } });
+  janela.webContents.on('before-input-event', (e, inp)=>{ if(inp.type !== 'keyDown') return; if(inp.key === 'F11' || (inp.alt && inp.key === 'Enter')){ e.preventDefault(); janela.setFullScreen(!janela.isFullScreen()); }
+    else if(inp.key === 'F5' || ((inp.control || inp.meta) && !inp.shift && (inp.key === 'r' || inp.key === 'R'))){ e.preventDefault(); janela.webContents.reload(); } });   // F5 / Ctrl+R: recarregar
+  // 🛟 se a página "morrer" (falta de memória, falha da placa gráfica…) a janela ficava preta: volta a abrir sozinha
+  let quedas = []; janela.webContents.on('render-process-gone', (e, d)=>{ if(d && d.reason === 'clean-exit') return; const agora = Date.now(); quedas = quedas.filter(t=> agora - t < 60000); quedas.push(agora);
+    if(quedas.length <= 3) setTimeout(()=>{ if(janela && !janela.isDestroyed()) janela.webContents.reload(); }, 800); });
+  janela.on('unresponsive', ()=>{ /* a página está ocupada; o Windows mostra "a aplicação não responde" — não forçamos nada */ });
   janela.on('closed', ()=>{ acorda(false); janela = null; });
 
   // 📡 Bluetooth (Sala → identificar as bikes): o Chrome mostra uma lista; aqui mostramos a nossa
