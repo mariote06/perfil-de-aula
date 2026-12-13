@@ -42,7 +42,11 @@ function cria(){
     if(/^https?:/.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
-  janela.webContents.on('will-navigate', (e, url)=>{ if(!daApp(url) && !url.startsWith('data:')){ e.preventDefault(); if(/^https?:/.test(url)) shell.openExternal(url); } });
+  // 🟢 entrar no Spotify (e no Google/Apple/Facebook a partir do login do Spotify) tem de acontecer dentro da app: no fim o Spotify volta ao PlayRide
+  //    com o código e a ligação fica guardada na app. Se abrisse no browser do PC, a ligação ficava no Chrome e a app continuava "não ligada".
+  const LOGIN = /^https:\/\/(accounts\.spotify\.com|challenge\.spotify\.com|www\.spotify\.com\/[a-z-]*\/?(login|signup|authorize)|accounts\.google\.com|appleid\.apple\.com|(www|m)\.facebook\.com)(\/|$)/;
+  janela.webContents.on('will-navigate', (e, url)=>{ if(!daApp(url) && !url.startsWith('data:') && !LOGIN.test(url)){ e.preventDefault(); if(/^https?:/.test(url)) shell.openExternal(url); } });
+  janela.webContents.on('will-redirect', (e, url)=>{ if(!daApp(url) && !LOGIN.test(url) && !/^https:\/\/[a-z0-9.-]*spotify\.com\//.test(url)){ e.preventDefault(); if(/^https?:/.test(url)) shell.openExternal(url); } });
   // 💡 com a app à vista o ecrã não se apaga (projetor na aula, Estúdio a preparar a aula); minimizada, o Windows volta a poder poupar energia
   let acordado = null; const acorda = on=>{ if(on && acordado == null) acordado = powerSaveBlocker.start('prevent-display-sleep'); else if(!on && acordado != null){ powerSaveBlocker.stop(acordado); acordado = null; } };
   janela.on('show', ()=> acorda(true)); janela.on('restore', ()=> acorda(true)); janela.on('minimize', ()=> acorda(false)); janela.on('hide', ()=> acorda(false)); acorda(true);
