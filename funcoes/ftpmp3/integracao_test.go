@@ -64,8 +64,8 @@ func TestEmuladores(t *testing.T) {
 	a := &assinFalso{}
 	s := &Servico{V: verificadorFirebase{ac}, B: baseFirebase{dc}, A: a, Agora: time.Now}
 	u, err := s.V.Verifica(ctx, tok)
-	if err != nil || u.UID != uid || u.Email != "" {
-		t.Fatalf("token: %+v %v (email não confirmado não pode contar como gestor)", u, err)
+	if err != nil || u.UID != uid || u.Email != "ana@x.pt" {
+		t.Fatalf("token: %+v %v", u, err)
 	}
 	r, err := s.Link(ctx, u)
 	if err != nil {

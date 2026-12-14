@@ -26,10 +26,9 @@ func (v verificadorFirebase) Verifica(ctx context.Context, tok string) (Utilizad
 	if err != nil {
 		return Utilizador{}, err
 	}
+	// a app do professor entra com email e palavra-passe, por isso o email não vem "confirmado";
+	// basta o email do token, como nas regras do Firebase (o Firebase não deixa criar outra conta com o mesmo email)
 	email, _ := t.Claims["email"].(string)
-	if ok, _ := t.Claims["email_verified"].(bool); !ok {
-		email = "" // só conta como gestor um email confirmado
-	}
 	return Utilizador{UID: t.UID, Email: email}, nil
 }
 

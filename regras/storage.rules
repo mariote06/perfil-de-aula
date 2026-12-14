@@ -3,7 +3,8 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function gestor() {
-      return request.auth != null && request.auth.token.email_verified == true
+      // a app do professor entra com email e palavra-passe (o email não fica "confirmado"); igual às regras do Realtime Database
+      return request.auth != null
         && request.auth.token.email in ['marioteixeira.gote@gmail.com', 'pedrobarbosasousa1994@gmail.com'];
     }
     function audio() {
