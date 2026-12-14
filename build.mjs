@@ -30,6 +30,9 @@ const built = {};
 for (const page of PAGES) {
   if (!existsSync(page)) continue;
   let html = readFileSync(page, 'utf8');
+  // carimbo da versão (data e hora da publicação, hora de Lisboa): para confirmar no telemóvel que a app já é a nova
+  const agora = new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(',', '');
+  html = html.replace(/versão \d\d\/\d\d \d\d:\d\d/g, 'versão ' + agora);
   let n = 0;
   // também a caixa da análise de músicas do Estúdio (<script type="text/js-worker">), que corre em workers à parte
   html = html.replace(/<script( type="text\/js-worker"[^>]*)?>([\s\S]*?)<\/script>/g, (all, attrs, code) => {
