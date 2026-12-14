@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Sem segredo GCP_SA_KEY
         if: env.TEM_CHAVE != 'true'
-        run: echo "Sem GCP_SA_KEY: não publico (usa bash instalar.sh no Cloud Shell)."
+        run: 'echo "Sem o segredo GCP_SA_KEY não publico (usa bash instalar.sh no Cloud Shell)."'
       - uses: google-github-actions/auth@v2
         if: env.TEM_CHAVE == 'true'
         with:
