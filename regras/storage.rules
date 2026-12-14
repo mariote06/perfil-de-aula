@@ -1,0 +1,24 @@
+rules_version = '2';
+// PlayRide · regras do Firebase Storage (Storage → Rules → colar tudo → Publicar)
+service firebase.storage {
+  match /b/{bucket}/o {
+    function gestor() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['marioteixeira.gote@gmail.com', 'pedrobarbosasousa1994@gmail.com'];
+    }
+    function audio() {
+      return request.resource.size < 150 * 1024 * 1024 && request.resource.contentType.matches('audio/.*');
+    }
+    // músicas partilhadas nas aulas: qualquer pessoa com sessão ouve; só os gestores enviam e apagam
+    match /musicas/{ficheiro} {
+      allow read: if request.auth != null;
+      allow create, update: if gestor() && audio();
+      allow delete: if gestor();
+    }
+    // 🧪 música do teste de FTP: só os gestores lhe chegam. Os alunos recebem um link que caduca, dado pela função ftpmp3
+    match /ftp-teste/{ficheiro} {
+      allow read, delete: if gestor();
+      allow create, update: if gestor() && audio();
+    }
+  }
+}

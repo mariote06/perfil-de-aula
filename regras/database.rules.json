@@ -1,0 +1,130 @@
+{
+  "rules": {
+    "sessions": {
+      ".read": true,
+      "$pin": {
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true",
+        "riders": {
+          "$rid": {
+            ".write": true
+          }
+        }
+      }
+    },
+    "live": {
+      ".read": true,
+      "$sala": {
+        "$aid": {
+          ".write": "auth != null && root.child('approved').child(auth.uid).val() === true"
+        }
+      }
+    },
+    "pedidos": {
+      "$aid": {
+        ".read": "auth != null && root.child('approved').child(auth.uid).val() === true",
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true",
+        "$req": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.exists() && !newData.child('ok').exists() && !newData.child('pin').exists()) || (data.exists() && !newData.exists())"
+        }
+      }
+    },
+    "salasMapa": {
+      ".read": true,
+      "$sala": {
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com' || root.child('gestores').child(auth.uid).val() === true)"
+      }
+    },
+    "bikesLog": {
+      ".read": "auth != null && root.child('approved').child(auth.uid).val() === true",
+      "$sala": {
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true"
+      }
+    },
+    "coachVoz": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com' || root.child('gestores').child(auth.uid).val() === true)"
+      }
+    },
+    "zonasTreino": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('approved').child(auth.uid).val() === true && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')",
+      ".validate": "newData.hasChildren(['ftp', 'fc', 'fcMin'])"
+    },
+    "gestores": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')"
+      }
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "approved": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      }
+    },
+    "profiles": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "aulas": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true",
+        ".write": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true"
+      }
+    },
+    "historico": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true",
+        ".write": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true"
+      }
+    },
+    "biblioteca": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && root.child('approved').child(auth.uid).val() === true && (data.exists() ? (data.child('autor').val() === auth.uid || root.child('admins').child(auth.uid).val() === true) : newData.child('autor').val() === auth.uid)"
+      }
+    },
+    "alunos": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('approved').child(auth.uid).val() === true)",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "planoAnual": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email == 'marioteixeira.gote@gmail.com' && root.child('admins').child(auth.uid).val() === true"
+    },
+    "ftpTeste": {
+      ".read": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')",
+      ".write": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')"
+    },
+    "ftpPins": {
+      ".read": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')",
+      "$pin": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com') || (data.exists() && newData.exists() && !data.child('u').exists() && data.child('c').val() > now - 2592000000 && newData.child('u').val() === auth.uid && newData.child('t').val() <= now && newData.child('t').val() > now - 60000 && !newData.child('f').exists() && newData.child('c').val() === data.child('c').val() && newData.child('por').val() === data.child('por').val() && newData.child('para').val() === data.child('para').val()))",
+        ".validate": "$pin.matches(/^[0-9]{6}$/) && newData.hasChildren(['c', 'por'])",
+        "f": {
+          ".write": "auth != null && !data.exists() && newData.isNumber() && data.parent().child('u').val() === auth.uid"
+        }
+      }
+    },
+    "ftpAtivo": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (newData.child('t').val() <= now && newData.child('t').val() > now - 60000 && root.child('ftpPins').child(newData.child('pin').val() + '').child('u').val() === auth.uid && root.child('ftpPins').child(newData.child('pin').val() + '').child('t').val() > now - 14400000 && !root.child('ftpPins').child(newData.child('pin').val() + '').child('f').exists()))"
+      }
+    }
+  }
+}

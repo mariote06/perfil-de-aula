@@ -1,0 +1,51 @@
+# PlayRide · serviço da música do teste de FTP (funcoes/ftpmp3).
+# Corre os testes sempre que a pasta muda. Publica no Google Cloud só se existir o segredo GCP_SA_KEY
+# (Settings → Secrets and variables → Actions). Sem o segredo, publica-se com "bash instalar.sh" no Cloud Shell.
+name: Função do teste de FTP
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'funcoes/ftpmp3/**'
+      - '.github/workflows/funcao-ftp.yml'
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: funcoes/ftpmp3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: funcoes/ftpmp3/go.mod
+          cache-dependency-path: funcoes/ftpmp3/go.sum
+      - run: go vet ./...
+      - run: go test ./...
+
+  publicar:
+    needs: testes
+    runs-on: ubuntu-latest
+    env:
+      TEM_CHAVE: ${{ secrets.GCP_SA_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sem segredo GCP_SA_KEY
+        if: env.TEM_CHAVE != 'true'
+        run: 'echo "Sem o segredo GCP_SA_KEY não publico (usa bash instalar.sh no Cloud Shell)."'
+      - uses: google-github-actions/auth@v2
+        if: env.TEM_CHAVE == 'true'
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - uses: google-github-actions/setup-gcloud@v2
+        if: env.TEM_CHAVE == 'true'
+      - name: Publicar ftpmp3
+        if: env.TEM_CHAVE == 'true'
+        working-directory: funcoes/ftpmp3
+        run: |
+          gcloud functions deploy ftpmp3 --project=perfil-de-aula --gen2 --region=europe-west1 --runtime=go126 --source=. \
+            --entry-point=FtpMp3 --trigger-http --allow-unauthenticated \
+            --service-account=playride-ftpmp3@perfil-de-aula.iam.gserviceaccount.com \
+            --memory=256Mi --max-instances=5 --timeout=20s --quiet
