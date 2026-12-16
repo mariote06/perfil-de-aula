@@ -125,6 +125,10 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (newData.child('t').val() <= now && newData.child('t').val() > now - 60000 && root.child('ftpPins').child(newData.child('pin').val() + '').child('u').val() === auth.uid && root.child('ftpPins').child(newData.child('pin').val() + '').child('t').val() > now - 14400000 && !root.child('ftpPins').child(newData.child('pin').val() + '').child('f').exists()))"
       }
+    },
+    "diagBikes": {
+      ".read": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')",
+      ".write": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')"
     }
   }
 }
