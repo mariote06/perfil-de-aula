@@ -135,6 +135,12 @@
         ".read": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true",
         ".write": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true"
       }
+    },
+    "bikeCalib": {
+      ".read": "auth != null",
+      "$modelo": {
+        ".write": "auth != null && (auth.token.email == 'marioteixeira.gote@gmail.com' || auth.token.email == 'pedrobarbosasousa1994@gmail.com')"
+      }
     }
   }
 }
