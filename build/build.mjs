@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSyn
 import JavaScriptObfuscator from 'javascript-obfuscator';
 
 const PAGES = ['perfil-de-aula.html', 'aula-ao-vivo.html', 'index.html', 'projecao.html'];   // projecao.html: 📺 projeção da aula no PC de casa
-const COPY = ['sw.js', 'manifest.json', 'manifest-prof.json', 'manifest-projecao.json', 'icon-maskable-192.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'icon-prof-192.png', 'icon-prof-512.png', 'instalar.js', 'logo-sala.png', 'logo-parceiro.png'];
+const COPY = ['sw.js', 'manifest.json', 'manifest-prof.json', 'manifest-projecao.json', 'icon-maskable-192.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'icon-prof-192.png', 'icon-prof-512.png', 'instalar.js', 'logo-sala.png', 'logo-parceiro.png', 'ciclista_m.glb', 'ciclista_f.glb', 'yamnet.tflite', 'yamnet-LICENCA.txt'];   // os corpos 3D e o modelo de áudio do Estúdio não estavam a ser publicados
 const OPTIONS = {
   compact: true,
   simplify: true,
