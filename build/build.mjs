@@ -6,8 +6,8 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from 'node:fs';
 import JavaScriptObfuscator from 'javascript-obfuscator';
 
-const PAGES = ['perfil-de-aula.html', 'aula-ao-vivo.html', 'index.html'];
-const COPY = ['sw.js', 'manifest.json', 'manifest-prof.json', 'icon-192.png', 'icon-512.png', 'icon-prof-192.png', 'icon-prof-512.png', 'instalar.js', 'logo-sala.png', 'logo-parceiro.png'];
+const PAGES = ['perfil-de-aula.html', 'aula-ao-vivo.html', 'index.html', 'projecao.html'];   // projecao.html: 📺 projeção da aula no PC de casa
+const COPY = ['sw.js', 'manifest.json', 'manifest-prof.json', 'manifest-projecao.json', 'icon-maskable-192.png', 'icon-maskable-512.png', 'icon-192.png', 'icon-512.png', 'icon-prof-192.png', 'icon-prof-512.png', 'instalar.js', 'logo-sala.png', 'logo-parceiro.png'];
 const OPTIONS = {
   compact: true,
   simplify: true,
