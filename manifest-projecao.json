@@ -1,0 +1,18 @@
+{
+  "id": "./projecao.html",
+  "name": "PlayRide Projeção",
+  "short_name": "PlayRide TV",
+  "description": "A projeção da aula de cycling da Playlife, em direto no PC de casa.",
+  "start_url": "./projecao.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
