@@ -98,7 +98,13 @@
     "alunos": {
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || root.child('approved').child(auth.uid).val() === true)",
-        ".write": "auth != null && auth.uid === $uid"
+        ".write": "auth != null && auth.uid === $uid",
+        "ficha": {
+          ".write": "auth != null && (auth.uid === $uid || (auth.token.email === 'marioteixeira.gote@gmail.com' && auth.token.email_verified === true))"
+        },
+        "fichaAnulada": {
+          ".write": "auth != null && (auth.uid === $uid || (auth.token.email === 'marioteixeira.gote@gmail.com' && auth.token.email_verified === true))"
+        }
       }
     },
     "planoAnual": {
@@ -146,6 +152,12 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true",
         ".write": "auth != null && auth.uid === $uid && root.child('approved').child(auth.uid).val() === true"
+      }
+    },
+    "alunosIndex": {
+      ".read": "auth != null && auth.token.email === 'marioteixeira.gote@gmail.com' && auth.token.email_verified === true",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || (auth.token.email === 'marioteixeira.gote@gmail.com' && auth.token.email_verified === true))"
       }
     }
   }
